@@ -52,7 +52,10 @@ const coreSeed = 20_261_109;
 
 type Arbitrary = unknown;
 type FastCheck = {
-  readonly sample: <T>(arbitrary: Arbitrary, parameters: { seed: number; numRuns: number }) => T[];
+  readonly sample: <T>(
+    arbitrary: Arbitrary,
+    parameters: { seed: number; numRuns: number },
+  ) => Promise<T[]>;
 };
 type CoreGenerator = {
   readonly generatedJournals: Arbitrary;
@@ -275,11 +278,11 @@ async function writeCorpus(directory: string, base: string): Promise<Corpus> {
   const fc = (await import(
     pathToFileURL(join(repositoryRoot, "packages/core/node_modules/fast-check/lib/fast-check.js"))
       .href
-  )) as { readonly default: FastCheck };
+  )) as FastCheck;
   const generator = (await import(
     pathToFileURL(join(repositoryRoot, "packages/core/test-support/journal-generator.ts")).href
   )) as CoreGenerator;
-  const generated = fc.default.sample<{
+  const generated = await fc.sample<{
     readonly readableSource: string;
     readonly mixedSource: string;
   }>(generator.generatedJournals, { seed: coreSeed, numRuns: coreSamples });
@@ -300,7 +303,7 @@ async function writeCorpus(directory: string, base: string): Promise<Corpus> {
       ...budgetsOf(mixedSource, "none"),
     });
   }
-  const corrupted = fc.default.sample<string>(generator.corruptedJournals, {
+  const corrupted = await fc.sample<string>(generator.corruptedJournals, {
     seed: coreSeed,
     numRuns: corruptedSamples,
   });

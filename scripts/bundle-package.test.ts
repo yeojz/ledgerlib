@@ -505,7 +505,7 @@ describe("bundling a package", () => {
 
   it("fails, naming the import, when the orchestrator would import a Node.js built-in", () => {
     const folder = copyOf("orchestrator");
-    appendFileSync(join(folder, "src/index.ts"), '\nimport "node:fs";\n');
+    appendFileSync(join(folder, "src/index.ts"), '\nexport { readFileSync } from "node:fs";\n');
     const run = bundle(folder);
     expect(run.stderr).toContain(
       "index.js imports node:fs, which @ledgerlib/orchestrator may not: it may import only @ledgerlib/core, @ledgerlib/core/columns, @ledgerlib/plugins, @ledgerlib/plugins/internal, @ledgerlib/store and semver.",

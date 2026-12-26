@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { parse } from "../parser/parser.js";
 import { corruptedJournals, generatedJournals } from "../../test-support/journal-generator.js";
@@ -43,8 +43,8 @@ describe("the tiling invariant", () => {
     expectTiles(source);
   });
 
-  it(`holds on generated journals, readable and mixed (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`holds on generated journals, readable and mixed (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ readableSource, mixedSource }) => {
         expectTiles(readableSource);
         expectTiles(mixedSource);
@@ -53,8 +53,8 @@ describe("the tiling invariant", () => {
     );
   });
 
-  it(`holds on corrupted journals (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`holds on corrupted journals (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(corruptedJournals, (source) => {
         expectTiles(source);
       }),
@@ -62,8 +62,8 @@ describe("the tiling invariant", () => {
     );
   });
 
-  it(`holds on arbitrary text (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`holds on arbitrary text (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(fc.string({ unit: "binary", maxLength: 200 }), journalLikeText),
         (source) => {
@@ -103,8 +103,8 @@ describe("the tree table", () => {
     expectOwnShape(source);
   });
 
-  it(`keeps no source and sizes every column to its rows on generated text (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`keeps no source and sizes every column to its rows on generated text (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(fc.oneof(corruptedJournals, journalLikeText), expectOwnShape),
       parameters,
     );

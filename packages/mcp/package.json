@@ -29,7 +29,7 @@
     "@ledgerlib/core": "workspace:*",
     "@ledgerlib/fs-node": "workspace:*",
     "@ledgerlib/orchestrator": "workspace:*",
-    "@modelcontextprotocol/server": "^2.3.1",
+    "@modelcontextprotocol/server": "^2.6.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

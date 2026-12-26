@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { SpanIssue } from "../diagnostics/diagnostic.js";
 import type { EntryView } from "../tables/views.js";
@@ -89,8 +89,8 @@ function readableDiagnosticsOf(source: string): readonly string[] {
 }
 
 describe("recovery at entry boundaries, over generated journals", () => {
-  it(`reassembles the source from its entries, without throwing (${over})`, () => {
-    fc.assert(
+  it(`reassembles the source from its entries, without throwing (${over})`, async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ mixedSource }) => {
         const { tables } = readChecked(mixedSource);
         expect(reassembleEntries(tables, mixedSource)).toBe(mixedSource);
@@ -99,19 +99,17 @@ describe("recovery at entry boundaries, over generated journals", () => {
     );
   });
 
-  it(`generates entries only the core refuses, as unexpected text and unsupported syntax (seed ${coverageSample.seed}, ${coverageSample.numRuns} journals)`, () => {
-    const coreOnly = fc
-      .sample(generatedJournals, coverageSample)
-      .flatMap(({ entries }) => entries)
-      .filter(onlyCoreRefuses);
+  it(`generates entries only the core refuses, as unexpected text and unsupported syntax (seed ${coverageSample.seed}, ${coverageSample.numRuns} journals)`, async () => {
+    const samples = await fc.sample(generatedJournals, coverageSample);
+    const coreOnly = samples.flatMap(({ entries }) => entries).filter(onlyCoreRefuses);
     const codes = new Set(
       coreOnly.flatMap((entry) => readChecked(entry.text).diagnostics.map(({ code }) => code)),
     );
     expect([...codes].toSorted()).toEqual(["syntax/unexpected-text", "syntax/unsupported"]);
   });
 
-  it(`makes one invalid entry per invalid region (${over})`, () => {
-    fc.assert(
+  it(`makes one invalid entry per invalid region (${over})`, async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ mixedSource, entries }) => {
         const { tables } = readChecked(mixedSource);
         const invalid = tables.entries.filter((entry) => entry.kind === "invalid");
@@ -121,8 +119,8 @@ describe("recovery at entry boundaries, over generated journals", () => {
     );
   });
 
-  it(`reads each readable entry as it reads it alone (${over})`, () => {
-    fc.assert(
+  it(`reads each readable entry as it reads it alone (${over})`, async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ readableSource, mixedSource }) => {
         const alone = readChecked(readableSource).tables.entries.map(readingOf);
         const among = readChecked(mixedSource)
@@ -134,8 +132,8 @@ describe("recovery at entry boundaries, over generated journals", () => {
     );
   });
 
-  it(`keeps the diagnostics outside invalid entries as they are without them (${over})`, () => {
-    fc.assert(
+  it(`keeps the diagnostics outside invalid entries as they are without them (${over})`, async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ readableSource, mixedSource }) => {
         expect(readableDiagnosticsOf(mixedSource)).toEqual(readableDiagnosticsOf(readableSource));
       }),
@@ -153,8 +151,8 @@ describe("recovery at entry boundaries, over generated journals", () => {
     expect(readableDiagnosticsOf(mixed)).toEqual(diagnostics);
   });
 
-  it(`reports at least one error inside each invalid entry (${over})`, () => {
-    fc.assert(
+  it(`reports at least one error inside each invalid entry (${over})`, async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ mixedSource }) => {
         const { tables, diagnostics } = readChecked(mixedSource);
         for (const entry of tables.entries.filter((candidate) => candidate.kind === "invalid")) {

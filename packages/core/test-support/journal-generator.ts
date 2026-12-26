@@ -5,7 +5,7 @@
  * posting carries the blank line before it, and no invalid production opens a
  * comment block, which would run to the end of the file.
  */
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 export type GeneratedEntry = {
   /** Which of the core and ledger refuse the entry; ledger never refuses what the core reads. */

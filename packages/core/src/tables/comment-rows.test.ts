@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { BRANCH_KIND, columnsOf, commentFieldsOfRow, metadataOfRow, viewsOf } from "../columns.js";
 import { parse } from "../parser/parser.js";
@@ -57,15 +57,15 @@ describe("comment rows", () => {
     expectRowsReadAsViews(source);
   });
 
-  it("read as the comment views of generated and corrupted journals", () => {
-    fc.assert(
+  it("read as the comment views of generated and corrupted journals", async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ readableSource, mixedSource }) => {
         expectRowsReadAsViews(readableSource);
         expectRowsReadAsViews(mixedSource);
       }),
       parameters,
     );
-    fc.assert(fc.property(corruptedJournals, expectRowsReadAsViews), parameters);
+    await fc.assert(fc.property(corruptedJournals, expectRowsReadAsViews), parameters);
   });
 
   it("read a top-level comment entry, whose row ends with its newline", () => {

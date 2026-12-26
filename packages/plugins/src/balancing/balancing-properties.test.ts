@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type {
   Amount,
   SpanIssue,
@@ -341,7 +341,7 @@ describe(`balancing generated journals (seed ${parameters.seed}, ${parameters.nu
   it("sums every balanced transaction to zero, fills each elided posting with the rest's negation, and names a cause for every diagnostic", async () => {
     const reached: Reached = new Map();
     await fc.assert(
-      fc.asyncProperty(generatedJournals, async ({ readableSource, mixedSource }) => {
+      fc.property(generatedJournals, async ({ readableSource, mixedSource }) => {
         await checkJournal(readableSource, reached);
         await checkJournal(mixedSource, reached);
       }),
@@ -356,7 +356,7 @@ describe(`balancing generated journals (seed ${parameters.seed}, ${parameters.nu
   it("does the same on transactions of any balance and size", async () => {
     const reached: Reached = new Map();
     await fc.assert(
-      fc.asyncProperty(balancingJournals, async (source) => {
+      fc.property(balancingJournals, async (source) => {
         await checkJournal(source, reached);
       }),
       parameters,
@@ -375,7 +375,7 @@ describe(`balancing generated journals (seed ${parameters.seed}, ${parameters.nu
   it("does the same on periodic transactions, whose fills only the service holds", async () => {
     const reached: Reached = new Map();
     await fc.assert(
-      fc.asyncProperty(balancingJournals, async (source) => {
+      fc.property(balancingJournals, async (source) => {
         await checkPeriodicJournal(source, reached);
       }),
       parameters,

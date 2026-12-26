@@ -14,7 +14,7 @@ This puts `ledgerlib` on your `PATH`, the name every other page uses.
 
 ### From a clone
 
-To run ledgerlib from a clone of the repository instead, you need Node 24.3 or later and pnpm 12.11.2, the versions in the repository's `package.json`.
+To run ledgerlib from a clone of the repository instead, you need Node 24.3 or later and pnpm 12.30.1, the versions in the repository's `package.json`.
 
 ```sh
 git clone https://github.com/yeojz/ledgerlib.git

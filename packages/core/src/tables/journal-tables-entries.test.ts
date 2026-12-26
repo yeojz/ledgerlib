@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { parse } from "../parser/parser.js";
 import { corruptedJournals, generatedJournals } from "../../test-support/journal-generator.js";
@@ -112,8 +112,8 @@ describe("journal tables' entries", () => {
     expectEntryRows(source);
   });
 
-  it("sit on their rows on generated journals", () => {
-    fc.assert(
+  it("sit on their rows on generated journals", async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ readableSource, mixedSource }) => {
         expectEntryRows(readableSource);
         expectEntryRows(mixedSource);
@@ -122,8 +122,8 @@ describe("journal tables' entries", () => {
     );
   });
 
-  it("sit on their rows on corrupted journals", () => {
-    fc.assert(fc.property(corruptedJournals, expectEntryRows), parameters);
+  it("sit on their rows on corrupted journals", async () => {
+    await fc.assert(fc.property(corruptedJournals, expectEntryRows), parameters);
   });
 });
 

@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { createHost, journalTablesKey, parse } from "@ledgerlib/core";
 import type { JournalSet, PostingView, RunResult, TransactionView } from "@ledgerlib/core";
 import { describe, expect, it } from "vitest";
@@ -446,7 +446,7 @@ describe("tags over views and columns", () => {
       exercised.set(what, (exercised.get(what) ?? 0) + 1);
     };
     await fc.assert(
-      fc.asyncProperty(journalSets, async ({ sources, focus }) => {
+      fc.property(journalSets, async ({ sources, focus }) => {
         const outcomes = await outcomesOfSet(setOf(sources, focus));
         const texts = Object.values(sources);
         if (texts.length > 1 && texts.every((text) => text.length === texts[0]?.length)) {

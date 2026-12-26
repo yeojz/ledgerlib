@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { Amount, CalendarDate, ParseResult, PostingView, RunResult } from "@ledgerlib/core";
 import { createHost, journalTablesKey, parse } from "@ledgerlib/core";
 import { describe, expect, it } from "vitest";
@@ -253,7 +253,7 @@ describe("lots over views and columns", () => {
 
   it("reaches disposals, several lots per posting, quantities past 2^53 and diagnostics under every booking method", async () => {
     await fc.assert(
-      fc.asyncProperty(lotsJournals, async (source) => {
+      fc.property(lotsJournals, async (source) => {
         const outcome = await outcomeOf(parse(source));
         tally(outcome);
       }),

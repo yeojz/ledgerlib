@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 /*
  * Journal sets for the generated tests of journal postings and of the reports that resolve
