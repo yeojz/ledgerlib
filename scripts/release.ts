@@ -6,8 +6,10 @@
  *   node scripts/release.ts prepare <auto|patch|minor|major> <ref> <default branch>
  *       prepare-release: writes the next version in every manifest and its changelog section, and
  *       gives the version as the step's output.
- *   node scripts/release.ts check-branch <version>
- *       prepare-release: refuses a release branch an earlier run left on the remote.
+ *   node scripts/release.ts check-base <release commit> <default branch>
+ *       prepare-release: refuses a release the default branch has moved past since it was prepared.
+ *   node scripts/release.ts check-branch <version> <release commit>
+ *       prepare-release: refuses a release branch on the remote that does not hold this release.
  *   node scripts/release.ts check-sync <version>
  *       tag-release: refuses unless every package and the changelog's top section name the version.
  *   node scripts/release.ts check-merged <release commit> <merge commit>
@@ -328,18 +330,42 @@ function prepare(io: ReleaseIo, bump: string, ref: string, defaultBranch: string
   io.say(`Prepared ${version}${first ? ", the first release" : `, after ${lastTag}`}.`);
 }
 
-function checkBranchOf(io: ReleaseIo, version: string): void {
-  const branch = `release/packages-v${version}`;
+/** The commit `branch` is at on origin, or undefined when origin has no such branch. */
+function remoteTip(io: ReleaseIo, branch: string): string | undefined {
   const listed = git(
     io,
     ["ls-remote", "--heads", "origin", `refs/heads/${branch}`],
-    "the remote's branches",
+    `${branch} on origin`,
   );
-  if (listed.trim() !== "") {
+  return listed.trim() === "" ? undefined : listed.split("\t")[0];
+}
+
+function checkBaseOf(io: ReleaseIo, releaseCommit: string, defaultBranch: string): void {
+  const preparedOn = git(
+    io,
+    ["rev-parse", `${releaseCommit}^`],
+    "the commit the release was prepared on",
+  ).trim();
+  const tip = remoteTip(io, defaultBranch);
+  if (tip !== preparedOn) {
     throw new Refusal(
-      `${branch} is on origin from an earlier run. Close its pull request if it has one, delete the branch, then run prepare-release again.`,
+      `The release was prepared on ${preparedOn}, but ${defaultBranch} is at ${tip ?? "no commit"} on origin, so tag-release would refuse it. Close the release's pull request and delete its branch if this run made them, then run prepare-release again.`,
     );
   }
+}
+
+function checkBranchOf(io: ReleaseIo, version: string, releaseCommit: string): void {
+  const branch = `release/packages-v${version}`;
+  const tip = remoteTip(io, branch);
+  if (tip === undefined) {
+    return;
+  }
+  if (tip !== releaseCommit) {
+    throw new Refusal(
+      `${branch} is on origin at ${tip}, which is not this run's release, ${releaseCommit}. Close its pull request if it has one, delete the branch, then choose Re-run failed jobs.`,
+    );
+  }
+  io.say(`${branch} is on origin already with this run's release.`);
 }
 
 function checkSyncOf(io: ReleaseIo, version: string): void {
@@ -512,9 +538,15 @@ export function prepareRelease(
   });
 }
 
-export function checkBranch(io: ReleaseIo, version: string): number {
+export function checkBase(io: ReleaseIo, releaseCommit: string, defaultBranch: string): number {
   return attempt(io, () => {
-    checkBranchOf(io, version);
+    checkBaseOf(io, releaseCommit, defaultBranch);
+  });
+}
+
+export function checkBranch(io: ReleaseIo, version: string, releaseCommit: string): number {
+  return attempt(io, () => {
+    checkBranchOf(io, version, releaseCommit);
   });
 }
 
@@ -601,7 +633,7 @@ const nodeIo: ReleaseIo = {
 };
 
 const usage =
-  "Usage: node scripts/release.ts prepare <auto|patch|minor|major> <ref> <default branch> | check-branch <version> | check-sync <version> | check-merged <release commit> <merge commit> | check-tag <ref type> <ref name> <default branch> | notes <version> | publish-order <version> <tarball>...";
+  "Usage: node scripts/release.ts prepare <auto|patch|minor|major> <ref> <default branch> | check-base <release commit> <default branch> | check-branch <version> <release commit> | check-sync <version> | check-merged <release commit> <merge commit> | check-tag <ref type> <ref name> <default branch> | notes <version> | publish-order <version> <tarball>...";
 
 function main(argv: readonly string[]): number {
   const [step, ...words] = argv;
@@ -609,8 +641,11 @@ function main(argv: readonly string[]): number {
   if (step === "prepare" && words.length === 3) {
     return prepareRelease(nodeIo, first, second, third);
   }
-  if (step === "check-branch" && words.length === 1) {
-    return checkBranch(nodeIo, first);
+  if (step === "check-base" && words.length === 2) {
+    return checkBase(nodeIo, first, second);
+  }
+  if (step === "check-branch" && words.length === 2) {
+    return checkBranch(nodeIo, first, second);
   }
   if (step === "check-sync" && words.length === 1) {
     return checkSync(nodeIo, first);
