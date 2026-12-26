@@ -1,0 +1,8 @@
+P 2026-01-01 ACME 20 USD
+
+commodity ACME
+    default
+
+2026-01-05 Broker
+    Assets:Brokerage  10 ACME
+    Equity:Opening

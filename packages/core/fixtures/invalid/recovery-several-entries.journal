@@ -1,0 +1,28 @@
+account Assets:Bank:Checking
+account Expenses:Food
+account Expenses:Transport
+
+2024-01-05 Example Grocer
+    Expenses:Food    $20.00
+    Assets:Bank:Checking
+
+2024-02-30 Example Grocer
+    Expenses:Food    $10.00
+    Assets:Bank:Checking
+
+2024-03-01 Example Bus Company
+    Expenses:Transport    $5.00
+    Assets:Bank:Checking
+
+2024-03-02 Example Grocer
+    Expenses:Food    $1,00.50
+    Assets:Bank:Checking
+2024-03-03 Example Grocer
+    Expenses:Food    $15.00
+    Assets:Bank:Checking
+
+    Expenses:Food    $2.00
+
+2024-03-04 Example Bus Company
+    Expenses:Transport    $3.00
+    Assets:Bank:Checking

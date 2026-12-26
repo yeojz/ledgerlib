@@ -1,0 +1,15 @@
+~ monthly
+    Expenses                  USD 1000.00
+    Assets:Bank:Checking
+
+~ monthly
+    Expenses:Food:Fruit       USD 100.00
+    Assets:Bank:Checking
+
+2024-01-05 Grocer
+    Expenses:Food:Fruit:Apple  USD 12.00
+    Assets:Bank:Checking
+
+2024-02-05 Grocer
+    Expenses:Food:Fruit:Apple  USD 9.00
+    Assets:Bank:Checking

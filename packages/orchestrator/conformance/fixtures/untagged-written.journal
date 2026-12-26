@@ -1,0 +1,17 @@
+tag UUID
+
+commodity USD
+    format 1,000.00 USD
+
+account Assets:Bank:Checking
+account Income:Salary
+
+2026-01-15 Example Employer
+    ; UUID: 00000000-0000-4000-8000-000000000003
+    Assets:Bank:Checking  3,000.00 USD
+    Income:Salary
+
+2026-01-31 * Example Landlord
+    ; UUID: 00000000-0000-4000-8000-000000000004
+    Income:Salary  -100.00 USD
+    Assets:Bank:Checking

@@ -1,0 +1,23 @@
+; The household's journal, named "household", which records what its members contribute as one total
+
+commodity USD
+    format 1,000.00 USD
+
+account Assets:Pool:Cash
+account Equity:Members:Funds
+    ; journal: member-a
+    ; journal: member-b
+    ; aggregates: Assets:Shared:Household
+account Expenses:Utilities
+
+2026-01-31 * Members' contributions for January
+    Assets:Pool:Cash                 800.00 USD
+    Equity:Members:Funds
+
+2026-01-31 * Electricity
+    Expenses:Utilities               120.00 USD
+    Assets:Pool:Cash
+
+2026-02-28 * Members' contributions for February
+    Assets:Pool:Cash                 800.00 USD
+    Equity:Members:Funds

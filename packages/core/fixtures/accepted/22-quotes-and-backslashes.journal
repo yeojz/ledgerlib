@@ -1,0 +1,23 @@
+2024-05-01 Say "hi", ok
+    Expenses:Gifts                 10.00 EUR
+    Assets:Cash
+
+2024-05-02 * (Q"1) Odd " quote
+    Expenses:Gifts                 11.00 EUR
+    Assets:Cash
+
+2024-05-03 Back\slash, shop
+    Expenses:Gifts                 12.00 EUR
+    Assets:Cash
+
+2024-05-04 Ends in backslash\
+    Expenses:Gifts                 13.00 EUR
+    Assets:Cash
+
+2024-05-05 Both \" mixed, "x"\
+    Expenses:Gifts                 14.00 EUR
+    Assets:Cash
+
+2024-05-06 Trailing quote"  ; note with "quote" and \ back
+    Expenses:Gifts                 15.00 EUR
+    Assets:Cash

@@ -1,0 +1,10 @@
+#ledgerlib option prices from ["market"]
+
+; One price here, the rest in the price journal.
+P 2024-01-25 EUR $1.15
+
+2024-01-05 Opening balances
+    Assets:Brokerage               10 ACME
+    Assets:Bank:Euro              200.00 EUR
+    Assets:Bank:Checking        $1,000.00
+    Equity:Opening

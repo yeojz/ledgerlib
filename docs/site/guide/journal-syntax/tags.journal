@@ -1,0 +1,17 @@
+#ledgerlib rule tags/undeclared-tag warning
+
+account Assets:Bank:Checking
+account Expenses:Food
+
+tag Trip
+    check value =~ /^(market|beach)$/
+
+2024-03-01 Grocery store
+    ; Trip: market
+    Expenses:Food    20.00 USD
+    Assets:Bank:Checking
+
+2024-03-02 Grocery store
+    ; trip: beach
+    Expenses:Food    15.00 USD  ; Receipt: 1001
+    Assets:Bank:Checking

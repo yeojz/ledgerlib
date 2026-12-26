@@ -1,0 +1,9 @@
+2024-01-01 Before the line
+    Expenses:Food    1.000 EUR
+    Assets:Bank:Checking
+
+--decimal-comma
+
+2024-01-02 After the line
+    Expenses:Food    1.000 EUR
+    Assets:Bank:Checking

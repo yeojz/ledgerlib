@@ -1,0 +1,18 @@
+; Prices for an invented stock and an invented currency pair.
+P 2024-01-15 ACME $20.00
+P 2024/01/16 ACME $21.50
+P 2024-01-17 09:30:00 ACME $22.00
+P 2024-01-17 16:00:00 ACME $22.25 ; closing price
+P 2024-01-18 ACME $23.00;no space before the note
+P 2024-01-19 EUR 1.10 USD
+P 2024-01-20 EUR 1,000.50 USD
+P 2024-01-21 ACME 24
+P 2024-01-22 ACME 0 USD
+P 2024-01-23 ACME -5 USD
+P	2024-01-24	ACME	$25.00
+P 2024-01-25 ACME $26.00   ; two spaces before the note
+P2024-01-25 ACME $26.50
+
+2024-01-26 Opening
+    Assets:Brokerage              10 ACME
+    Equity:Opening

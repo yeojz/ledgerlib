@@ -1,0 +1,19 @@
+{
+  "name": "@ledgerlib/bench",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local benchmark of the ledgerlib command-line tool against ledger",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "memory": "pnpm --filter @ledgerlib/bench... build && node dist/memory.js"
+  },
+  "devDependencies": {
+    "@ledgerlib/core": "workspace:*",
+    "@ledgerlib/orchestrator": "workspace:*",
+    "@ledgerlib/plugins": "workspace:*",
+    "@ledgerlib/store": "workspace:*"
+  }
+}

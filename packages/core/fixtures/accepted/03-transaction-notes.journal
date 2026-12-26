@@ -1,0 +1,14 @@
+2024-03-01 Grocery Store  ; weekly shop
+    Expenses:Groceries              50.00 EUR
+    Assets:Bank:Savings
+
+2024-03-02 * Greengrocer
+    ; bought for the party
+    ; second note line
+    Expenses:Groceries              33.00 EUR
+    Assets:Bank:Savings
+
+2024-03-03 (77) Hypermarket  ; header note
+    ; and a note on the next line
+    Expenses:Groceries              20.00 EUR
+    Assets:Bank:Savings

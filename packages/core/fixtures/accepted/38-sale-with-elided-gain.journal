@@ -1,0 +1,15 @@
+; A sale may leave the gain posting without an amount: ledger fills in what balances the basis.
+
+2024-01-10 Buy ACME
+    Assets:Brokerage              10 ACME {USD 20.00} [2024-01-10]
+    Assets:Cash                   USD -200.00
+
+2024-02-01 Sell ACME at a gain
+    Assets:Cash                   USD 125.00
+    Assets:Brokerage              -5 ACME {USD 20.00} [2024-01-10] @ USD 25.00
+    Income:Gains
+
+2024-02-02 Sell the rest at a loss
+    Assets:Cash                   USD 90.00
+    Assets:Brokerage              -5 ACME {USD 20.00} [2024-01-10] @ USD 18.00
+    Income:Gains

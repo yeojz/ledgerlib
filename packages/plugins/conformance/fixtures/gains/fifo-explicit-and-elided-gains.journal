@@ -1,0 +1,42 @@
+; Every sale writes the basis it closes and a gain posting, some with the amount and some without.
+
+account Assets:Brokerage
+    ; booking: fifo
+account Assets:Cash
+account Equity:Opening
+account Income:Gains
+
+commodity ACME
+commodity USD
+
+2024-01-01 Opening balance
+    Assets:Cash                   USD 10,000.00
+    Equity:Opening
+
+2024-01-10 Buy ACME
+    Assets:Brokerage              10 ACME {USD 20.00} [2024-01-10]
+    Assets:Cash                   USD -200.00
+
+2024-01-20 Buy more ACME at a cost
+    Assets:Brokerage              10 ACME {USD 22.00} [2024-01-20] @ USD 22.00
+    Assets:Cash                   USD -220.00
+
+2024-02-15 Sell ACME at a gain, gain written
+    Assets:Cash                   USD 125.00
+    Assets:Brokerage              -5 ACME {USD 20.00} [2024-01-10] @ USD 25.00
+    Income:Gains                  USD -25.00
+
+2024-02-20 Sell ACME at a gain, gain left to ledger
+    Assets:Cash                   USD 150.00
+    Assets:Brokerage              -5 ACME {USD 20.00} [2024-01-10] @ USD 30.00
+    Income:Gains
+
+2024-03-05 Sell ACME at a loss, gain written
+    Assets:Cash                   USD 90.00
+    Assets:Brokerage              -5 ACME {USD 22.00} [2024-01-20] @ USD 18.00
+    Income:Gains                  USD 20.00
+
+2024-03-10 Sell the rest at a loss, gain left to ledger
+    Assets:Cash                   USD 100.00
+    Assets:Brokerage              -5 ACME {USD 22.00} [2024-01-20] @ USD 20.00
+    Income:Gains

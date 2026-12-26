@@ -1,0 +1,1 @@
+Not a part: the wildcard names .journal files only.

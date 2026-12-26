@@ -1,0 +1,9 @@
+2024-05-01 Grocery Store
+    Expenses:Groceries              45.00 EUR
+    Assets:Bank:Savings
+
+) this line is not an entry
+
+2024-05-02 Greengrocer
+    Expenses:Groceries              12.00 EUR
+    Assets:Bank:Savings

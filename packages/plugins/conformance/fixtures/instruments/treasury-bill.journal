@@ -1,0 +1,26 @@
+; Ten units of a six-month bill bought at SGD 980.00 and repaid at a face value of SGD 1,000.00.
+
+account Assets:Bank:Checking
+account Assets:Bills:Six
+    ; instrument: bill
+    ; maturity: 2026-08-01
+    ; day-count: act/365
+    ; face: SGD 1,000.00
+account Equity:Opening
+account Income:Interest
+
+commodity SGD
+commodity TBILLA
+
+2026-01-01 Opening balance
+    Assets:Bank:Checking          SGD 20,000.00
+    Equity:Opening
+
+2026-02-01 Buy treasury bill
+    Assets:Bills:Six              10 TBILLA @ SGD 980.00
+    Assets:Bank:Checking
+
+2026-08-01 Treasury bill matures
+    Assets:Bills:Six              -10 TBILLA {SGD 980.00} @ SGD 1,000.00
+    Assets:Bank:Checking          SGD 10,000.00
+    Income:Interest

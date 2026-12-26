@@ -1,0 +1,16 @@
+; A value that rounds to zero at its display precision is hidden, while parents add the exact values.
+P 2024-01-02 ACME 0.004 USD
+P 2024-01-02 EUR $1000.00
+
+2024-01-03 Opening balances
+    Assets:Brokerage                1 ACME
+    Assets:Other                   -1 ACME
+    Assets:Cash                  1.00 USD
+    Assets:Spare                 2.00 EUR
+    Equity:Opening
+
+2024-01-04 Buy a little
+    Assets:Brokerage:Lot            2 ACME
+    Assets:Cash                 -1.00 USD
+    Assets:Savings                 $1.00
+    Equity:Opening

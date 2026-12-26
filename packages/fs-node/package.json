@@ -1,0 +1,62 @@
+{
+  "name": "@ledgerlib/fs-node",
+  "version": "0.0.0",
+  "description": "Node.js file store, config file search and package importer for ledgerlib",
+  "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/fs-node#readme",
+  "bugs": {
+    "url": "https://github.com/yeojz/ledgerlib/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeojz/ledgerlib.git",
+    "directory": "packages/fs-node"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.d.ts.map",
+    "NOTICE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "@ledgerlib/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal": {
+      "@ledgerlib/source": "./src/internal.ts",
+      "types": "./dist/internal.d.ts",
+      "default": "./dist/internal.js"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./internal": {
+        "types": "./dist/internal.d.ts",
+        "default": "./dist/internal.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/bundle-package.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ledgerlib/orchestrator": "workspace:*",
+    "@ledgerlib/store": "workspace:*"
+  },
+  "devDependencies": {
+    "@ledgerlib/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@ledgerlib/core": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24.3"
+  }
+}

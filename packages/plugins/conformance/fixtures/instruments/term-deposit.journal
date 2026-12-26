@@ -1,0 +1,27 @@
+; A six-month term deposit at 3.50% simple interest on act/365, repaid with its interest at maturity.
+
+account Assets:Bank:Checking
+account Assets:Deposits:Term
+    ; instrument: deposit
+    ; maturity: 2026-07-15
+    ; rate: 3.50%
+    ; day-count: act/365
+    ; compounding: simple
+    ; payout: maturity
+account Equity:Opening
+account Income:Interest
+
+commodity SGD
+
+2026-01-01 Opening balance
+    Assets:Bank:Checking          SGD 20,000.00
+    Equity:Opening
+
+2026-01-15 Place term deposit
+    Assets:Deposits:Term          SGD 10,000.00
+    Assets:Bank:Checking
+
+2026-07-15 Term deposit matures
+    Assets:Bank:Checking          SGD 10,173.56
+    Assets:Deposits:Term          SGD -10,000.00
+    Income:Interest

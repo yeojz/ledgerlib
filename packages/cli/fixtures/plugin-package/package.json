@@ -1,0 +1,8 @@
+{
+  "name": "@example.com/ledgerlib-transaction-count",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A third-party plugin used to test that the command-line tool loads installed packages",
+  "type": "module",
+  "exports": "./index.js"
+}

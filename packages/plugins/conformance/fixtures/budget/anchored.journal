@@ -1,0 +1,19 @@
+~ weekly
+    Expenses:Food          USD 100.00
+    Assets:Bank:Checking
+
+~ monthly from 2024-01-15
+    Expenses:Rent          USD 1000.00
+    Assets:Bank:Checking
+
+~ monthly from 2024-01-31 until 2024-04
+    Expenses:Books         USD 10.00
+    Assets:Bank:Checking
+
+2024-01-02 Grocer
+    Expenses:Food          USD 10.00
+    Assets:Bank:Checking
+
+2024-03-30 Grocer
+    Expenses:Food          USD 10.00
+    Assets:Bank:Checking

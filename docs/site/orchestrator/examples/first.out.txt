@@ -1,0 +1,7 @@
+true
+          -45.00 SGD  Assets:Bank:Checking
+           45.00 SGD  Expenses:Groceries
+--------------------
+                   0
+
+[{"kind":"account","account":"Assets:Bank:Checking","depth":0,"amounts":[{"commodity":"SGD","quantity":"-45.00"}]},{"kind":"account","account":"Expenses:Groceries","depth":0,"amounts":[{"commodity":"SGD","quantity":"45.00"}]},{"kind":"grand-total","amounts":[]}]

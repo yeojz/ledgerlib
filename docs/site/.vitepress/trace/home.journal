@@ -1,0 +1,12 @@
+; Household accounts, invented for this page
+account Assets:Bank:Checking
+P 2024-01-31 ACME 20.00 SGD
+
+2024-02-01 * Example Grocer
+    ; UUID: 00000000-0000-4000-8000-000000000001
+    Expenses:Groceries  45.00 SGD
+    Assets:Bank:Checking
+
+2024-02-03 Example Broker
+    Assets:Brokerage  5 ACME @ 20.00 SGD
+    Assets:Bank:Checking  -100.00 SGD

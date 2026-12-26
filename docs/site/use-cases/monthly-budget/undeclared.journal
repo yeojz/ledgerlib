@@ -1,0 +1,78 @@
+#ledgerlib rule accounts/undeclared-account error
+
+account Assets:Envelopes:Unassigned
+account Assets:Envelopes:Food
+account Assets:Envelopes:Rent
+account Assets:Envelopes:Fun
+account Equity:Opening
+account Income:Salary
+account Expenses:Food
+account Expenses:Rent
+account Expenses:Fun
+account Expenses:Gifts
+
+~ monthly
+    Expenses:Food                    $400.00
+    Expenses:Rent                  $1,200.00
+    Expenses:Fun                     $100.00
+    Assets:Envelopes
+
+2024-01-01 * Opening balance
+    Assets:Envelopes:Unassigned      $500.00
+    Equity:Opening
+
+2024-01-05 * Employer
+    Assets:Envelopes:Unassigned    $3,000.00
+    Income:Salary
+
+2024-01-05 * Fill the envelopes
+    Assets:Envelopes:Food            $400.00
+    Assets:Envelopes:Rent          $1,200.00
+    Assets:Envelopes:Fun             $100.00
+    Assets:Envelopes:Unassigned
+
+2024-01-06 * Landlord
+    Expenses:Rent                  $1,200.00
+    Assets:Envelopes:Rent
+
+2024-01-14 * Grocery store
+    Expenses:Food                    $180.00
+    Assets:Envelopes:Food
+
+2024-01-21 * Cinema
+    Expenses:Fun                      $40.00
+    Assets:Envelopes:Fun
+
+2024-01-28 * Grocery store
+    Expenses:Food                    $190.00
+    Assets:Envelopes:Food
+
+2024-02-05 * Employer
+    Assets:Envelopes:Unassigned    $3,000.00
+    Income:Salary
+
+2024-02-05 * Fill the envelopes
+    Assets:Envelopes:Food            $400.00
+    Assets:Envelopes:Rent          $1,200.00
+    Assets:Envelopes:Fun             $100.00
+    Assets:Envelopes:Unassigned
+
+2024-02-06 * Landlord
+    Expenses:Rent                  $1,200.00
+    Assets:Envelopes:Rent
+
+2024-02-11 * Grocery store
+    Expenses:Food                    $260.00
+    Assets:Envelopes:Food
+
+2024-02-17 * Gift shop
+    Expenses:Gifts                    $50.00
+    Assets:Envelopes:Unassigned
+
+2024-02-24 * Grocery store
+    Expenses:Food                    $210.00
+    Assets:Envelopes:Food
+
+2024-02-25 * Move from fun
+    Assets:Envelopes:Food             $70.00
+    Assets:Envelopes:Fun

@@ -1,0 +1,6 @@
+account Expenses:Food
+    payee Grocer
+
+2026-01-05 Grocer
+    Expenses:Unknown  50 USD
+    Assets:Bank:Checking

@@ -1,0 +1,17 @@
+; Every price here comes from a cost: each @ and @@ records its commodity's price on its date.
+
+2024-01-10 Buy ACME at a unit cost
+    Assets:Brokerage              10 ACME @ USD 20.00
+    Assets:Cash                   USD -200.00
+
+2024-01-20 Buy ACME for a total cost
+    Assets:Brokerage              5 ACME @@ USD 110.00
+    Assets:Cash                   USD -110.00
+
+2024-02-01 Buy BETA at a unit cost
+    Assets:Brokerage              4 BETA @ EUR 12.50
+    Assets:Cash:EUR               EUR -50.00
+
+2024-02-10 Sell ACME at a cost
+    Assets:Cash                   USD 125.00
+    Assets:Brokerage              -5 ACME @ USD 25.00

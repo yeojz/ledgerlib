@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.middle.json",
+  "compilerOptions": {
+    "types": []
+  }
+}

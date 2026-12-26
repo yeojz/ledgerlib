@@ -1,0 +1,11 @@
+; USD is the commodity ACME was paid in, so -V leaves it alone although a P line prices USD in EUR.
+
+P 2024-01-20 USD 0.90 EUR
+
+2024-01-10 Buy ACME at a cost
+    Assets:Brokerage              10 ACME @ USD 20.00
+    Assets:Cash                   USD -200.00
+
+2024-01-12 Deposit
+    Assets:Cash                   USD 500.00
+    Equity:Opening

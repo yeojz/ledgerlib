@@ -1,0 +1,10 @@
+2024-04-01 Property Owner
+    ; reference: REF-1
+    ; category: housing
+    Expenses:Rent                2,400.00 EUR
+    Assets:Bank:Savings
+
+2024-04-02 Insurer
+    Expenses:Insurance             180.00 EUR  ; reference: REF-2
+    ; renewal: 2025-04-02
+    Assets:Bank:Savings                         ; method: transfer

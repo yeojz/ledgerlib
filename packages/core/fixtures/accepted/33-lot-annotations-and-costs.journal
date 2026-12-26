@@ -1,0 +1,30 @@
+; Lot prices, lot dates, lot notes and costs after a posting amount.
+
+2024-01-10 Buy ACME at a lot price
+    Assets:Brokerage              10 ACME {USD 20.00} [2024-01-10] (first lot)
+    Assets:Cash                   USD -200.00
+
+2024-01-11 Buy ACME at a cost
+    Assets:Brokerage              5 ACME @ USD 21.00
+    Assets:Cash                   USD -105.00
+
+2024-01-12 Buy ACME for a total cost
+    Assets:Brokerage              10 ACME @@ USD 250.00  ; total
+    Assets:Cash                   USD -250.00
+
+2024-01-13 Buy ACME at a fixated price
+    Assets:Brokerage              10 ACME {= USD 22.00}
+    Assets:Cash                   USD -220.00
+
+2024-01-14 Buy ACME at a fixated cost
+    Assets:Brokerage              10 ACME @ =USD 23.00
+    Assets:Cash                   USD -230.00
+
+2024-01-15 Buy ACME without blanks
+    Assets:Brokerage              10 ACME[2024/01/15]{USD 24.00}(tight)@USD 24.00
+    Assets:Cash                   USD -240.00
+
+2024-02-01 Sell ACME from a lot
+    Assets:Cash                   USD 250.00
+    Assets:Brokerage              -10 ACME {USD 20.00} [2024-01-10] @ USD 25.00
+    Income:Gains                  USD -50.00

@@ -1,0 +1,5 @@
+{
+  "name": "@example.com/demo",
+  "private": true,
+  "type": "module"
+}

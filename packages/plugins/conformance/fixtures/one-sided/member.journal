@@ -1,0 +1,27 @@
+; A member's journal, named "member", that points at the household's journal from one side only
+
+commodity USD
+    format 1,000.00 USD
+
+account Assets:Bank:Checking
+account Assets:Shared:Household
+    ; journal: household
+    ; remote: Equity:Contributions:Members
+account Equity:Opening
+account Expenses:Groceries
+
+2026-01-01 * Opening balance
+    Assets:Bank:Checking           2,000.00 USD
+    Equity:Opening
+
+2026-01-10 * Household contribution
+    Assets:Shared:Household          500.00 USD
+    Assets:Bank:Checking
+
+2026-01-18 * Groceries
+    Expenses:Groceries                40.00 USD
+    Assets:Bank:Checking
+
+2026-02-10 * Household contribution
+    Assets:Shared:Household          500.00 USD
+    Assets:Bank:Checking

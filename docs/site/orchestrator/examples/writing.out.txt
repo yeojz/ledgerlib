@@ -1,0 +1,22 @@
+true {"address":"home.journal","version":"5b4ff7a0f3bec8e475e354c06981d0ad","changed":true}
+account Expenses:Dining
+true {"address":"home.journal","version":"ab9dd3d9e3a0d5b455ddf699a3419a3d","changed":true}
+2024-02-10 Example Cafe
+    ; UUID: 7c1e0a52-3d4b-4e8f-9a61-2b5c8d0e4f13
+    Expenses:Dining  12.00 SGD
+    Assets:Bank:Checking
+true {"address":"home.journal","version":"ab9dd3d9e3a0d5b455ddf699a3419a3d","changed":false}
+false [{"on":"request","kind":"journal","code":"journal/moved","subject":"home.journal","message":"home.journal is at version ab9dd3d9e3a0d5b455ddf699a3419a3d, not the expected version 60e91b8942debd1ac847c80bd78571da, so something changed it after it was read. Read it again, then send the write with its new version."}]
+account Assets:Bank:Checking
+account Expenses:Groceries
+account Expenses:Dining
+
+2024-02-01 * Example Grocer
+    Expenses:Groceries  45.00 SGD
+    Assets:Bank:Checking
+
+2024-02-10 Example Cafe
+    ; UUID: 7c1e0a52-3d4b-4e8f-9a61-2b5c8d0e4f13
+    Expenses:Dining  12.00 SGD
+    Assets:Bank:Checking
+

@@ -1,0 +1,61 @@
+{
+  "name": "@ledgerlib/orchestrator",
+  "version": "0.0.0",
+  "description": "Runs ledgerlib journal sets from a journal store and a config, and answers in one JSON response",
+  "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/orchestrator#readme",
+  "bugs": {
+    "url": "https://github.com/yeojz/ledgerlib/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeojz/ledgerlib.git",
+    "directory": "packages/orchestrator"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.d.ts.map",
+    "NOTICE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "@ledgerlib/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal": {
+      "@ledgerlib/source": "./src/internal.ts",
+      "types": "./dist/internal.d.ts",
+      "default": "./dist/internal.js"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./internal": {
+        "types": "./dist/internal.d.ts",
+        "default": "./dist/internal.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/bundle-package.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ledgerlib/plugins": "workspace:*",
+    "@ledgerlib/store": "workspace:*",
+    "semver": "7.8.6"
+  },
+  "devDependencies": {
+    "@ledgerlib/core": "workspace:*",
+    "@types/semver": "7.8.0"
+  },
+  "peerDependencies": {
+    "@ledgerlib/core": "workspace:*"
+  }
+}

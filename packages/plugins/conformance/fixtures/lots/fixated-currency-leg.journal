@@ -1,0 +1,7 @@
+; Fixing the currency leg keeps SGD 260.00 whatever USD is worth later.
+
+2024-01-10 Hold dollars at a fixed translation
+    Assets:Cash:USD               USD 200.00 {=SGD 1.30}
+    Equity:Opening                SGD -260.00
+
+P 2024-06-01 USD SGD 1.40

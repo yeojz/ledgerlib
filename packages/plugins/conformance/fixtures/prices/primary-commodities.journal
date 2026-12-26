@@ -1,0 +1,19 @@
+; A commodity some price is written in is never valued by -V, whatever the date of that price.
+P 2024-01-11 USD 0.40 ZETA
+P 2024-03-01 GAMA 2.00 USD
+
+; ACME is priced in XYZ and XYZ in dollars, so -V stops at XYZ and leaves XYZ alone.
+P 2024-01-05 ACME 2 XYZ
+P 2024-01-05 XYZ $3
+
+; WIDGET is only ever priced, so -V converts it.
+P 2024-01-06 WIDGET 4.50 EUR
+
+2024-01-02 Opening balances
+    Assets:Bank:Checking          100.00 USD
+    Assets:Bank:Gama               30.00 GAMA
+    Assets:Brokerage                  10 ACME
+    Assets:Brokerage:Spare             6 XYZ
+    Assets:Bank:Euro               20.00 EUR
+    Assets:Widgets                     8 WIDGET
+    Equity:Opening

@@ -1,0 +1,11 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Ledgerlib inset double L journal rules icon</title>
+  <desc>Two offset L forms with a top-aligned, inset long-long-short journal-rule group.</desc>
+  <!-- Transparent canvas. -->
+  <rect x="144" y="144" width="736" height="736" rx="184" fill="#102A43"/>
+  <!-- The double-L monogram remains unchanged. -->
+  <path d="M320 300V694C320 723 343 746 372 746H542" stroke="#EAF3F8" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 300V584C500 613 523 636 552 636H672" stroke="#22C3A6" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inset top-aligned journal rules balance the outside margins. -->
+  <path d="M626 320H766M626 392H766M626 464H708" stroke="#EAF3F8" stroke-width="28" stroke-linecap="round"/>
+</svg>

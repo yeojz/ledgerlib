@@ -1,0 +1,25 @@
+; A member's journal, named "member-b", which declares nothing about the household
+
+commodity USD
+    format 1,000.00 USD
+
+account Assets:Bank:Checking
+account Assets:Shared:Household
+account Equity:Opening
+account Expenses:Groceries
+
+2026-01-01 * Opening balance
+    Assets:Bank:Checking           1,000.00 USD
+    Equity:Opening
+
+2026-01-12 * Household contribution
+    Assets:Shared:Household          300.00 USD
+    Assets:Bank:Checking
+
+2026-01-18 * Groceries
+    Expenses:Groceries                40.00 USD
+    Assets:Bank:Checking
+
+2026-02-12 * Household contribution
+    Assets:Shared:Household          300.00 USD
+    Assets:Bank:Checking

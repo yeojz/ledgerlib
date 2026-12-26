@@ -1,0 +1,56 @@
+{
+  "name": "@ledgerlib/plugins",
+  "version": "0.0.0",
+  "description": "The built-in plugins for ledgerlib: commodities, accounts, balancing, journal-references, budget, tags, prices, uuid, balance, register, lots, instruments, format and print",
+  "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/plugins#readme",
+  "bugs": {
+    "url": "https://github.com/yeojz/ledgerlib/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeojz/ledgerlib.git",
+    "directory": "packages/plugins"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.d.ts.map",
+    "NOTICE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "@ledgerlib/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal": {
+      "@ledgerlib/source": "./src/internal.ts",
+      "types": "./dist/internal.d.ts",
+      "default": "./dist/internal.js"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./internal": {
+        "types": "./dist/internal.d.ts",
+        "default": "./dist/internal.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/bundle-package.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@ledgerlib/core": "workspace:*",
+    "fast-check": "^4.10.2"
+  },
+  "peerDependencies": {
+    "@ledgerlib/core": "workspace:*"
+  }
+}

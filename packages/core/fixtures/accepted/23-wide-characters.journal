@@ -1,0 +1,17 @@
+; Wide, astral and combining characters in commodities and accounts
+2024-03-01 * Coins in a jar
+    Assets:貯金箱                   12 金貨
+    Equity:Opening
+
+2024-03-02 * Biscuits
+    Assets:Pantry                    2 🍪
+    Equity:Opening
+
+2024-03-03 * Combining mark in a commodity
+    Assets:Café             4 Xé
+    Equity:Opening
+
+2024-03-04 * Hangul and euro
+    Assets:원화                      5 원
+    Assets:Euro                      7 €
+    Equity:Opening

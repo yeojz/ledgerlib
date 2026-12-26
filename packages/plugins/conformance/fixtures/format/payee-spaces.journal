@@ -1,0 +1,12 @@
+#ledgerlib option format indent 2
+#ledgerlib option format amount-column 44
+
+; A payee with runs of spaces, uneven blanks between the date, status, code and payee, and an inline note.
+
+2024-01-02   *   (102)   Corner  Shop   Ltd	 ; paid in cash
+      Expenses:Food     12.00 USD
+	Assets:Bank:Checking
+
+2024-01-03 !(103) Example  Grocer
+    Expenses:Food  25.00 USD
+    Assets:Bank:Checking

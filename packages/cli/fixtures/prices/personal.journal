@@ -1,0 +1,5 @@
+#ledgerlib option prices from ["market"]
+
+2024-01-02 Buy shares
+    Assets:Brokerage  10 ACME
+    Equity:Opening

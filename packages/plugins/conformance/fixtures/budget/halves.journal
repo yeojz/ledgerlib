@@ -1,0 +1,19 @@
+~ monthly
+    Expenses:Food   USD 100
+    Assets:Bank:Checking
+
+2024-01-05 Grocer
+    Expenses:Food   USD 3.5
+    Assets:Bank:Checking
+
+2024-02-05 Grocer
+    Expenses:Food   USD 4.5
+    Assets:Bank:Checking
+
+2024-03-05 Grocer
+    Expenses:Food   USD 0.5
+    Assets:Bank:Checking
+
+2024-04-05 Grocer
+    Expenses:Food   USD -2.5
+    Assets:Bank:Checking

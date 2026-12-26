@@ -1,0 +1,52 @@
+{
+  "name": "@ledgerlib/core",
+  "version": "0.0.0",
+  "description": "Lossless parser into rows and columns, and plugin host, for ledger-compatible journals",
+  "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/yeojz/ledgerlib/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeojz/ledgerlib.git",
+    "directory": "packages/core"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.d.ts.map",
+    "NOTICE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "@ledgerlib/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./columns": {
+      "@ledgerlib/source": "./src/columns.ts",
+      "types": "./dist/columns.d.ts",
+      "default": "./dist/columns.js"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./columns": {
+        "types": "./dist/columns.d.ts",
+        "default": "./dist/columns.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/bundle-package.ts",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.2"
+  }
+}

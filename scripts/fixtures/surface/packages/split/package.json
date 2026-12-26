@@ -1,0 +1,8 @@
+{
+  "name": "@example.com/split",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@example.com/base": "workspace:*"
+  }
+}

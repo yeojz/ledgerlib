@@ -1,0 +1,17 @@
+           87.00 SGD  Expenses
+           12.00 SGD    Dining
+           75.00 SGD    Groceries
+--------------------
+           87.00 SGD
+
+[{"name":"home","address":"home.journal","version":"53479d1cda1de01f55e23f0defa74e32"}]
+3 2
+2024-02-01 Example Grocer       Expenses:Groceries        45.00 SGD    45.00 SGD
+2024-02-03 Example Cafe         Expenses:Dining           12.00 SGD    57.00 SGD
+
+true [{"name":"draft"}]
+           -6.50 SGD  Assets:Bank:Checking
+            6.50 SGD  Expenses:Dining
+--------------------
+                   0
+

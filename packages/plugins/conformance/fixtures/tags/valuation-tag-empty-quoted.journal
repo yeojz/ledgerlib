@@ -1,0 +1,5 @@
+P 2026-01-01 ACME 20 USD
+
+2026-01-05 Broker
+    Assets:Brokerage  10 ACME  ; VALUE:: ""
+    Equity:Opening

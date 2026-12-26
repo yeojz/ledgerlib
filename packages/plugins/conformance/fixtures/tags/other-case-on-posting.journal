@@ -1,0 +1,10 @@
+account Expenses:Food
+account Assets:Bank:Checking
+commodity USD
+
+tag Trip
+
+2024-01-01 Example Grocer
+    ; Trip: market
+    Expenses:Food  10 USD  ; trip: beach
+    Assets:Bank:Checking

@@ -1,0 +1,24 @@
+account Assets:Bank:Checking
+account Expenses:Food
+account Expenses:Travel
+account Income:Salary
+tag UUID
+commodity EUR
+commodity USD
+  format 1,000.00 USD
+
+2026/01/15 Example Employer
+  ; UUID: 00000000-0000-4000-8000-0000000000a1
+  Assets:Bank:Checking     3,000.00 USD
+  Income:Salary
+
+2026/02/01 * (1001) Example Grocer
+  ; weekly shop
+  ; UUID: 00000000-0000-4000-8000-000000000001
+  Expenses:Food     50.00 USD   ; fresh produce
+  Assets:Bank:Checking
+
+2026-02-10 Example Airline
+  ; UUID: 00000000-0000-4000-8000-000000000002
+  Expenses:Travel     250 EUR
+  Assets:Bank:Checking     -250 EUR

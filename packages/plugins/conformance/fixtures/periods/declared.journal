@@ -1,0 +1,17 @@
+account Income:Salary
+account Assets
+
+2024-01-05 Example Grocer
+    Expenses:Food:Groceries        USD 50.00
+    Assets:Bank:Checking
+
+account Assets:Bank:Checking
+account Liabilities:Card
+
+2024-01-10 Example Employer
+    Assets:Bank:Checking           USD 1000.00
+    Income:Salary
+
+2024-02-12 Example Cafe
+    Liabilities:Card               USD -20.00
+    Expenses:Food:Dining

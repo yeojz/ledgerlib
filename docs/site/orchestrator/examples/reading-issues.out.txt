@@ -1,0 +1,4 @@
+false [{"on":"request","kind":"journal","code":"journal/missing","subject":"away.journal","message":"No journal at away.journal."}]
+false
+{"on":"line","journal":"home","address":"home.journal","line":1,"column":1,"severity":"error","code":"balancing/unbalanced","message":"The postings do not add up to zero; they are off by 5.00 SGD. Change an amount, or leave one posting without an amount so it takes up the difference."}
+{"on":"request","kind":"journal","code":"journal/has-errors","subject":"home.journal","message":"home.journal has an error, so balance did not run. Fix the errors the diagnostics list, then try again."}

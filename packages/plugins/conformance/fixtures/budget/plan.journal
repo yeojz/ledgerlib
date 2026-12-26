@@ -1,0 +1,28 @@
+~ monthly
+    Expenses:Food          USD 400.00
+    Expenses:Rent          USD 1000.00
+    Assets:Bank:Checking
+
+~ yearly
+    Expenses:Travel        USD 1200.00
+    Assets:Bank:Checking
+
+2024-01-05 Grocer
+    Expenses:Food:Fruit    USD 150.00
+    Assets:Bank:Checking
+
+2024-01-10 Landlord
+    Expenses:Rent          USD 1000.00
+    Assets:Bank:Checking
+
+2024-02-03 Grocer
+    Expenses:Food          USD 500.00
+    Assets:Bank:Checking
+
+2024-02-20 Cinema
+    Expenses:Fun           USD 30.00
+    Assets:Bank:Checking
+
+2024-03-15 Airline
+    Expenses:Travel        USD 300.00
+    Assets:Bank:Checking

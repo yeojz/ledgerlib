@@ -1,0 +1,858 @@
+{
+  "runs": [
+    {
+      "id": "glance",
+      "command": "ledgerlib balance --depth 1 accounts.journal",
+      "status": 0,
+      "stdout": [
+        "        9,430.00 USD  Assets",
+        "       -6,000.00 USD  Equity",
+        "        2,670.00 USD  Expenses",
+        "       -6,010.00 USD  Income",
+        "          -90.00 USD  Liabilities",
+        "--------------------",
+        "                   0",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "accounts.journal",
+          "from": 14,
+          "to": 17
+        },
+        {
+          "file": "accounts.journal",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "file": "accounts.journal",
+          "from": 23,
+          "to": 25
+        },
+        {
+          "file": "accounts.journal",
+          "from": 27,
+          "to": 29
+        },
+        {
+          "file": "accounts.journal",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "file": "accounts.journal",
+          "from": 35,
+          "to": 37
+        },
+        {
+          "file": "accounts.journal",
+          "from": 39,
+          "to": 41
+        },
+        {
+          "file": "accounts.journal",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "file": "accounts.journal",
+          "from": 47,
+          "to": 49
+        },
+        {
+          "file": "accounts.journal",
+          "from": 51,
+          "to": 53
+        },
+        {
+          "file": "accounts.journal",
+          "from": 55,
+          "to": 57
+        },
+        {
+          "file": "accounts.journal",
+          "from": 59,
+          "to": 61
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 14,
+              "to": 17
+            },
+            {
+              "file": "accounts.journal",
+              "from": 19,
+              "to": 21
+            },
+            {
+              "file": "accounts.journal",
+              "from": 23,
+              "to": 25
+            },
+            {
+              "file": "accounts.journal",
+              "from": 35,
+              "to": 37
+            },
+            {
+              "file": "accounts.journal",
+              "from": 39,
+              "to": 41
+            },
+            {
+              "file": "accounts.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "accounts.journal",
+              "from": 47,
+              "to": 49
+            },
+            {
+              "file": "accounts.journal",
+              "from": 51,
+              "to": 53
+            },
+            {
+              "file": "accounts.journal",
+              "from": 59,
+              "to": 61
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 14,
+              "to": 17
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 23,
+              "to": 25
+            },
+            {
+              "file": "accounts.journal",
+              "from": 27,
+              "to": 29
+            },
+            {
+              "file": "accounts.journal",
+              "from": 31,
+              "to": 33
+            },
+            {
+              "file": "accounts.journal",
+              "from": 35,
+              "to": 37
+            },
+            {
+              "file": "accounts.journal",
+              "from": 51,
+              "to": 53
+            },
+            {
+              "file": "accounts.journal",
+              "from": 55,
+              "to": 57
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 19,
+              "to": 21
+            },
+            {
+              "file": "accounts.journal",
+              "from": 39,
+              "to": 41
+            },
+            {
+              "file": "accounts.journal",
+              "from": 47,
+              "to": 49
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 27,
+              "to": 29
+            },
+            {
+              "file": "accounts.journal",
+              "from": 31,
+              "to": 33
+            },
+            {
+              "file": "accounts.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "accounts.journal",
+              "from": 55,
+              "to": 57
+            }
+          ]
+        }
+      ],
+      "decoration": [6, 7]
+    },
+    {
+      "id": "have-and-owe",
+      "command": "ledgerlib balance accounts.journal ^Assets ^Liabilities",
+      "status": 0,
+      "stdout": [
+        "        9,430.00 USD  Assets:Bank",
+        "        3,920.00 USD    Checking",
+        "        5,510.00 USD    Savings",
+        "          -90.00 USD  Liabilities:Card",
+        "--------------------",
+        "        9,340.00 USD",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "accounts.journal",
+          "from": 14,
+          "to": 17
+        },
+        {
+          "file": "accounts.journal",
+          "from": 19,
+          "to": 21
+        },
+        {
+          "file": "accounts.journal",
+          "from": 23,
+          "to": 25
+        },
+        {
+          "file": "accounts.journal",
+          "from": 27,
+          "to": 29
+        },
+        {
+          "file": "accounts.journal",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "file": "accounts.journal",
+          "from": 35,
+          "to": 37
+        },
+        {
+          "file": "accounts.journal",
+          "from": 39,
+          "to": 41
+        },
+        {
+          "file": "accounts.journal",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "file": "accounts.journal",
+          "from": 47,
+          "to": 49
+        },
+        {
+          "file": "accounts.journal",
+          "from": 51,
+          "to": 53
+        },
+        {
+          "file": "accounts.journal",
+          "from": 55,
+          "to": 57
+        },
+        {
+          "file": "accounts.journal",
+          "from": 59,
+          "to": 61
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 14,
+              "to": 17
+            },
+            {
+              "file": "accounts.journal",
+              "from": 19,
+              "to": 21
+            },
+            {
+              "file": "accounts.journal",
+              "from": 23,
+              "to": 25
+            },
+            {
+              "file": "accounts.journal",
+              "from": 35,
+              "to": 37
+            },
+            {
+              "file": "accounts.journal",
+              "from": 39,
+              "to": 41
+            },
+            {
+              "file": "accounts.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "accounts.journal",
+              "from": 47,
+              "to": 49
+            },
+            {
+              "file": "accounts.journal",
+              "from": 51,
+              "to": 53
+            },
+            {
+              "file": "accounts.journal",
+              "from": 59,
+              "to": 61
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 14,
+              "to": 17
+            },
+            {
+              "file": "accounts.journal",
+              "from": 19,
+              "to": 21
+            },
+            {
+              "file": "accounts.journal",
+              "from": 23,
+              "to": 25
+            },
+            {
+              "file": "accounts.journal",
+              "from": 35,
+              "to": 37
+            },
+            {
+              "file": "accounts.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "accounts.journal",
+              "from": 47,
+              "to": 49
+            },
+            {
+              "file": "accounts.journal",
+              "from": 51,
+              "to": 53
+            },
+            {
+              "file": "accounts.journal",
+              "from": 59,
+              "to": 61
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 14,
+              "to": 17
+            },
+            {
+              "file": "accounts.journal",
+              "from": 39,
+              "to": 41
+            },
+            {
+              "file": "accounts.journal",
+              "from": 59,
+              "to": 61
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 27,
+              "to": 29
+            },
+            {
+              "file": "accounts.journal",
+              "from": 31,
+              "to": 33
+            },
+            {
+              "file": "accounts.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "accounts.journal",
+              "from": 55,
+              "to": 57
+            }
+          ]
+        }
+      ],
+      "decoration": [5, 6]
+    },
+    {
+      "id": "one-month",
+      "command": "ledgerlib balance -p 2024-02 accounts.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "        1,290.00 USD  Expenses",
+        "           90.00 USD    Groceries",
+        "        1,200.00 USD    Rent",
+        "--------------------",
+        "        1,290.00 USD",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "accounts.journal",
+          "from": 51,
+          "to": 53
+        },
+        {
+          "file": "accounts.journal",
+          "from": 55,
+          "to": 57
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 51,
+              "to": 53
+            },
+            {
+              "file": "accounts.journal",
+              "from": 55,
+              "to": 57
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 55,
+              "to": 57
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 51,
+              "to": 53
+            }
+          ]
+        }
+      ],
+      "decoration": [4, 5]
+    },
+    {
+      "id": "by-month",
+      "command": "ledgerlib register -M accounts.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "2024-01-01 - 2024-01-31         Expenses:Groceries        80.00 USD    80.00 USD",
+        "                                Expenses:Rent          1,200.00 USD 1,280.00 USD",
+        "                                Expenses:Transport        40.00 USD 1,320.00 USD",
+        "                                Expenses:Utilities        60.00 USD 1,380.00 USD",
+        "2024-02-01 - 2024-02-29         Expenses:Groceries        90.00 USD 1,470.00 USD",
+        "                                Expenses:Rent          1,200.00 USD 2,670.00 USD",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "accounts.journal",
+          "from": 23,
+          "to": 25
+        },
+        {
+          "file": "accounts.journal",
+          "from": 27,
+          "to": 29
+        },
+        {
+          "file": "accounts.journal",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "file": "accounts.journal",
+          "from": 35,
+          "to": 37
+        },
+        {
+          "file": "accounts.journal",
+          "from": 51,
+          "to": 53
+        },
+        {
+          "file": "accounts.journal",
+          "from": 55,
+          "to": 57
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 27,
+              "to": 29
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 23,
+              "to": 25
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 31,
+              "to": 33
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 35,
+              "to": 37
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 55,
+              "to": 57
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 6,
+            "to": 6
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 51,
+              "to": 53
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "card",
+      "command": "ledgerlib register accounts.journal Liabilities:Card",
+      "status": 0,
+      "stdout": [
+        "2024-01-12 Grocery store        Liabilities:Card         -80.00 USD   -80.00 USD",
+        "2024-01-20 Transit card         Liabilities:Card         -40.00 USD  -120.00 USD",
+        "2024-02-03 Card payment         Liabilities:Card         120.00 USD            0",
+        "2024-02-10 Grocery store        Liabilities:Card         -90.00 USD   -90.00 USD",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "accounts.journal",
+          "from": 27,
+          "to": 29
+        },
+        {
+          "file": "accounts.journal",
+          "from": 31,
+          "to": 33
+        },
+        {
+          "file": "accounts.journal",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "file": "accounts.journal",
+          "from": 55,
+          "to": 57
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 27,
+              "to": 29
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 31,
+              "to": 33
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 43,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 55,
+              "to": 57
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "payee",
+      "command": "ledgerlib print accounts.journal @Grocery",
+      "status": 0,
+      "stdout": [
+        "2024-01-12 * Grocery store",
+        "    Expenses:Groceries    80.00 USD",
+        "    Liabilities:Card",
+        "",
+        "2024-02-10 * Grocery store",
+        "    Expenses:Groceries    90.00 USD",
+        "    Liabilities:Card",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "accounts.journal",
+          "from": 27,
+          "to": 29
+        },
+        {
+          "file": "accounts.journal",
+          "from": 55,
+          "to": 57
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 27,
+              "to": 29
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 7
+          },
+          "lines": [
+            {
+              "file": "accounts.journal",
+              "from": 55,
+              "to": 57
+            }
+          ]
+        }
+      ],
+      "decoration": [4]
+    },
+    {
+      "id": "typo",
+      "command": "ledgerlib balance typo.journal",
+      "status": 1,
+      "stdout": [],
+      "stderr": [
+        "typo.journal:7:1: error: The account \"Expenses:Grocries\" is used but never declared. Add \"account Expenses:Grocries\" above its first use, or check the account name for a typo. [accounts/undeclared-account]",
+        ""
+      ],
+      "lines": [
+        {
+          "file": "typo.journal",
+          "from": 6,
+          "to": 8
+        }
+      ],
+      "rows": [],
+      "decoration": []
+    },
+    {
+      "id": "assert",
+      "command": "ledgerlib balance assert.journal",
+      "status": 1,
+      "stdout": [],
+      "stderr": [
+        "assert.journal:11:38: error: This text is not part of the journal syntax [syntax/unexpected-text]",
+        ""
+      ],
+      "lines": [
+        {
+          "file": "assert.journal",
+          "from": 9,
+          "to": 11
+        }
+      ],
+      "rows": [],
+      "decoration": []
+    }
+  ]
+}

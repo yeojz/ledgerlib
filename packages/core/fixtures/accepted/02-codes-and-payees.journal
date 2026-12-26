@@ -1,0 +1,11 @@
+2024-02-01 (1001) City Council
+    Expenses:Utilities              88.00 EUR
+    Assets:Bank:Savings
+
+2024-02-02 * (A1) Power Company
+    Expenses:Utilities             120.00 EUR
+    Assets:Bank:Savings
+
+2024-02-03 ! (ATM) Cash withdrawal at Main Street
+    Assets:Cash                    200.00 EUR
+    Assets:Bank:Savings

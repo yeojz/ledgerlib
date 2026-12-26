@@ -1,0 +1,8 @@
+#ledgerlib rule accounts/undeclared-account error
+
+account Assets:Bank:Checking
+account Expenses:Groceries
+
+2024-03-02 * Grocery store
+    Expenses:Grocries    30.00 USD
+    Assets:Bank:Checking

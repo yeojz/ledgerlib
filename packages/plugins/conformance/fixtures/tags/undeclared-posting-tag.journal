@@ -1,0 +1,7 @@
+account Expenses:Food
+account Assets:Bank:Checking
+commodity USD
+
+2024-01-01 Example Grocer
+    Expenses:Food  10 USD  ; Receipt: 1001
+    Assets:Bank:Checking

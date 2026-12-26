@@ -1,0 +1,11 @@
+2024-01-02 Opening balance
+    Assets:Bank:Savings            1,000.00 EUR
+    Equity:Opening
+
+2024-13-45 Impossible date
+    Expenses:Groceries              10.00 EUR
+    Assets:Bank:Savings
+
+2024-01-03 Grocery Store
+    Expenses:Groceries              45.00 EUR
+    Assets:Bank:Savings

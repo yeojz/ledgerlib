@@ -1,0 +1,16 @@
+2024-01-05 Example Shop
+    Expenses:Zoo:Tickets           USD 1.00
+    Assets:Cash
+
+2024-02-05 Example Shop
+    Assets:Bank:Checking           USD 2.00
+    Expenses:Apple                USD -2.00
+
+2024-02-06 Example Shop
+    Expenses:Zoo:Tickets           USD 3.00
+    Expenses:Zoo:Food              USD 4.00
+    Assets:Cash
+
+2024-02-07 Example Shop
+    Expenses:Zoo:Tickets           USD 2.00
+    Expenses:Zoo:Food             USD -2.00

@@ -1,0 +1,8 @@
+; A fixated price in USD is not converted further: under -X SGD the lot stays USD 200.00 while the cash moves with the rate.
+
+2024-01-10 Buy ACME at a fixated lot price
+    Assets:Brokerage              10 ACME {=USD 20.00}
+    Assets:Cash                   USD -200.00
+
+P 2024-06-01 USD SGD 1.40
+P 2024-06-01 ACME USD 25.00

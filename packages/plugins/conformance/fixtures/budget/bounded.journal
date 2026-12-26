@@ -1,0 +1,20 @@
+~ yearly
+    Expenses:Travel        USD 1200
+    Assets:Bank:Checking
+
+~ monthly until 2024-03
+    Expenses:Books         USD 10
+    Assets:Bank:Checking
+
+~ monthly
+    Expenses:Food          USD 100
+    Assets:Bank:Checking
+
+2024-02-05 Airline
+    Expenses:Travel        USD 300
+    Assets:Bank:Checking
+
+2024-05-05 Shop
+    Expenses:Books         USD 7
+    Expenses:Food:Fruit    USD 3
+    Assets:Bank:Checking

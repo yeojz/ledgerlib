@@ -1,0 +1,11 @@
+2024-01-10 Bonus
+    Assets:Bank:Savings          $1,234.56
+    Income:Salary               -$1,234.56
+
+2024-01-11 Refund
+    Assets:Bank:Savings          $-1,234.56
+    Expenses:Shopping             $1,234.56
+
+2024-01-12 Large deposit
+    Assets:Bank:Savings      $1,000,000.00
+    Equity:Opening

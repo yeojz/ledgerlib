@@ -1,0 +1,11 @@
+2024-07-01 Bonus
+    Assets:Bank:Savings          1,234.56 EUR
+    Income:Bonus               -1,234.56 EUR
+
+2024-07-02 Transfer to long-term savings
+    Assets:Savings:Long Term            1,000.00 EUR
+    Assets:Bank:Savings      -1,000.00 EUR
+
+2024-07-03 Travel fund
+    Assets:Savings:Travel   1,000,000.00 EUR
+    Assets:Bank:Savings

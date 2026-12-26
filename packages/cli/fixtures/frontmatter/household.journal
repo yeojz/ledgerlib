@@ -1,0 +1,13 @@
+#ledgerlib plugin uses accounts
+#ledgerlib rule accounts/undeclared-account error
+
+account Assets:Bank:Checking
+account Expenses:Food
+
+2024-01-05 Weekly shop
+    Expenses:Food                 50.00 USD
+    Assets:Bank:Checking
+
+2024-01-12 Garden supplies
+    Expenses:Garden               20.00 USD
+    Assets:Bank:Checking

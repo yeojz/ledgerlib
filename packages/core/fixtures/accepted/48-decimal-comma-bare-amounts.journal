@@ -1,0 +1,13 @@
+--decimal-comma
+
+2024-01-01 Opening balance
+    Assets:Bank:Checking    1.000,50
+    Equity:Opening
+
+2024-01-02 Grocer
+    Expenses:Food    12,5
+    Assets:Bank:Checking
+
+2024-01-03 Rent
+    Expenses:Rent    1.234,125
+    Assets:Bank:Checking

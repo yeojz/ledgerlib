@@ -1,0 +1,6 @@
+account Assets:Bank:Checking
+    alias checking
+
+2026-01-05 Grocer
+    Expenses:Food  50 USD
+    checking

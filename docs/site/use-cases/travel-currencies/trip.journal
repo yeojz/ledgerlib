@@ -1,0 +1,48 @@
+#ledgerlib rule accounts/undeclared-account error
+
+account Assets:Bank:Checking
+account Assets:Cash:EUR
+account Liabilities:Card
+account Equity:Opening
+account Expenses:Trip:Lodging
+account Expenses:Trip:Food
+account Expenses:Trip:Transport
+account Expenses:Trip:Museums
+
+commodity USD
+commodity EUR
+commodity JPY
+
+P 2024-05-01 EUR 1.10 USD
+P 2024-05-01 JPY 0.0070 USD
+
+2024-05-01 * Opening balance
+    Assets:Bank:Checking        3,000.00 USD
+    Equity:Opening
+
+2024-05-10 * Exchange counter
+    Assets:Cash:EUR               200.00 EUR @ 1.10 USD
+    Assets:Bank:Checking         -220.00 USD
+
+2024-05-11 * Hotel
+    Expenses:Trip:Lodging         300.00 EUR @@ 330.00 USD
+    Liabilities:Card             -330.00 USD
+
+2024-05-12 * Cafe
+    Expenses:Trip:Food             30.00 EUR
+    Assets:Cash:EUR
+
+2024-05-13 * Museum
+    Expenses:Trip:Museums          20.00 EUR
+    Assets:Cash:EUR
+
+2024-05-15 * Rail pass
+    Expenses:Trip:Transport     20,000 JPY @@ 140.00 USD
+    Liabilities:Card            -140.00 USD
+
+2024-05-16 * Noodle bar
+    Expenses:Trip:Food           3,000 JPY @@ 21.00 USD
+    Liabilities:Card             -21.00 USD
+
+P 2024-05-31 EUR 1.20 USD
+P 2024-05-31 JPY 0.0060 USD

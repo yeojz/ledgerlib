@@ -1,0 +1,21 @@
+#ledgerlib option format indent 4
+#ledgerlib option format amount-column 36
+
+; Costs and lot annotations, with uneven blanks between them that formatting keeps.
+
+2024-01-10 Buy ACME at a lot price
+  Assets:Brokerage   10 ACME  {$20.00}   [2024-01-10]  (first lot)
+  Assets:Bank:Checking   $-200.00
+
+2024-01-11 Buy ACME at a cost
+	Assets:Brokerage		5 ACME   @   $21.00  ; at cost
+	Assets:Bank:Checking	$-105.00
+
+2024-01-12 Buy ACME for a total cost
+      Assets:Brokerage  10 ACME @@ $250.00
+      Assets:Bank:Checking
+
+2024-02-01 Sell ACME from a lot
+  Assets:Bank:Checking   $250.00
+  Assets:Brokerage   -10 ACME {$20.00} [2024-01-10] @ $25.00
+  Income:Gains   $-50.00

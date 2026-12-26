@@ -1,0 +1,32 @@
+; Holdings in several commodities, with prices of every kind ledger reads.
+; A price in dollars, then a later one, then two on one date, then two at times of day.
+P 2024-01-02 ACME $20.00
+P 2024-01-10 ACME $22.00
+P 2024-01-20 ACME $24.00
+P 2024-01-20 ACME $24.50
+P 2024-02-01 09:30:00 ACME $25.00
+P 2024-02-01 16:00:00 ACME $26.00
+
+; A currency priced in dollars, and a pound priced only the other way round.
+P 2024-01-05 EUR $1.25
+P 2024-02-01 EUR $1.60
+P 2024-01-05 $ 0.80 GBP
+
+; Each transaction balances in every commodity on its own.
+2024-01-02 Opening balances
+    Assets:Bank:Checking          $1,000.00
+    Assets:Bank:Euro              500.00 EUR
+    Assets:Bank:Pound             400.00 GBP
+    Equity:Opening
+
+2024-01-03 Receive shares
+    Assets:Brokerage               10 ACME
+    Equity:Opening
+
+2024-01-25 Receive more shares
+    Assets:Brokerage                5 ACME
+    Equity:Opening
+
+2024-02-02 Give away shares
+    Assets:Brokerage              -3 ACME
+    Expenses:Gifts

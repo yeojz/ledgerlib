@@ -1,0 +1,22 @@
+; A three-month deposit at 3.65% on act/365, compounding monthly and repaid at maturity.
+
+account Assets:Bank:Checking
+account Assets:Deposits:Compound
+    ; instrument: deposit
+    ; maturity: 2026-04-01
+    ; rate: 3.65%
+    ; day-count: act/365
+    ; compounding: monthly
+    ; payout: maturity
+account Equity:Opening
+account Income:Interest
+
+commodity SGD
+
+2026-01-01 Opening balance
+    Assets:Bank:Checking          SGD 20,000.00
+    Equity:Opening
+
+2026-01-01 Place deposit
+    Assets:Deposits:Compound      SGD 10,000.00
+    Assets:Bank:Checking

@@ -1,0 +1,38 @@
+#ledgerlib rule accounts/undeclared-account error
+
+account Assets:Bank:Checking
+account Assets:Brokerage
+account Equity:Opening
+account Income:Gains
+
+commodity USD
+commodity ACME
+commodity BOLT
+
+2024-01-02 * Opening balance
+    Assets:Bank:Checking  USD 5,000.00
+    Equity:Opening
+
+2024-01-10 * Buy ACME
+    Assets:Brokerage      10 ACME {USD 100.00} [2024-01-10]
+    Assets:Bank:Checking  USD -1,000.00
+
+2024-02-12 * Buy ACME
+    Assets:Brokerage      10 ACME {USD 120.00} [2024-02-12]
+    Assets:Bank:Checking  USD -1,200.00
+
+2024-03-05 * Buy BOLT
+    Assets:Brokerage      20 BOLT {USD 50.00} [2024-03-05]
+    Assets:Bank:Checking  USD -1,000.00
+
+P 2024-03-28 ACME USD 130.00
+P 2024-03-28 BOLT USD 45.00
+
+2024-04-15 * Sell ACME
+    Assets:Bank:Checking  USD 1,950.00
+    Assets:Brokerage      -10 ACME {USD 100.00} [2024-01-10] @ USD 130.00
+    Assets:Brokerage      -5 ACME {USD 120.00} [2024-02-12] @ USD 130.00
+    Income:Gains          USD -350.00
+
+P 2024-06-28 ACME USD 140.00
+P 2024-06-28 BOLT USD 55.00

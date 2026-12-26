@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.claude/
+.DS_Store
+docs/plans/
+docs/site/.vitepress/cache/
+packages/bench/out/

@@ -1,0 +1,45 @@
+; Gains in two commodities, each booked fifo from the oldest lot, with the basis written on every sale.
+
+account Assets:Brokerage
+    ; booking: fifo
+account Assets:Cash:EUR
+account Assets:Cash:USD
+account Equity:Opening
+account Income:Gains
+
+commodity ACME
+commodity BETA
+commodity EUR
+commodity USD
+
+2024-01-01 Opening balance
+    Assets:Cash:USD               USD 5,000.00
+    Assets:Cash:EUR               EUR 5,000.00
+    Equity:Opening
+
+2024-01-10 Buy ACME
+    Assets:Brokerage              4 ACME {USD 10.00}
+    Assets:Cash:USD               USD -40.00
+
+2024-01-15 Buy BETA
+    Assets:Brokerage              6 BETA {EUR 7.50}
+    Assets:Cash:EUR               EUR -45.00
+
+2024-02-10 Buy ACME at a higher price
+    Assets:Brokerage              4 ACME {USD 12.00}
+    Assets:Cash:USD               USD -48.00
+
+2024-03-01 Sell ACME from the oldest lot
+    Assets:Cash:USD               USD 56.00
+    Assets:Brokerage              -4 ACME {USD 10.00} @ USD 14.00
+    Income:Gains                  USD -16.00
+
+2024-03-02 Sell BETA at a loss
+    Assets:Cash:EUR               EUR 30.00
+    Assets:Brokerage              -6 BETA {EUR 7.50} @ EUR 5.00
+    Income:Gains                  EUR 15.00
+
+2024-03-03 Sell ACME from the next lot
+    Assets:Cash:USD               USD 40.00
+    Assets:Brokerage              -4 ACME {USD 12.00} @ USD 10.00
+    Income:Gains

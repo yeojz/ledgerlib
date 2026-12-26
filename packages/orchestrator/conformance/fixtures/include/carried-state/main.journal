@@ -1,0 +1,9 @@
+include parts/declarations.journal
+
+2024-01-02 Opening
+    Assets:Bank:Checking  1000.00 SGD
+    Equity:Opening
+
+2024-02-01 Example Broker
+    Assets:Broker  10 EXA @ 12.50 SGD
+    Assets:Bank:Checking

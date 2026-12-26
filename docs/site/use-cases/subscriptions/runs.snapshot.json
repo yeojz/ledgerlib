@@ -1,0 +1,980 @@
+{
+  "runs": [
+    {
+      "id": "by-month",
+      "command": "ledgerlib register -M subscriptions.journal ^Expenses:Subs",
+      "status": 0,
+      "stdout": [
+        "2023-12-01 - 2023-12-31         Expenses:Subs:Music          $10.00       $10.00",
+        "                                Expenses:Subs:Video          $15.00       $25.00",
+        "2024-01-01 - 2024-01-31         Expenses:Subs:Domain         $12.00       $37.00",
+        "                                Expenses:Subs:Music          $10.00       $47.00",
+        "                                Expenses:Subs:Storage         $3.00       $50.00",
+        "                                Expenses:Subs:Video          $15.00       $65.00",
+        "2024-02-01 - 2024-02-29         Expenses:Subs:Music          $10.00       $75.00",
+        "                                Expenses:Subs:Storage         $3.00       $78.00",
+        "                                Expenses:Subs:Video          $15.00       $93.00",
+        "2024-03-01 - 2024-03-31         Expenses:Subs:Music          $10.00      $103.00",
+        "                                Expenses:Subs:Video          $18.00      $121.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "subscriptions.journal",
+          "from": 20,
+          "to": 23
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 30,
+          "to": 32
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 38,
+          "to": 41
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 47,
+          "to": 50
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 20,
+              "to": 23
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 20,
+              "to": 23
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 34,
+              "to": 36
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 30,
+              "to": 32
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 6,
+            "to": 6
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 7,
+            "to": 7
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 8,
+            "to": 8
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 43,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 9,
+            "to": 9
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 10,
+            "to": 10
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 11,
+            "to": 11
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "march",
+      "command": "ledgerlib budget -p 2024-03 --flat subscriptions.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "      $10.00       $10.00            0  100%  Expenses:Subs:Music",
+        "           0        $3.00       $-3.00     0  Expenses:Subs:Storage",
+        "      $18.00       $15.00        $3.00  120%  Expenses:Subs:Video",
+        "------------ ------------ ------------ -----",
+        "      $28.00       $28.00            0  100%",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "subscriptions.journal",
+          "from": 10,
+          "to": 14
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 47,
+          "to": 50
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 10,
+              "to": 14
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 10,
+              "to": 14
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 10,
+              "to": 14
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        }
+      ],
+      "decoration": [4, 5]
+    },
+    {
+      "id": "quarter",
+      "command": "ledgerlib budget -p \"from 2024-01 to 2024-04\" subscriptions.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "      $96.00       $96.00            0  100%  Expenses:Subs",
+        "      $12.00       $12.00            0  100%    Domain",
+        "      $30.00       $30.00            0  100%    Music",
+        "       $6.00        $9.00       $-3.00   67%    Storage",
+        "      $48.00       $45.00        $3.00  107%    Video",
+        "------------ ------------ ------------ -----",
+        "      $96.00       $96.00            0  100%",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "subscriptions.journal",
+          "from": 10,
+          "to": 14
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 16,
+          "to": 18
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 30,
+          "to": 32
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 38,
+          "to": 41
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 47,
+          "to": 50
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 10,
+              "to": 14
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 16,
+              "to": 18
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 30,
+              "to": 32
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 34,
+              "to": 36
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 16,
+              "to": 18
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 34,
+              "to": 36
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 10,
+              "to": 14
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 10,
+              "to": 14
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 30,
+              "to": 32
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 43,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 10,
+              "to": 14
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        }
+      ],
+      "decoration": [6, 7]
+    },
+    {
+      "id": "video",
+      "command": "ledgerlib register subscriptions.journal Video",
+      "status": 0,
+      "stdout": [
+        "2023-12-03 Media bundle         Expenses:Subs:Video          $15.00       $15.00",
+        "2024-01-03 Media bundle         Expenses:Subs:Video          $15.00       $30.00",
+        "2024-02-03 Media bundle         Expenses:Subs:Video          $15.00       $45.00",
+        "2024-03-03 Media bundle         Expenses:Subs:Video          $18.00       $63.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "subscriptions.journal",
+          "from": 20,
+          "to": 23
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 38,
+          "to": 41
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 47,
+          "to": 50
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 20,
+              "to": 23
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "year",
+      "command": "ledgerlib balance -p 2024 subscriptions.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "              $96.00  Expenses:Subs",
+        "              $12.00    Domain",
+        "              $30.00    Music",
+        "               $6.00    Storage",
+        "              $48.00    Video",
+        "--------------------",
+        "              $96.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "subscriptions.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 30,
+          "to": 32
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 34,
+          "to": 36
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 38,
+          "to": 41
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 47,
+          "to": 50
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 30,
+              "to": 32
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 34,
+              "to": 36
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 34,
+              "to": 36
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 30,
+              "to": 32
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 43,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        }
+      ],
+      "decoration": [6, 7]
+    },
+    {
+      "id": "payee",
+      "command": "ledgerlib balance subscriptions.journal ^Expenses and @Bundle",
+      "status": 0,
+      "stdout": [
+        "             $103.00  Expenses:Subs",
+        "              $40.00    Music",
+        "              $63.00    Video",
+        "--------------------",
+        "             $103.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "subscriptions.journal",
+          "from": 20,
+          "to": 23
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 38,
+          "to": 41
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 47,
+          "to": 50
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 20,
+              "to": 23
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 20,
+              "to": 23
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 20,
+              "to": 23
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            },
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        }
+      ],
+      "decoration": [4, 5]
+    },
+    {
+      "id": "side-by-side",
+      "command": "ledgerlib balance subscriptions.journal ^Expenses @Bundle",
+      "status": 2,
+      "stdout": [],
+      "stderr": [
+        "Ledger reads ^Expenses @Bundle as postings to ^Expenses or paid to Bundle. Put \"and\" between account patterns and payee patterns, as in ^Expenses and @Bundle.",
+        "",
+        "Usage: ledgerlib <command> <file> [pattern...]",
+        "       ledgerlib <command> -j name=path [-j name=path...] [pattern...]",
+        "       ledgerlib plugins",
+        "",
+        "Commands:",
+        "  format <file>                 Print the journal in the formatter style its frontmatter declares, or unchanged",
+        "                                when it declares none, or list its diagnostics. Declare the style at the top of the journal:",
+        "                                #ledgerlib option format indent 4",
+        "                                #ledgerlib option format amount-column 48",
+        "  uuid <file>                   Print the journal with a uuid added to every transaction that has none.",
+        "  balance <file> [pattern...]   Print each account's balance, with totals for each parent account.",
+        "  register <file> [pattern...]  Print each posting with a running total.",
+        "  budget <file> [pattern...]    Print each budgeted account's actual amount beside its budget, from the periodic",
+        "                                transactions (~ lines), with their difference and the actual as a percent of the budget.",
+        "  lots <file> [pattern...]      Print the open lots and the disposals, with the realised gain.",
+        "  instruments <file> [pattern...]",
+        "                                Print each placement's maturity, accrued interest, value and what it has earned, to --now.",
+        "                                Patterns are case-insensitive regular expressions matched against account names.",
+        "                                A pattern written @PATTERN matches the payee instead, and selects whole transactions.",
+        "                                Join account patterns to payee patterns with and: ledgerlib register book.journal Food and @Grocer",
+        "                                Bracket several patterns on one side of and: ledgerlib register book.journal \\(Food Travel\\) and @Grocer",
+        "  transactions <file>           List each transaction with its line, date, payee and uuid, and what its fields cannot hold.",
+        "  print <file> [pattern...]     Print the transactions the patterns and dates select as ledger input, in journal order:",
+        "                                in the formatter style the journal declares, or as written. A pattern selects whole transactions.",
+        "  plugins                       List the config in use, the plugins it loads in the order they run, and the reports each provides.",
+        "",
+        "Lots are booked per account. Tag an account with its booking method, one of fifo, lifo or strict:",
+        "  account Assets:Brokerage",
+        "      ; booking: fifo",
+        "",
+        "balance and register show each commodity separately by default.",
+        "Market value is what an amount is worth in another commodity on a given day, found from the",
+        "prices (P lines) in the journals. Ask for it with -V or -X; amounts without a price stay as they are.",
+        "Prices usually live in a journal of their own, which the reported journal names at its top:",
+        "  #ledgerlib option prices from [\"market\"]",
+        "",
+        "Options:",
+        "  -j, --journal name=path       Read a journal under a name. Repeat it to read several journals together;",
+        "                                the first one is the journal the report is about. Use it instead of <file>.",
+        "                                Example: ledgerlib balance -j personal=personal.journal -j household=household.journal",
+        "                                format and uuid read one journal only, so they do not take this option.",
+        "  -V, --market                  Show amounts at market value, in the commodity their latest price is written in.",
+        "  -X, --exchange COMMODITY      Show amounts at market value in COMMODITY, converting through prices when needed.",
+        "  --now DATE[ HH:MM:SS]         Value amounts as of DATE, a date written YYYY-MM-DD or YYYY/MM/DD,",
+        "                                optionally followed by a space and a time written HH:MM:SS. Without a time, the start of the day is used.",
+        "                                Without it, -V and -X use the current date and time,",
+        "                                and instruments reports to the current date. format, uuid, lots, transactions and print take none of -V, -X, -B or --now.",
+        "                                budget takes --now alone: without a period, its report runs on to DATE when DATE is after the last transaction.",
+        "                                It never uses the current date.",
+        "                                Example: ledgerlib balance -V -j personal=personal.journal -j market=prices.journal",
+        "  -B, --basis                   Show amounts at cost: what was paid for them, from their lot or @ price.",
+        "                                Works alone or with -V or -X, which then value the cost. lots and instruments do not take it.",
+        "  -b, --begin DATE              balance, register and budget: read postings, and print: select transactions, dated on or after DATE,",
+        "                                written YYYY-MM-DD, YYYY-MM or YYYY.",
+        "  -e, --end DATE                balance, register and budget: read postings, and print: select transactions, dated before DATE,",
+        "                                written the same way.",
+        "  -p, --period PERIOD           balance, register and budget: read postings, and print: select transactions, dated in PERIOD, such as 2024-03,",
+        "                                from 2024-01-01 to 2024-07-01, or monthly in 2024.",
+        "                                Dates are written in full; relative dates such as last month are not read.",
+        "                                --begin and --end replace the period's own dates. print reads its dates and takes no interval.",
+        "  -D, --daily, -W, --weekly, -M, --monthly, --quarterly, -Y, --yearly",
+        "                                register: add up each account's postings by day, week (from Sunday), month, quarter or year.",
+        "                                With one, --begin and --end must fall on the first day of a day, week, month, quarter or year.",
+        "                                budget: print a block of accounts for each day, week, month, quarter or year.",
+        "  --depth N                     balance, register and budget: show accounts to N levels, folding deeper accounts into them.",
+        "  -S, --sort KEYS               balance and register: order the rows by a comma list of keys, - before a key for descending.",
+        "                                register: date, amount, payee, account (amount and account by period). balance: total, account.",
+        "  --flat                        balance and budget: list each account with amounts of its own by its full name, its total rolled up,",
+        "                                instead of an indented tree. It does not take --depth.",
+        "  --add-budget                  budget: show the accounts no budget names beside the budgeted ones, with a budget of 0.",
+        "  --unbudgeted                  budget: show only the accounts no budget names. It does not take --add-budget.",
+        "  --raw                         print: print each transaction as written, even when the journal declares a formatter style.",
+        "  --config <path>               Read the plugins, their options and the decimals cap from this config file.",
+        "                                Without it, the nearest config.ledgerlib in the working directory or above it is used,",
+        "                                and with none, every built-in plugin runs. format and uuid do not read the config, so they do not take this option.",
+        "                                A config.ledgerlib in any parent directory applies; ledgerlib plugins shows which file is in use.",
+        "  --json                        Print the result as JSON: whether it succeeded, the diagnostics and any issues, with the report text in output",
+        "                                and its rows in rows, each with a kind: account and grand-total (balance), posting or period (register),",
+        "                                budget-account and budget-total (budget), lot, disposal and realised-gain (lots), as-of and placement",
+        "                                (instruments), transaction (transactions) and printed-transaction (print).",
+        "                                A row's amounts are exact: one whose decimals never end is rounded to the decimals cap, 5 places unless",
+        "                                #ledgerlib config decimals-max sets another, with its exact fraction beside it.",
+        "                                balance, register, budget, lots, instruments, transactions and print take it;",
+        "                                format, uuid and plugins do not.",
+        "  --check                       format: print nothing, and exit 1 naming the file when formatting would change it.",
+        "  --decimal-comma               Read the journals that declare no number format with a decimal comma, as in 1.000,00,",
+        "                                in place of the config's #ledgerlib config decimal-mark, as ledger's --decimal-comma does.",
+        "                                Each such journal is warned to add a --decimal-comma line of its own. plugins does not take it.",
+        "  -h, --help                    Show this message.",
+        "  --version                     Print the version, then the build it is: the version and the commit, and exit.",
+        "  --                            Everything after it is a pattern, even if it starts with -.",
+        ""
+      ],
+      "lines": [],
+      "rows": [],
+      "decoration": []
+    }
+  ]
+}

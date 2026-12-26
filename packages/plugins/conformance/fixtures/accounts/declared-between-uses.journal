@@ -1,0 +1,12 @@
+commodity USD
+account Assets:Bank:Checking
+
+2026-01-05 Grocer
+    Expenses:Food  50 USD
+    Assets:Bank:Checking
+
+account Expenses:Food
+
+2026-01-12 Grocer
+    Expenses:Food  30 USD
+    Assets:Bank:Checking

@@ -1,0 +1,49 @@
+{
+  "name": "@ledgerlib/store",
+  "version": "0.0.0",
+  "description": "The journal store contract for ledgerlib: its types, refusals, include path grammar, version token, memory store and contract cases",
+  "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/store#readme",
+  "bugs": {
+    "url": "https://github.com/yeojz/ledgerlib/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeojz/ledgerlib.git",
+    "directory": "packages/store"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.d.ts.map",
+    "NOTICE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "@ledgerlib/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./contract": {
+      "@ledgerlib/source": "./src/contract.ts",
+      "types": "./dist/contract.d.ts",
+      "default": "./dist/contract.js"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./contract": {
+        "types": "./dist/contract.d.ts",
+        "default": "./dist/contract.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/bundle-package.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

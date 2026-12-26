@@ -1,0 +1,13 @@
+#ledgerlib plugin uses accounts
+#ledgerlib rule accounts/missing-account-name warning
+
+account Assets:Bank:Checking
+account Expenses:Food
+
+2024-01-06 Coffee beans
+    Expenses:Food                 12.00 USD
+    Assets:Bank:Checking
+
+2024-01-13 Concert ticket
+    Expenses:Music                30.00 USD
+    Assets:Bank:Checking

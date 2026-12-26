@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+pnpm check
+node scripts/docs-build-check.ts

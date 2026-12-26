@@ -1,0 +1,13 @@
+; Children that each round to zero can add up to a parent that does not; $ is seen only in prices, so it shows whole dollars.
+P 2024-01-01 ACME $0.40
+
+2024-01-02 Opening balances
+    Assets:Pair:A                   1 ACME
+    Assets:Pair:B                   1 ACME
+    Assets:Nested:A                 1 ACME
+    Assets:Nested:B                 1 ACME
+    Assets:Nested:Deep:C            1 ACME
+    Assets:Nested:Deep:D            1 ACME
+    Assets:Uneven:A                 3 ACME
+    Assets:Uneven:B                 1 ACME
+    Equity:Opening

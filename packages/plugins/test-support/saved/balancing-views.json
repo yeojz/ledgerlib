@@ -1,0 +1,687 @@
+{
+  "cases": {
+    "balancing over views and columns > answers through useIn for another journal of the set #0": {
+      "answers": [
+        ["main", 19, [["1000", 2, "USD"]], [["1000", 2, "USD"]]],
+        ["main", 50, [["-1000", 2, "USD"]], [["-1000", 2, "USD"]]],
+        ["other", 19, [["2500", 2, "EUR"]], [["2500", 2, "EUR"]]],
+        ["other", 50, [["-2500", 2, "EUR"]], [["-2500", 2, "EUR"]]]
+      ],
+      "diagnostics": []
+    },
+    "balancing over views and columns > gives its saved results for CRLF line ends #0": {
+      "diagnostics": [],
+      "postings": [
+        ["view 19", {"amounts": [["2000", 2, "$"]], "weights": [["2000", 2, "$"]]}],
+        [
+          "view 48",
+          {
+            "amounts": [["-2000", 2, "$"]],
+            "filled": [["-2000", 2, "$"]],
+            "weights": [["-2000", 2, "$"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a bad quantity #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a closed comment block #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a cost in the same commodity #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a cost of negative zero #0": {
+      "diagnostics": [],
+      "postings": [["view 15", {"amounts": [["10", 0, "ACME"]], "weights": [["0", 0, "$"]]}]]
+    },
+    "balancing over views and columns > gives its saved results for a cost on a bare amount #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a cost without commodity #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a duplicate lot date #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a duplicate lot note #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a duplicate lot price #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a fixated cost after a lot price #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a journal of blank lines #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a large residual in two commodities beside a safe one #0": {
+      "diagnostics": [
+        {
+          "code": "balancing/unbalanced",
+          "journal": "main",
+          "message": "The postings do not add up to zero; they are off by 5.00 EUR, $10000000001230000. Change an amount, or leave one posting without an amount so it takes up the difference.",
+          "severity": "error",
+          "span": {"end": 150, "start": 0}
+        }
+      ],
+      "postings": [
+        ["view 19", {"amounts": [["1000", 2, "EUR"]], "weights": [["1000", 2, "EUR"]]}],
+        [
+          "view 57",
+          {"amounts": [["10000000", 0, "ACME"]], "weights": [["10000000001230000000", 3, "$"]]}
+        ],
+        ["view 113", {"amounts": [["-500", 2, "EUR"]], "weights": [["-500", 2, "EUR"]]}]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a line of neither kind #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a line that is not a posting #0": {"diagnostics": [], "postings": [["view 34", {"amounts": [], "filled": [], "weights": []}]]},
+    "balancing over views and columns > gives its saved results for a lone carriage return #0": {"diagnostics": [], "postings": [["view 19", {"amounts": [], "filled": [], "weights": []}]]},
+    "balancing over views and columns > gives its saved results for a lot after the cost #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a lot date and note together #0": {
+      "diagnostics": [
+        {
+          "code": "balancing/unbalanced",
+          "journal": "main",
+          "message": "The postings do not add up to zero; they are off by $50. Change an amount, or leave one posting without an amount so it takes up the difference.",
+          "severity": "error",
+          "span": {"end": 82, "start": 0}
+        }
+      ],
+      "postings": [["view 15", {"amounts": [["10", 0, "ACME"]], "weights": [["50", 0, "$"]]}]]
+    },
+    "balancing over views and columns > gives its saved results for a lot note starting with @ #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a lot price in the same commodity #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a lot price of negative zero #0": {
+      "diagnostics": [],
+      "postings": [["view 15", {"amounts": [["10", 0, "ACME"]], "weights": [["0", 0, "$"]]}]]
+    },
+    "balancing over views and columns > gives its saved results for a lot price without commodity #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a lot value expression #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a missing cost #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a missing lot price #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a negative cost #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a negative lot price #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a note inside a price commodity #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a payee line starting with P #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a posting state mark #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price #0": {
+      "diagnostics": [
+        {
+          "code": "core/unclaimed-directive",
+          "journal": "main",
+          "message": "No plugin claims the directive \"P\"",
+          "severity": "error",
+          "span": {"end": 33, "start": 0}
+        }
+      ],
+      "postings": []
+    },
+    "balancing over views and columns > gives its saved results for a price with a bad amount #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with a quoted commodity #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with a time #0": {
+      "diagnostics": [
+        {
+          "code": "core/unclaimed-directive",
+          "journal": "main",
+          "message": "No plugin claims the directive \"P\"",
+          "severity": "error",
+          "span": {"end": 34, "start": 0}
+        }
+      ],
+      "postings": []
+    },
+    "balancing over views and columns > gives its saved results for a price with an indented line #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with an invalid date #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with an invalid time #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with no amount #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with no commodity #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with no date #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with trailing text #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a price with two signs #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a product past 2^53 filling an elided posting #0": {
+      "diagnostics": [],
+      "postings": [
+        [
+          "view 19",
+          {"amounts": [["10000000", 0, "ACME"]], "weights": [["10000000001230000000", 3, "$"]]}
+        ],
+        [
+          "view 75",
+          {
+            "amounts": [["-10000000001230000000", 3, "$"]],
+            "filled": [["-10000000001230000000", 3, "$"]],
+            "weights": [["-10000000001230000000", 3, "$"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a product past 2^53 that does not balance #0": {
+      "diagnostics": [
+        {
+          "code": "balancing/unbalanced",
+          "journal": "main",
+          "message": "The postings do not add up to zero; they are off by $-9990000001228770000.001. Change an amount, or leave one posting without an amount so it takes up the difference.",
+          "severity": "error",
+          "span": {"end": 130, "start": 0}
+        }
+      ],
+      "postings": [
+        [
+          "view 19",
+          {"amounts": [["10000000", 0, "ACME"]], "weights": [["10000000001230000000", 3, "$"]]}
+        ],
+        [
+          "view 75",
+          {
+            "amounts": [["-10000000001230000000001", 3, "$"]],
+            "weights": [["-10000000001230000000001", 3, "$"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a product past 2^53 under a lot price #0": {
+      "diagnostics": [
+        {
+          "code": "balancing/unbalanced",
+          "journal": "main",
+          "message": "The postings do not add up to zero; they are off by $-9990000001228770000.000. Change an amount, or leave one posting without an amount so it takes up the difference.",
+          "severity": "error",
+          "span": {"end": 148, "start": 0}
+        }
+      ],
+      "postings": [
+        [
+          "view 19",
+          {"amounts": [["10000000", 0, "ACME"]], "weights": [["10000000001230000000", 3, "$"]]}
+        ],
+        [
+          "view 93",
+          {
+            "amounts": [["-10000000001230000000000", 3, "$"]],
+            "weights": [["-10000000001230000000000", 3, "$"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a quantity of 19 digits #0": {
+      "diagnostics": [],
+      "postings": [
+        [
+          "view 19",
+          {
+            "amounts": [["100000000000000000000", 2, "USD"]],
+            "weights": [["100000000000000000000", 2, "USD"]]
+          }
+        ],
+        [
+          "view 74",
+          {
+            "amounts": [["-100000000000000000000", 2, "USD"]],
+            "weights": [["-100000000000000000000", 2, "USD"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a quantity of 19 digits that does not balance #0": {
+      "diagnostics": [
+        {
+          "code": "balancing/unbalanced",
+          "journal": "main",
+          "message": "The postings do not add up to zero; they are off by 0.01 USD. Change an amount, or leave one posting without an amount so it takes up the difference.",
+          "severity": "error",
+          "span": {"end": 123, "start": 0}
+        }
+      ],
+      "postings": [
+        [
+          "view 19",
+          {
+            "amounts": [["100000000000000000000", 2, "USD"]],
+            "weights": [["100000000000000000000", 2, "USD"]]
+          }
+        ],
+        [
+          "view 74",
+          {
+            "amounts": [["-99999999999999999999", 2, "USD"]],
+            "weights": [["-99999999999999999999", 2, "USD"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a quoted commodity in a posting #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a scale of 22 #0": {
+      "diagnostics": [],
+      "postings": [
+        ["view 19", {"amounts": [["1", 22, "USD"]], "weights": [["1", 22, "USD"]]}],
+        [
+          "view 76",
+          {
+            "amounts": [["-1", 22, "USD"]],
+            "filled": [["-1", 22, "USD"]],
+            "weights": [["-1", 22, "USD"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a scaling past 2^53 #0": {
+      "diagnostics": [],
+      "postings": [
+        ["view 19", {"amounts": [["1000", 0, "USD"]], "weights": [["1000", 0, "USD"]]}],
+        ["view 56", {"amounts": [["1", 14, "USD"]], "weights": [["1", 14, "USD"]]}],
+        [
+          "view 104",
+          {
+            "amounts": [["-100000000000000001", 14, "USD"]],
+            "filled": [["-100000000000000001", 14, "USD"]],
+            "weights": [["-100000000000000001", 14, "USD"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a stray fixation #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a sum past 2^53 #0": {
+      "diagnostics": [],
+      "postings": [
+        [
+          "view 19",
+          {"amounts": [["999999999999999", 0, "USD"]], "weights": [["999999999999999", 0, "USD"]]}
+        ],
+        ["view 67", {"amounts": [["1", 1, "USD"]], "weights": [["1", 1, "USD"]]}],
+        [
+          "view 102",
+          {
+            "amounts": [["-9999999999999991", 1, "USD"]],
+            "weights": [["-9999999999999991", 1, "USD"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a sum past 2^53 that does not balance #0": {
+      "diagnostics": [
+        {
+          "code": "balancing/unbalanced",
+          "journal": "main",
+          "message": "The postings do not add up to zero; they are off by 9899999999999999 USD. Change an amount, or leave one posting without an amount so it takes up the difference.",
+          "severity": "error",
+          "span": {"end": 571, "start": 0}
+        }
+      ],
+      "postings": [
+        [
+          "view 19",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 67",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 114",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 162",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 209",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 257",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 304",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 352",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 399",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 447",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        [
+          "view 494",
+          {"amounts": [["900000000000000", 0, "USD"]], "weights": [["900000000000000", 0, "USD"]]}
+        ],
+        ["view 542", {"amounts": [["-1", 0, "USD"]], "weights": [["-1", 0, "USD"]]}]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a total cost of 19 digits with a negative quantity #0": {
+      "diagnostics": [],
+      "postings": [
+        [
+          "view 19",
+          {"amounts": [["-5", 0, "ACME"]], "weights": [["-100000000000000000000", 2, "$"]]}
+        ],
+        [
+          "view 78",
+          {
+            "amounts": [["100000000000000000000", 2, "$"]],
+            "filled": [["100000000000000000000", 2, "$"]],
+            "weights": [["100000000000000000000", 2, "$"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for a total lot price #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a virtual cost #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for a virtual posting #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an astral character in a payee #0": {"diagnostics": [], "postings": [["view 21", {"amounts": [], "filled": [], "weights": []}]]},
+    "balancing over views and columns > gives its saved results for an empty comment block at the end #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an empty fixated cost #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an empty fixated lot price #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an empty journal #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an invalid date #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an invalid lot date #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an orphan after a blank #0": {"diagnostics": [], "postings": [["view 18", {"amounts": [], "filled": [], "weights": []}]]},
+    "balancing over views and columns > gives its saved results for an orphan line #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an unclosed comment block #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an unclosed lot date #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an unclosed lot note #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an unclosed lot price #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for an unmatched block end #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for lots and costs #0": {
+      "diagnostics": [],
+      "postings": [
+        ["view 15", {"amounts": [["10", 0, "ACME"]], "weights": [["20000", 2, "$"]]}],
+        ["view 86", {"amounts": [["10", 0, "ACME"]], "weights": [["20000", 2, "$"]]}],
+        ["view 138", {"amounts": [["10", 0, "ACME"]], "weights": [["20000", 2, "$"]]}],
+        [
+          "view 193",
+          {
+            "amounts": [["-60000", 2, "$"]],
+            "filled": [["-60000", 2, "$"]],
+            "weights": [["-60000", 2, "$"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for no final newline #0": {
+      "diagnostics": [],
+      "postings": [
+        ["view 18", {"amounts": [["2000", 2, "$"]], "weights": [["2000", 2, "$"]]}],
+        [
+          "view 46",
+          {
+            "amounts": [["-2000", 2, "$"]],
+            "filled": [["-2000", 2, "$"]],
+            "weights": [["-2000", 2, "$"]]
+          }
+        ]
+      ]
+    },
+    "balancing over views and columns > gives its saved results for packages/cli/fixtures/frontmatter/household.journal #0": "sha256:393237d3af5217ba5b585688ae2caaaeb78999d4555f5e890a806873f3c13203",
+    "balancing over views and columns > gives its saved results for packages/cli/fixtures/frontmatter/personal.journal #0": "sha256:ffb02d9ccc76dc1a06c70976d5d88fd2cd0925bdd95199e6a0914f4e6c93e280",
+    "balancing over views and columns > gives its saved results for packages/cli/fixtures/prices/personal.journal #0": "sha256:645f66b58056041d33ad77db2a474f34c305736800034ef2fbfecd1060694e16",
+    "balancing over views and columns > gives its saved results for packages/cli/fixtures/prices/prices.journal #0": "sha256:a6230e84f9eae49799041d9ba3759a01717cb308aac67503e816f2b30465d88a",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/01-dates-and-status.journal #0": "sha256:db30b0d71e7016084a8acb020949cc2f2d36153c61d1371cf16646c27ee45343",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/02-codes-and-payees.journal #0": "sha256:bffe26b0c8a810a16cab0af764404c3db48cbfc1b036f8787f7affc2441414dc",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/03-transaction-notes.journal #0": "sha256:1f2dffa4a45e7cb8b6bb3132a2781ba0edda6c5a2c930ab7f2fb127c3543392b",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/04-posting-notes.journal #0": "sha256:b6d576b326907e07a6c72d8023b43e400116185ad3e5ceb21cbf016ea8cea455",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal #0": "sha256:4a237f2cca7966c866cd19db029b45467a9060ed472bed5d921337819eb641c6",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/06-elided-amounts.journal #0": "sha256:b9181fd7c932e219c1795513458f5576b132663ffc09634648ccc5e920af83a2",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/07-prefix-symbol-amounts.journal #0": "sha256:382b87f0c66295c27f0febe737e195dd320b5181e9f99045739efe4b03968feb",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/08-suffix-and-thousands.journal #0": "sha256:de70e1c5361445655a79077cc9dcf2f014e8108383675617a9e011d40f34207f",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/09-tabs.journal #0": "sha256:5f27109d37855002ecad8a42bf03103e795243cbcb29f4b65fa944f388b05939",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/10-accounts-with-spaces.journal #0": "sha256:bc07ce271d9fdef1693e5e0337457682f817092af51f4499c1aad18bcecbb89f",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/11-directives.journal #0": "sha256:9c28210714657ad8f362855014286cb55ae8c5ea1d9fbf9cfc97bb378e031446",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/12-comment-lines.journal #0": "sha256:24911632c717e5bb593e41561e48844c925d719a566a49ff7e377a1a6b6d5937",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/13-blank-lines.journal #0": "sha256:d75479515a726fcda2e7a86feda012863b31bbcaf95ac2d4cbd6f0455b4842b2",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/14-no-final-newline.journal #0": "sha256:3b6e01364549d3a47c11ffa0942dddf5440ba5201bad4756605c10c9d963862e",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal #0": "sha256:6760cc35093aace3af03ae38e83b9344144cc4b5471333ee19abe9c8d541961c",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal #0": "sha256:24df1299b070d0d621ada278b4c4685225c3ab839e56f5c915b4b217d3910437",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/17-prefix-symbol-thousands.journal #0": "sha256:85c3d52631f07b0c6bafe00c5316f5c759536baf8278a210501e1c07d29ea5f7",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/18-decimal-places.journal #0": "sha256:6f73761ab89f72baa7c8a7bea176634de9f68f8cf231790ad9f0939982d7e7a1",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal #0": "sha256:a4b49d92c3260bb9c043370e2b642939df88711e5fe1cf063d5a400b871e54d2",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/20-empty-payee.journal #0": "sha256:d1d64f3f410ab3d8331bda27fd05308254c6b06118f27181dcbfef423fbc42e3",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/21-zero-amounts.journal #0": "sha256:61e363613e30659a22fd1139af2b4e0954311a4fdadd245715587eb88012e5f2",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/22-balance-tree.journal #0": "sha256:e713f10f5024672ae41b12824be82bca067be74edf56c0252b036e67c65af47a",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/22-quotes-and-backslashes.journal #0": "sha256:fc722366d0254a3960dee2f0880a657fb9792fe8de5cd858282beb9db6d72b96",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/23-wide-characters.journal #0": "sha256:b6074ece93ad82bf6a63170c9e47c2d96b53020ddaa83c7fa5f629cab34f66fb",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/24-bare-amounts.journal #0": "sha256:5a061d41424efef580910ca572bfb2c9bad56a3ae848f1cad85ff253c02337aa",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/26-comment-block.journal #0": "sha256:13cb747e5b31e06a955b5a46702ecef5f1966905410c9832ecfe0501ecf926a5",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/27-comment-block-argument.journal #0": "sha256:3a61970defdc727142ad2c05d5d1f2081ef4eb38c4e4601df804b0742dbe1e26",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/28-comment-block-hides-transaction.journal #0": "sha256:49e70d72c4800915a77247a4a5c8a36f092532d894d3a7df40b7fc46d476da88",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/29-comment-block-crlf.journal #0": "sha256:6dbf8db4fa4f482331c5aa38c5fd603b8c7f274cc8dde28fddefae738c40f951",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/30-test-block-hides-transaction.journal #0": "sha256:692a34df965f4a64c60fe97c870e42a3d40e682507ad39e79618aa8070188d58",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/31-price-directives.journal #0": "sha256:8d65ab3f2ae076a6b8a2c35851368320f871f2146c4dcfc202ffe0620c6e5d80",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/32-price-directives-crlf.journal #0": "sha256:d27f7e64261f8c44f8146b7f96d79d764059b6c0ea5fa0e87d3369e874d8495c",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal #0": "sha256:979a2ecee64e550a6ad0cc03b1c790f492ae932e532aceb9264cb8d234d739b0",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal #0": "sha256:67b9023f8c212ab4348ebea83d1b272104ff393732875d6ff9950f3a9d7197c0",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal #0": "sha256:f3aa658ec9117cec94fed10ca98e107727cdad50965345ef7b9926d33be08ce3",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal #0": "sha256:38bfeca6609e0f7822d5f18ca3fc794c7d4d4f8563f505618fc4b6e2564fa492",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal #0": "sha256:5c64dd18e15e7134f13ca67fcc2f940645fb7b924f280b6ba21ea5897ca1d484",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal #0": "sha256:eafdd5a5151b469f3df3bc8f660b8bb6a523198e806a46bd7361db7041b62c14",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal #0": "sha256:fda09fe20721f865ae6ac3c8f5f899cf366b194d58e1cd29c032595e42b3980f",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/40-commodity-format.journal #0": "sha256:f4564d8e1ba89118a15bc7333a6b21f77840c4826468c22008f3fb6c1fe5efe6",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/41-ledgerlib-comment-lines.journal #0": "sha256:dd6656638c0d0f127520735a474687dd27f974b6c277683ed2709fbb0401a325",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/42-byte-order-mark-comment.journal #0": "sha256:bc098cc6014bf17c5fc6693f7f2c34e9925bce0136943ca0bf2c428c42973384",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/43-periodic-transactions.journal #0": "sha256:bf53f5cfa2a8937129fd1eb45ad751592ce71865ea6ed297aa1ffbf9dbe9c573",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/44-periodic-transactions-crlf.journal #0": "sha256:4b7601009824dca53558349d0b20a37a65d74ff3fdffe35c621bc721589a7c9e",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal #0": "sha256:8ff8008caee73e9f30249a2ccfd2f4846186da5177dedccad98666295914a270",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/46-decimal-comma-three-decimals.journal #0": "sha256:0d8f104f43309b9d710b34a9f49e20658fa3248a2ddf49547a21f7cfe8a7e5c0",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/47-full-stop-tag.journal #0": "sha256:40a06af7fc54ae3e0486367fbca4bda0355db149395f976a4a2058272b47a92f",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/accepted/48-decimal-comma-bare-amounts.journal #0": "sha256:98b7b243f9b613b6b95d3e93ff6c5bea4fd4d76c1828e02269404a37272f1678",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/bad-date.journal #0": "sha256:052d8dd8fc96583db42cc4a8d731ae6666432636e6d59de8d441eb7a934c8ad2",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/byte-order-mark-one-word.journal #0": "sha256:c25dccacd537785fa1af88785d08896843f171a300ea136fd579182bb9f182e7",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-fixated-missing-price.journal #0": "sha256:347400cb9e05407f7fd66fec12f53681171ec3fa2a1f8acd3ef3016a89478d48",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-missing-price.journal #0": "sha256:48a1dcaf2d7a93387fa40041e81aea23d3cff5b00d76183a0f50a635867ab011",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-missing-total.journal #0": "sha256:f4f259c3694f39509a194910e22831b9fd9adf3d735d7906b2ed31caefa91b6e",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-negative-total.journal #0": "sha256:dde444ad123290ec054a62cc43869066c36aa912d20d8f2dbaf3959be6f65ab6",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-twice.journal #0": "sha256:eb4902f6e7629ae078e7cdc362e052dbcec188f3881a00dc981979b9ef014cbf",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-without-commodity.journal #0": "sha256:f4f259c3694f39509a194910e22831b9fd9adf3d735d7906b2ed31caefa91b6e",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-after-amount.journal #0": "sha256:ffbce4de5dc220f478fbf66ee51ca6732d7aceab50eb5f9c5de75e793af73d17",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-and-full-stop-tag.journal #0": "sha256:042ebebdf233350a3936579255288718f236cea1583d14c6b754fad5e7a6b8a4",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-comma-group.journal #0": "sha256:042ebebdf233350a3936579255288718f236cea1583d14c6b754fad5e7a6b8a4",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-full-stop-amount.journal #0": "sha256:042ebebdf233350a3936579255288718f236cea1583d14c6b754fad5e7a6b8a4",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-irregular-group.journal #0": "sha256:042ebebdf233350a3936579255288718f236cea1583d14c6b754fad5e7a6b8a4",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/full-stop-tag-comma.journal #0": "sha256:fe0d49430bca626bd578c3993f7a76838cacad1bfed7ac7a269a1dbc03eda5b8",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/garbage-line.journal #0": "sha256:06123a5a8e9ce36f2f14944cfde5deb4d04f0a06ec98ae120500f22c21f1f6eb",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-annotation-after-cost.journal #0": "sha256:dd283c047505d7899636f14a4a92ff9599921a5c1ed6d82df60c8e968db940c4",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-date-invalid.journal #0": "sha256:a8d5f40e15b5c47d8b2bbd51d4e81ddfc4c2270614ecf8e4eaee311743b903ec",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-fixated-cost-over-plain-price.journal #0": "sha256:c8adc1ce37a1d7ae9a427568af1c362873e16fa2e79313c463b79b8bfb2b779b",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-negative-price.journal #0": "sha256:e385ba4da7aa55ecdcecfe0a54ffff84ce916506052be52c5ee67b15e6fcba20",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-note-unclosed.journal #0": "sha256:3e25123a85067e5a4dc6a99e7e435cd4c47e772db16a94a35bac930c8cab57f9",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-empty.journal #0": "sha256:7afe8a3f7ac0bd6088e6d9c452bf5a798a0c36578986ad2f6ee523a92931bd02",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-fixated-empty.journal #0": "sha256:dfbb0ecc7fe2ed5413d0872bb22c0886c1ba446fc5e0ef97df97374714868af6",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-in-own-commodity.journal #0": "sha256:f8f175104f9f92d1b7f03ec61984e78f797b21a584628201044c577e56a49b13",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-twice.journal #0": "sha256:ac9a610a1120f4ece032e8d7355bc99014837aa33d21e8c4c750c4e7b6718803",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-unclosed.journal #0": "sha256:dde444ad123290ec054a62cc43869066c36aa912d20d8f2dbaf3959be6f65ab6",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-total-price.journal #0": "sha256:347400cb9e05407f7fd66fec12f53681171ec3fa2a1f8acd3ef3016a89478d48",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-value-expression.journal #0": "sha256:e385ba4da7aa55ecdcecfe0a54ffff84ce916506052be52c5ee67b15e6fcba20",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-virtual-cost.journal #0": "sha256:dfbb0ecc7fe2ed5413d0872bb22c0886c1ba446fc5e0ef97df97374714868af6",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/one-bad-between-good.journal #0": "sha256:af38729f612eb89ed48ecfc6b765db2587f11821c2b606dfe83aa6ab375ebf38",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/option-line.journal #0": "sha256:1d34f18d30f98f27251157f35032257bee6a33f017eb6420b5cb52961da4d822",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/orphan-indented-line.journal #0": "sha256:e79814a8179a9fee7d65c47a994040457a64ec5dfdd62acf4e2a9171d5382c88",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/posting-with-assertion.journal #0": "sha256:770406be1c27abe609b0c7a801969d81adb8e0c23726f60efcd44825d66fd03e",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/posting-with-price.journal #0": "sha256:d7b638ac91a6de0eb7c2cbc55fdbee369d9e791227cf0f9f721d600ba99852b3",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-bad-date.journal #0": "sha256:0d63b73ea0634cce92a4e1d27b6b219c08721576889c709856f6eeb542522b4b",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-bare-keyword.journal #0": "sha256:80af08009b7f7269afd576e443ca015ed966bdc53b9a8f9d9c7a2bd9b57b5fe9",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-expression.journal #0": "sha256:f7792cf2af0eb750089a6ad961878607195fda677bf36ff15c08c67af48ac534",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-hour-out-of-range.journal #0": "sha256:9d2a09def15cd735d9f3eaad45920cbc8efae5571714f7ec3b6c13e96cd16790",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-indented-comment.journal #0": "sha256:042ebebdf233350a3936579255288718f236cea1583d14c6b754fad5e7a6b8a4",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-missing-commodity.journal #0": "sha256:ea92c49dabec1136f282677d86440760b1d51e6ef80164e1e84a54c1c8851efb",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-missing-price.journal #0": "sha256:e4eb10acfc9fced6b756a37e29696f4015e3ce0c40d7f64256aa496b62f2871c",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-time-without-seconds.journal #0": "sha256:f7792cf2af0eb750089a6ad961878607195fda677bf36ff15c08c67af48ac534",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-trailing-text.journal #0": "sha256:f7792cf2af0eb750089a6ad961878607195fda677bf36ff15c08c67af48ac534",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/price-word-after-p.journal #0": "sha256:8e975e38e894255e37061368ec13040777773dceea3e95c431b75570e289e2f6",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-adjacent-entries.journal #0": "sha256:43ce38f3d74f3c8b5e05a301325e8702d673a9a6961ff10725af1407b2bbae7a",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-several-entries.journal #0": "sha256:fbbe72981eb63bbb5d9e06037f0c232d4bfd066b97fc8215e84823c43a68c754",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-two-errors-in-one-entry.journal #0": "sha256:36491caedd9ee5dbc6b2240b04c6ea215b9c2b14b8d88fba22c01f9963e344ca",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/undeclared-decimal-comma-grouped.journal #0": "sha256:042ebebdf233350a3936579255288718f236cea1583d14c6b754fad5e7a6b8a4",
+    "balancing over views and columns > gives its saved results for packages/core/fixtures/invalid/undeclared-decimal-comma.journal #0": "sha256:042ebebdf233350a3936579255288718f236cea1583d14c6b754fad5e7a6b8a4",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-equivalent.journal #0": "sha256:e96851a51c83a0cee970f970a6862b90c74a930f41aaed0d2a83142d0ce469b2",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-starting.journal #0": "sha256:0a549d5971d1b7d8642bf9ccf99cd50b47106ea9393345ba8e86d4437f5bfe75",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-written.journal #0": "sha256:d4cc7dd65000375f8f06147ae94d42134da5297732b0c2aaba027026ef7c470d",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-equivalent.journal #0": "sha256:26f519e42f8f7a89844ac50fa9ef37b952770efcb30534315088b9c7776f15b7",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-written.journal #0": "sha256:9242c428f5bacba81b72607663586808307dd3a1d75e6eb7307a025bbea5a4e0",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal #0": "sha256:da0d8dbdfe02362ca170159d55b684b55a9de0ce860c757ddc9453de22eaf853",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/parts/declarations.journal #0": "sha256:f69121740621951ff9e485511b70e3706a99182d763a0405d7dd3f0f2cc23b97",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-after-include/main.journal #0": "sha256:bbd4eaf33af7e4e40a0866cab948c4e7eb0be5cfbc4ddea644a118890d82923f",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-after-include/parts/a.journal #0": "sha256:3abddfa755126712f0471f3b14a10647e4f8737fa4e77204c545e2da601ecc22",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-in-part/main.journal #0": "sha256:e21e94dff0dc8d63682fc44b8833b3343f2ac0fc4d3bd6a360704c8ed4cac65f",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-in-part/parts/a.journal #0": "sha256:ed3314f2539d06c64b57590fbccc21515fdf35417fa942353b880e070e99a222",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-root/main.journal #0": "sha256:177a4a8e67e0d580f51e40614882c54079e95603c10d263640ffb9ae0c0075fb",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-root/parts/a.journal #0": "sha256:042ebebdf233350a3936579255288718f236cea1583d14c6b754fad5e7a6b8a4",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/main.journal #0": "sha256:0137a039313ad7dd79930b394a7fa333aa58b50930cb0e1c16a471f08df7551a",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/parts/a.journal #0": "sha256:c77749f6801ee4af7a94cfa9ba473a8ec406a1148d40eda0a037f18476f6e8af",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/parts/sub/b.journal #0": "sha256:c3d504ea9334f00a323871dd8c67f1cc57c97b5533bce41203d34e10e4c20067",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/folder/main.journal #0": "sha256:539d0f2f2786dfecf21887828d1925009f1fa0bb60bbe2d06217e9848e1463dc",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/folder/parts/2024.journal #0": "sha256:5af7f2cb02571da11c59dbdd1d6d4cf252617d7fe0519b3700895126230ca5a8",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/missing/main.journal #0": "sha256:08ff355b75fb6987a9eeb047ef18abfa407dc233361a7dc992c04ce70df83b02",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/main.journal #0": "sha256:0137a039313ad7dd79930b394a7fa333aa58b50930cb0e1c16a471f08df7551a",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/a.journal #0": "sha256:5158f52e1739c958ed87988cfc19d6e5ea3ed0494d21ef2c6260f5480fadfba9",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/c.journal #0": "sha256:db5038099f53a128f04f4b419fa9ae5f102f17ed50d311f8227fb57d47b6694f",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/sub/b.journal #0": "sha256:77f545ca3be2dbc0354f2d7528154b0810fd9506d39dd02f245d7d06b3e25df9",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/order/main.journal #0": "sha256:cc63377d7a116c03da2a092b845ba43fe62777cccc3b3934e89a9a060c42b389",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/order/middle.journal #0": "sha256:5af7f2cb02571da11c59dbdd1d6d4cf252617d7fe0519b3700895126230ca5a8",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/repeated/main.journal #0": "sha256:b3642101e5e2bea20353721f387cc4a40340786c3a72eabaf4a40beb2841ad3f",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/repeated/parts/monthly.journal #0": "sha256:e0dac2cdc89534eb9a23e3c10d8f0ce96184511487e7dc354e62b577609791bb",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/standard-input/main.journal #0": "sha256:08ff355b75fb6987a9eeb047ef18abfa407dc233361a7dc992c04ce70df83b02",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/standard-input/parts/2024.journal #0": "sha256:5af7f2cb02571da11c59dbdd1d6d4cf252617d7fe0519b3700895126230ca5a8",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard-nothing/main.journal #0": "sha256:e4d52d982cd97c30ace3699085613ba55b60a1aabfb2b0b8286282127a98fa92",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard-nothing/parts/2024.journal #0": "sha256:5af7f2cb02571da11c59dbdd1d6d4cf252617d7fe0519b3700895126230ca5a8",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/main.journal #0": "sha256:e961cf6bedeac9cc9417c6fa8d98bce1b37b90a297794c6621ac77c2e904667f",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-01.journal #0": "sha256:6254712fb638f10ed73b93c7ca9191b80e7b563dcce3367b1c9c53977e627337",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-02.journal #0": "sha256:5af7f2cb02571da11c59dbdd1d6d4cf252617d7fe0519b3700895126230ca5a8",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-03.journal #0": "sha256:ca40941054bbf5916fe9950229da8ab02d4104c0d029265a910f2a3a4050b056",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/starting.journal #0": "sha256:72dacc722b09e9c1183ef3b655c4f66fff4f17889d3b8ef6e35d82bbdddb7cdd",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/styled-starting.journal #0": "sha256:df2993b77761a4c11586639515e812ce710d4b27e1a4bab27523be2779c0e5bc",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/styled-written.journal #0": "sha256:4d92bf6315012bec7c47db3b48eebbbcfc8420d9376abfdc0b8166dc3f2e2161",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/untagged-starting.journal #0": "sha256:0dcf17fb01a1ee599c3ab3a3e6f149c900499dfcc482d3661bf772d8eb26cc8a",
+    "balancing over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/untagged-written.journal #0": "sha256:2f8eddd0c07efe5edc233191fd0e9114a0fadbacd2feac32f0154bc958d03ac8",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-alias.journal #0": "sha256:1936dc0d6e61218cabaa58a1863be3acca9fe95c4395816292eb46a6b6ea4c01",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-payee.journal #0": "sha256:041298a3d7048ba00f0f1126148a9feef794e8cacde566991a0eddad772acaeb",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-value.journal #0": "sha256:f43c946ce300a18a1f030e9f448997b2de347a859988cc66977e215450fc68b0",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared-after-use.journal #0": "sha256:8e1a43fc6983fdbea3576ed9845d77224333018918676cfab9ecbf13204837e3",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared-between-uses.journal #0": "sha256:0ae4be136177fe7b7447f1b9f1b68283ea23b9c6897a745b3077904b8d23d3f2",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared.journal #0": "sha256:ebcd002d9252468abf5713bfe1c860b47ae57c91828631947df9c329d6fc7ad2",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/parent-declared.journal #0": "sha256:5ec237ec56a5bd7778977052990a58588956f4197e78f7c6da280cb49a5e3413",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/undeclared.journal #0": "sha256:173fb5be2930af1ee438843456b6d33842953de4394e3999adab811e77791270",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/household.journal #0": "sha256:9168499c698b006d3ff5c74ed38826590a048197b8a4cbbb461fa6e7e1a615af",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/member-a.journal #0": "sha256:f4aa0c9d6bd0c616c0ae8baf15cbc2055f33b1716e4890c8ee0a756bffe91029",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/member-b.journal #0": "sha256:b985187f49d27117ec7ac2c4fab750cb13d47688e2ca31ff55861598f233c6fa",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/anchored.journal #0": "sha256:3cf973118ef87be4de275d99e97b28c7a3bdd5547c4e1ac2a73c0eb2ada716d9",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/bounded.journal #0": "sha256:8848af91c1de1b2f0fbab4092f937637770cea90d1ebec5034964f134b0bffca",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/deeper-first.journal #0": "sha256:d109ecf373a16857aab80a90e128db5adb5ac9d523ffedb7c109d1c87af67e8f",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/dining-first.journal #0": "sha256:f95bae2ab0ae698a19f280a4d7ee90954e1c9108b5c785e9a36d1243399c24d8",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/dining.journal #0": "sha256:f95bae2ab0ae698a19f280a4d7ee90954e1c9108b5c785e9a36d1243399c24d8",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/halves.journal #0": "sha256:493d1564993fab18b34edaba60730b53aaa2925c108e7c29ad4d8035e0235147",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/inactive.journal #0": "sha256:eb86a4e8a02bd480f0adc9b036781cbc2c5a51430a3f64edbd42bb6ab39c813a",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/mid-month.journal #0": "sha256:c26440c29e72b3fad1d1227c163028ad195b8ff18b0bef16106721369a25d80f",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested-dining-first.journal #0": "sha256:925f2bdcdf20be8ac873bc4aec50c794d90afe8a5316f42eb386a499568972a7",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested-fruit.journal #0": "sha256:833a821352daaecc1d89b60a7bb61bd8acf468ffdb3e672294a236c29220f2eb",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested.journal #0": "sha256:925f2bdcdf20be8ac873bc4aec50c794d90afe8a5316f42eb386a499568972a7",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent-first.journal #0": "sha256:482d9447ffe39d80e0212cb531089b63e9fbaf3545ed4e4b34096279f46277b3",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent-line.journal #0": "sha256:577f2b44156b2b05922c890fbdf2eb92c06b3115fe6573bfc34ab4eb2e3f9394",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent.journal #0": "sha256:25519797e59caa47e2a3146aa391c59fa589280f331043a04f2bae23a23be586",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/plan.journal #0": "sha256:c96e1c681e11d015af11d365b4057fff1c4a0dd4c38e7e48c01bcaab3e39b074",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/spans.journal #0": "sha256:95cc6eedace654977609ea210a8a07f1bdb235d3cf76ead13ecdba4bee749c13",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/straddle.journal #0": "sha256:d3993591451bfcb35f41f10e890f5d4e5d53682cc0b26c54c34941d15f9480fb",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/unplanned.journal #0": "sha256:f34dd5bcc29aec11fd362accd2295482477148b4713a964778b1f4fef5ac6be2",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-alias.journal #0": "sha256:fdf7b4536ddd8683785d9d9c19a9b008c951c0e9c1b5a3d0ab07b6127430b489",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-default.journal #0": "sha256:e87cf443d5fdba021326c3fc70a22a31f01db4c3e08cab24ee2b646eb687ab48",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-value.journal #0": "sha256:20d4247c7653f21ce8592326d0014017092a2ca3c55a4f9e170ee447220c7441",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/decimal-comma-after-format.journal #0": "sha256:6bbcdeaf3104185a70596d6f4b25fc7bf3de334ae6eb1957a62c846289c5000d",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/decimal-comma-full-stop-format.journal #0": "sha256:e5bee842678e658acd682e41b6b15062975883e2d38e5be2bfe76a50361ed715",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/empty-account-segments.journal #0": "sha256:62fada5006d6bd392f2f3126e24847506e6c3090c2e7833bc9b2ec172c2499fd",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal #0": "sha256:bc11add1ed69505e18c6cc40af89c6bf655936949f3d645408c492f18d4f673b",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal #0": "sha256:1a3e7ad6e2a5ce4a79a991ddb95b196fb4ebb0db23dcf6926251e5b92e5c35ef",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal #0": "sha256:d9b3d07cc4de24e900341fac2ae60e599cd1efcc3c1e5ac8e963408ddde4e31c",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/one-space-amount.journal #0": "sha256:602cb0447edda4755ab52704b0b21b93c5de7fe14c5bad53a753f5fa658b28e8",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/payee-spaces.journal #0": "sha256:ea71d5b0e62acd6c3b6f657560ffc109364a5343c9dd93a15c6d8bca6f901a3c",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal #0": "sha256:a5464c7f7452e0d6df62dfcb84d35873e2f80cf88e008b20a10b3c89c6b75611",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal #0": "sha256:260eca9cc3928edb84a07184a399441130c6b01c8e22ddda7724f4343a3acc8e",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/compound-deposit.journal #0": "sha256:cba947e58ef65e736f6c5efb9cc708e711cd834ac6cf0d94fcfd5dc363322c18",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/savings-bond.journal #0": "sha256:3611fbb050ad6277ab657c81ad525cae917792c290915d4a2ec476c782f07882",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/term-deposit.journal #0": "sha256:a73a6edfd04f6d1b2cbb9cdf2a5fd400a39da81e929220f2099647683709cec2",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal #0": "sha256:7b614b3bdcdfba11b445e7900775cb34f105e7ce1a8b71f09ef7204a588a3b26",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal #0": "sha256:cf62ba06459926ffc3d26392fada6a71769b66ee0f4d6543ae828fa75b1a6f91",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal #0": "sha256:5555ac12e7c0972cc86a36ca5bf1318fd9908fb84c18e6335c71f899e328222c",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal #0": "sha256:0d16b3d6fdc8a200a9e4d1d13db3b3cf8c52857e418c07111b445122cdf3cd96",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-currency-leg.journal #0": "sha256:d39903e0559094769b6c2a83a74b751cc81b888d0f1beeea132f2c1801197ff0",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal #0": "sha256:3282748c888b8a534a26152282ea78dd592252c690c71acfff18a11821f36cde",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal #0": "sha256:8edf1ef4b18162a8e2348eced23a6bfe8581411cb211f5032a1d38aa82bfed4f",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-stays.journal #0": "sha256:b264ee04c88dd44267e3d82fe01d397ec5c61556d20bf8ba870951c4c23cc081",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal #0": "sha256:e17893ca1ca72481fc88cb1429f0cd963fc9fd07b0b52b7ec2e042cc47c8c19d",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal #0": "sha256:b5685ca801e4f7f0d9f91330fa8f32b30216670114305a1799c975ee54d1cdc1",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal #0": "sha256:4f1a9eb8dc3a5685f46ea8314282b7b0b0119e925a3f639b57962a8a89f1175f",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/household.journal #0": "sha256:d0df24a3513beeb957f6e3033930f76816d79093cffd78a9106acd398e6bbd4e",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/member.journal #0": "sha256:1be5a3c8daf1d97c5bc5db67a5d30c5a5e172cb4ce16913b6880e33c5a71d5de",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/currencies.journal #0": "sha256:d3488d53730a001c4a0e6b0913bb3bbbf2c86ed5b7dbea3e3a5b7a2a4f125338",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/declared.journal #0": "sha256:1f847285d23dfe1ddda938e0d8dfd2b6119b893269d7967ae30f38253ff1b3b6",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal #0": "sha256:2b5abeafb63958e9cb9624e61bebc10fb4a2b70a28c29c24e2fcb8bd3d76acf0",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/folded.journal #0": "sha256:ba3c7b45bdc34e449a1251a62757ebcd512307c8147500da9fae076a09fcd801",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/spending.journal #0": "sha256:23d7fe6820c15ce025bc3a141ee57254a845b532484eb8ca7e0ca05f6e33d0bf",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/bare-amounts.journal #0": "sha256:1841bca1c71ab5ba58727e5a211ea88907790998f3bc6d9e2b524e91e9342c85",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/exact-fractions-parent.journal #0": "sha256:b804026c6757739abac5e9f7069395b1267ab45295a6df72d174eaa6cf9493f3",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/exact-fractions.journal #0": "sha256:f5776c7e6062911f3b4d31b8cb85390bb6d3359ffe9dbdc14ec6335de1ac5d70",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/holdings.journal #0": "sha256:a8b2023ab5c9555921a024ee873645a2453abe2c5c4553b70105b2202c9a1a3f",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/parent-rounds-apart.journal #0": "sha256:7cdd2376cc2a472d8c2f6210dfb8e5d280aaa09797e5f7f3d3dec78829a6fe6e",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-chain.journal #0": "sha256:7322e23b69232fa438b6b8e45ae797b960f136e5fe1133585854826c86c6fc52",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal-ties/market.journal #0": "sha256:ff7f60852a61f0fc4f27e6e24da99be2219a6dbf17efad52cda2313d55bcf170",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal-ties/personal.journal #0": "sha256:2456dc86b7ac4c0cb1a27caf6589bdd1fdf8cb5914ef1da3f5f73d6f9b403906",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal/market.journal #0": "sha256:b723bb8fb469e54875522868fe514c71587cac5148d1a235a6241db78f5ad3ef",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal/personal.journal #0": "sha256:a67a9b35be28aaa9beea27df67443cc3a327efac458438e80574e4a8ba195594",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-only-commodity.journal #0": "sha256:6f990b2251764045240b8e66c99d1f9a550ef2aca48204ad3e497e202337df12",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/primary-commodities.journal #0": "sha256:bb794ed7781c5fcf2637fca46baff2fca3b842e9aa5d9cd52597b9a45873c538",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/rounds-to-zero.journal #0": "sha256:eb873013fbf2863b2c5d5b5d7c666e91bd91b2a75a922404fc2bde3dbc707a51",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/same-moment-prices.journal #0": "sha256:26e68dd160299ddbbaa213f41c78194ff5fad77b6531e1665da679763bb412ff",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/zero-price.journal #0": "sha256:daf4e6a61d673a670f07ed939035468b725a29416c609b8ac8793ae6ba4fe300",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/colon-group-in-another-case.journal #0": "sha256:9638ab5ccc486113f0705ae9cc3208569d83dd92c7f335d4efe93fa1e9545832",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal #0": "sha256:44d30290b41ebd70199d569073e83e0f413534a86591e4154285214b3866ac25",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal #0": "sha256:85114eca44f0bcba706494938690872748f56b609d149ca603d0c6b3d87c2abf",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal #0": "sha256:7366a8f8c61784a6cc03122e3cbf0f7c666f4f1373468c5f960245b00327da8c",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal #0": "sha256:7c1716cd252e0d8a37312999b647e25a302b8180e0b5e02396eac3bef7f2ee9e",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal #0": "sha256:c5d2d90069b36b5b875d044bb3a4244ec6aab00138835ed26ba1c99139aca984",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal #0": "sha256:75b4c77667308a6cbe4bc81096c9a13074630a96ceb4a3d62041d13bcada9752",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal #0": "sha256:b8b2601db11fdacf0aa2a6a66d35b05d739e70b1ecc8ad00c2b6bc77cc8b0259",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal #0": "sha256:a98f3aadfa58242f8ee18f5302ab2b43796d64b0d5a8dadba63e55695a288ed5",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal #0": "sha256:b8b2601db11fdacf0aa2a6a66d35b05d739e70b1ecc8ad00c2b6bc77cc8b0259",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal #0": "sha256:b425d37fe1ee75e82c369ddafd0974d8ad0c5522ebbfb2f9ad54bbb3f4b327bf",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal #0": "sha256:96b7f034fd609aa0022fb82b1633ae2b0b8835f5329a6b44d8c672690873b642",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-empty-quoted.journal #0": "sha256:8df015117c6f38aefed4b3a2f584c7767dab94c3b4a7e2e8f6a06e5a94ec6fbf",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-posting.journal #0": "sha256:ba66005c7ba275f41c74d72686ed16fa2db014b4768812f0db299b8a6764d837",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal #0": "sha256:ccb6afbbe4e42ed78c9e4b189e3f5849e507fc239e74fc1cc76261f7faf6b308",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal #0": "sha256:0c9ba1c94b9565fbdce57b6964e6759522c571a6de26f7a0d9dc7279864d2110",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/typed.journal #0": "sha256:8a691d9bbafe92deddfd878449112bbbdcc7d31ca5c8def5fc039697da4b5003",
+    "balancing over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal #0": "sha256:f78d8a13b81fd21c01710e91a07dba75b7b6e8e90256123584383aa62e520ef5",
+    "balancing over views and columns > gives its saved results for text after a keyword #0": {
+      "diagnostics": [
+        {
+          "code": "core/unclaimed-directive",
+          "journal": "main",
+          "message": "No plugin claims the directive \"account\"",
+          "severity": "error",
+          "span": {"end": 42, "start": 0}
+        }
+      ],
+      "postings": []
+    },
+    "balancing over views and columns > gives its saved results for two costs #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for two prices in braces #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for two signs #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for unexpected text #0": {"diagnostics": [], "postings": []},
+    "balancing over views and columns > gives its saved results for zero sums in two commodities with a zero amount past 2^53 elsewhere #0": {
+      "diagnostics": [
+        {
+          "code": "balancing/unfillable",
+          "journal": "main",
+          "message": "This posting leaves out its amount, but the other amounts add up to zero in every commodity and one of them is a zero amount, so there is nothing to fill this posting with. Write the amount on this posting, or remove the zero amount.",
+          "severity": "error",
+          "span": {"end": 169, "start": 150}
+        }
+      ],
+      "postings": [
+        [
+          "view 19",
+          {
+            "amounts": [["10000000000000000", 0, "USD"]],
+            "weights": [["10000000000000000", 0, "USD"]]
+          }
+        ],
+        [
+          "view 69",
+          {
+            "amounts": [["-10000000000000000", 0, "USD"]],
+            "weights": [["-10000000000000000", 0, "USD"]]
+          }
+        ],
+        ["view 119", {"amounts": [["0", 0, "ACME"]], "weights": [["0", 0, "ACME"]]}],
+        ["view 150", {"amounts": [], "filled": [], "weights": []}]
+      ]
+    }
+  }
+}

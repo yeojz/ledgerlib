@@ -1,0 +1,14 @@
+; a semicolon comment line
+# a pound comment line
+% a percent comment line
+| a bar comment line
+* an asterisk comment line
+
+2024-11-01 Coffee
+    Expenses:Dining                  2.50 EUR
+    Assets:Cash
+; comment between entries
+# another between entries
+2024-11-02 Tea
+    Expenses:Dining                  2.00 EUR
+    Assets:Cash

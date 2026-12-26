@@ -1,0 +1,7 @@
+; Dollars valued in euros divide by 1.10, which has no finite decimal quotient.
+P 2024-01-15 EUR $1.10
+
+2024-01-16 Opening balances
+    Assets:Bank:Checking          $1,000.00
+    Assets:Bank:Euro               10.00 EUR
+    Equity:Opening

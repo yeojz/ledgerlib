@@ -1,0 +1,6 @@
+; The dollar has no amount in this journal's postings except through the price, so its style comes from the price line.
+P 2024-01-10 ACME $200
+
+2024-01-05 Opening balances
+    Assets:Brokerage                5 ACME
+    Equity:Opening

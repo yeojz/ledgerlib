@@ -1,0 +1,38 @@
+; Transactions whose uuid tag is typed, with a quoted value ledger and ledgerlib both read:
+; double and single quotes, a note on the date line, any key casing, quotes inside the value
+; and inner spaces.
+
+tag uuid
+tag UUID
+tag Uuid
+
+account Assets:Bank:Checking
+account Equity:Opening
+account Expenses:Food
+account Income:Salary
+
+commodity SGD
+
+2026-01-01 Opening balance
+    ; uuid:: "3f2b8c1e-5a4d-4e6f-9b7a-1c2d3e4f5a6b"
+    Assets:Bank:Checking          SGD 5,000.00
+    Equity:Opening
+
+2026-01-05 Example Employer  ; uuid:: '9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d'
+    Assets:Bank:Checking          SGD 3,000.00
+    Income:Salary
+
+2026-01-07 Example Grocer
+    ; UUID:: "receipt \"0042\""
+    Expenses:Food                 SGD 100.00
+    Assets:Bank:Checking
+
+2026-01-08 Example Bakery
+    ; Uuid:: 'it"s-0007'
+    Expenses:Food                 SGD 10.00
+    Assets:Bank:Checking
+
+2026-01-09 Example Cafe
+    ; uuid:: "  table nine  "
+    Expenses:Food                 SGD 20.00
+    Assets:Bank:Checking

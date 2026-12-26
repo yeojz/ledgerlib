@@ -1,0 +1,8 @@
+comment
+This text is ignored by ledger.
+It can span several lines.
+end comment
+
+2024-10-01 Groceries
+    Expenses:Food            25.00 SGD
+    Assets:Bank:Checking

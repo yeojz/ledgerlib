@@ -1,0 +1,96 @@
+name: prepare-release
+
+# Opens the release pull request: the next version in every package and the
+# changelog's new section, on release/packages-v<version>, once the gate and the conformance tests
+# pass on that tree. Merging it starts tag-release. Started by hand from the default branch.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "How to raise the version: auto reads it from the commits since the last tag"
+        required: true
+        type: choice
+        default: auto
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+
+permissions: {}
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+env:
+  # The nixpkgs snapshot the development environment installs ledger 3.4.1 from; apt has 3.3.2.
+  NIXPKGS: "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1109744.4fe25e12eb9f/nixexprs.tar.zst?narHash=sha256-4/Yzr1fWTh/zBAR1tR84ZQ1Zhmor8AXwgD4AS7sPn60%3D"
+
+jobs:
+  prepare-release:
+    runs-on: ubuntu-latest
+    environment: general
+    permissions:
+      contents: write # push the release branch
+      pull-requests: write # open the release pull request
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Every tag and commit, to find the last release and the commits since it.
+          fetch-depth: 0
+          # The install, the gate and the conformance tests run with no token in .git/config;
+          # only the last step authenticates, to push the branch and open the pull request.
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Set up pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - name: Set up Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - name: Install ledger 3.4.1
+        run: |
+          ledger=$(nix --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths "tarball+$NIXPKGS#ledger")
+          echo "$ledger/bin" >> "$GITHUB_PATH"
+          "$ledger/bin/ledger" --version | head -n 1 | grep -F 'Ledger 3.4.1'
+      # No lifecycle scripts: the root's prepare script only wires the developer hooks, which
+      # would run the gate again inside the step that holds the token when it pushes. The Check
+      # step is the gate, and a test holds the release commit's message to the commit-msg check.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Write the version and the changelog
+        id: release
+        env:
+          BUMP: ${{ inputs.bump }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: node scripts/release.ts prepare "$BUMP" "$GITHUB_REF_NAME" "$DEFAULT_BRANCH"
+      - name: Check
+        run: pnpm check
+      # Installs the packed packages with npm into a project outside the workspace, then imports
+      # every entry, type-checks against them, and runs both bins from the install.
+      - name: Smoke test the packed packages
+        run: pnpm smoke:packed
+      - name: Conformance
+        run: pnpm test:conformance
+      - name: Open the release pull request
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="release/packages-v$VERSION"
+          gh auth setup-git
+          # A branch an earlier run pushed, whose pull request did not open, is refused here with
+          # what to do, rather than failing the push.
+          node scripts/release.ts check-branch "$VERSION"
+          node scripts/release.ts notes "$VERSION" > "$RUNNER_TEMP/notes.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add CHANGELOG.md packages/*/package.json
+          git commit -m "chore(release): v$VERSION" -m "Release $VERSION, prepared by the prepare-release workflow. CHANGELOG.md lists what changed."
+          git push -u origin "$branch"
+          gh pr create --base "$DEFAULT_BRANCH" --head "$branch" --title "chore(release): v$VERSION" --label ci-release --body-file "$RUNNER_TEMP/notes.md"

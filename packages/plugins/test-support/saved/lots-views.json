@@ -1,0 +1,1939 @@
+{
+  "cases": {
+    "lots over views and columns > gives its saved results for CRLF line ends #0": {
+      "acquisitions": [],
+      "annotations": [["view 19", {"$undefined": true}], ["view 48", {"$undefined": true}]],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for a bad quantity #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a closed comment block #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a cost in the same commodity #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a cost of negative zero #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [15, 53, "Assets:Brokerage"],
+          "basis": ["$", "0/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "price": ["$", "0/1", false],
+          "quantity": ["10", 0, "ACME"]
+        }
+      ],
+      "annotations": [["view 15", {"$undefined": true}]],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": [
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [15, 53, "Assets:Brokerage"],
+          "basis": ["$", "0/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "price": ["$", "0/1", false],
+          "quantity": ["10", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for a cost on a bare amount #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a cost without commodity #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a duplicate lot date #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a duplicate lot note #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a duplicate lot price #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a fixated cost after a lot price #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a journal of blank lines #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a line of neither kind #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a line that is not a posting #0": {
+      "acquisitions": [],
+      "annotations": [["view 34", {"$undefined": true}]],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for a lone carriage return #0": {
+      "acquisitions": [],
+      "annotations": [["view 19", {"$undefined": true}]],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for a lot after the cost #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a lot date and note together #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [15, 82, "Assets:Brokerage"],
+          "basis": ["$", "5/1"],
+          "commodity": "ACME",
+          "date": {"day": 1, "month": 1, "year": 2024},
+          "note": "lot one",
+          "price": ["$", "5/1", false],
+          "quantity": ["10", 0, "ACME"]
+        }
+      ],
+      "annotations": [["view 15", {"$undefined": true}]],
+      "diagnostics": [
+        {
+          "code": "balancing/unbalanced",
+          "journal": "main",
+          "message": "The postings do not add up to zero; they are off by $50. Change an amount, or leave one posting without an amount so it takes up the difference.",
+          "severity": "error",
+          "span": {"end": 82, "start": 0}
+        }
+      ],
+      "disposals": [],
+      "openLots": [
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [15, 82, "Assets:Brokerage"],
+          "basis": ["$", "5/1"],
+          "commodity": "ACME",
+          "date": {"day": 1, "month": 1, "year": 2024},
+          "note": "lot one",
+          "price": ["$", "5/1", false],
+          "quantity": ["10", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for a lot note starting with @ #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a lot price in the same commodity #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a lot price of negative zero #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [15, 53, "Assets:Brokerage"],
+          "basis": ["$", "0/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "price": ["$", "0/1", false],
+          "quantity": ["10", 0, "ACME"]
+        }
+      ],
+      "annotations": [["view 15", {"$undefined": true}]],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": [
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [15, 53, "Assets:Brokerage"],
+          "basis": ["$", "0/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "price": ["$", "0/1", false],
+          "quantity": ["10", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for a lot price without commodity #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a lot value expression #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a missing cost #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a missing lot price #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a negative cost #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a negative lot price #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a note inside a price commodity #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a payee line starting with P #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a posting state mark #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price #0": {
+      "acquisitions": [],
+      "annotations": [],
+      "diagnostics": [
+        {
+          "code": "core/unclaimed-directive",
+          "journal": "main",
+          "message": "No plugin claims the directive \"P\"",
+          "severity": "error",
+          "span": {"end": 33, "start": 0}
+        }
+      ],
+      "disposals": [],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for a price with a bad amount #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with a quoted commodity #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with a time #0": {
+      "acquisitions": [],
+      "annotations": [],
+      "diagnostics": [
+        {
+          "code": "core/unclaimed-directive",
+          "journal": "main",
+          "message": "No plugin claims the directive \"P\"",
+          "severity": "error",
+          "span": {"end": 34, "start": 0}
+        }
+      ],
+      "disposals": [],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for a price with an indented line #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with an invalid date #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with an invalid time #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with no amount #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with no commodity #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with no date #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with trailing text #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a price with two signs #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a quoted commodity in a posting #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a stray fixation #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a total lot price #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a virtual cost #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for a virtual posting #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an astral character in a payee #0": {
+      "acquisitions": [],
+      "annotations": [["view 21", {"$undefined": true}]],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for an elided posting closing lots in two commodities #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [56, 84, "Assets:Broker"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["5", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [84, 112, "Assets:Broker"],
+          "commodity": "BETA",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["3", 0, "BETA"]
+        }
+      ],
+      "annotations": [
+        ["view 56", {"$undefined": true}],
+        ["view 84", {"$undefined": true}],
+        ["view 112", {"$undefined": true}],
+        ["view 148", {"$undefined": true}],
+        ["view 175", {"$undefined": true}],
+        [
+          "view 202",
+          [
+            {
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [56, 84, "Assets:Broker"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "quantity": ["5", 0, "ACME"]
+              },
+              "posting": [202, 220, "Assets:Broker"],
+              "quantity": ["-5", 0, "ACME"]
+            },
+            {
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [84, 112, "Assets:Broker"],
+                "commodity": "BETA",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "quantity": ["3", 0, "BETA"]
+              },
+              "posting": [202, 220, "Assets:Broker"],
+              "quantity": ["-3", 0, "BETA"]
+            }
+          ]
+        ]
+      ],
+      "diagnostics": [],
+      "disposals": [
+        {
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [56, 84, "Assets:Broker"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "quantity": ["5", 0, "ACME"]
+          },
+          "posting": [202, 220, "Assets:Broker"],
+          "quantity": ["-5", 0, "ACME"]
+        },
+        {
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [84, 112, "Assets:Broker"],
+            "commodity": "BETA",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "quantity": ["3", 0, "BETA"]
+          },
+          "posting": [202, 220, "Assets:Broker"],
+          "quantity": ["-3", 0, "BETA"]
+        }
+      ],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for an elided posting that first opens a pair in its second filled commodity #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [124, 142, "Assets:Broker"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["5", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [124, 142, "Assets:Broker"],
+          "commodity": "BETA",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["3", 0, "BETA"]
+        }
+      ],
+      "annotations": [
+        ["view 64", {"$undefined": true}],
+        ["view 94", {"$undefined": true}],
+        ["view 124", {"$undefined": true}],
+        [
+          "view 159",
+          [
+            {
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [124, 142, "Assets:Broker"],
+                "commodity": "BETA",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "quantity": ["3", 0, "BETA"]
+              },
+              "posting": [159, 200, "Assets:Broker"],
+              "proceeds": ["USD", "24/1"],
+              "quantity": ["-2", 0, "BETA"]
+            }
+          ]
+        ],
+        ["view 200", {"$undefined": true}]
+      ],
+      "diagnostics": [],
+      "disposals": [
+        {
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [124, 142, "Assets:Broker"],
+            "commodity": "BETA",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "quantity": ["3", 0, "BETA"]
+          },
+          "posting": [159, 200, "Assets:Broker"],
+          "proceeds": ["USD", "24/1"],
+          "quantity": ["-2", 0, "BETA"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [124, 142, "Assets:Broker"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["5", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [124, 142, "Assets:Broker"],
+          "commodity": "BETA",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["1", 0, "BETA"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for an elided posting that is the earliest qualifier of its pair #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [94, 112, "Assets:Broker"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["5", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [128, 168, "Assets:Broker"],
+          "basis": ["USD", "10/1"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "10/1", false],
+          "quantity": ["2", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 64", {"$undefined": true}],
+        ["view 94", {"$undefined": true}],
+        ["view 128", {"$undefined": true}],
+        ["view 168", {"$undefined": true}],
+        [
+          "view 210",
+          [
+            {
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [94, 112, "Assets:Broker"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "quantity": ["5", 0, "ACME"]
+              },
+              "posting": [210, 251, "Assets:Broker"],
+              "proceeds": ["USD", "60/1"],
+              "quantity": ["-5", 0, "ACME"]
+            },
+            {
+              "basis": ["USD", "10/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "2/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [128, 168, "Assets:Broker"],
+                "basis": ["USD", "10/1"],
+                "commodity": "ACME",
+                "date": {"day": 11, "month": 1, "year": 2024},
+                "price": ["USD", "10/1", false],
+                "quantity": ["2", 0, "ACME"]
+              },
+              "posting": [210, 251, "Assets:Broker"],
+              "proceeds": ["USD", "12/1"],
+              "quantity": ["-1", 0, "ACME"]
+            }
+          ]
+        ],
+        ["view 251", {"$undefined": true}]
+      ],
+      "diagnostics": [],
+      "disposals": [
+        {
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [94, 112, "Assets:Broker"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "quantity": ["5", 0, "ACME"]
+          },
+          "posting": [210, 251, "Assets:Broker"],
+          "proceeds": ["USD", "60/1"],
+          "quantity": ["-5", 0, "ACME"]
+        },
+        {
+          "basis": ["USD", "10/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "2/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [128, 168, "Assets:Broker"],
+            "basis": ["USD", "10/1"],
+            "commodity": "ACME",
+            "date": {"day": 11, "month": 1, "year": 2024},
+            "price": ["USD", "10/1", false],
+            "quantity": ["2", 0, "ACME"]
+          },
+          "posting": [210, 251, "Assets:Broker"],
+          "proceeds": ["USD", "12/1"],
+          "quantity": ["-1", 0, "ACME"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [128, 168, "Assets:Broker"],
+          "basis": ["USD", "10/1"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "10/1", false],
+          "quantity": ["1", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for an empty comment block at the end #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an empty fixated cost #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an empty fixated lot price #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an empty journal #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an instrument account with no cost #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Deposits:Term",
+          "acquiredBy": [73, 113, "Assets:Deposits:Term"],
+          "commodity": "USD",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["100000", 2, "USD"]
+        }
+      ],
+      "annotations": [
+        ["view 73", {"$undefined": true}],
+        ["view 113", {"$undefined": true}],
+        [
+          "view 159",
+          [
+            {
+              "date": {"day": 10, "month": 6, "year": 2024},
+              "lot": {
+                "account": "Assets:Deposits:Term",
+                "acquiredBy": [73, 113, "Assets:Deposits:Term"],
+                "commodity": "USD",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "quantity": ["100000", 2, "USD"]
+              },
+              "posting": [159, 199, "Assets:Deposits:Term"],
+              "quantity": ["-40000", 2, "USD"]
+            }
+          ]
+        ],
+        ["view 199", {"$undefined": true}]
+      ],
+      "diagnostics": [],
+      "disposals": [
+        {
+          "date": {"day": 10, "month": 6, "year": 2024},
+          "lot": {
+            "account": "Assets:Deposits:Term",
+            "acquiredBy": [73, 113, "Assets:Deposits:Term"],
+            "commodity": "USD",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "quantity": ["100000", 2, "USD"]
+          },
+          "posting": [159, 199, "Assets:Deposits:Term"],
+          "quantity": ["-40000", 2, "USD"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Deposits:Term",
+          "acquiredBy": [73, 113, "Assets:Deposits:Term"],
+          "commodity": "USD",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["60000", 2, "USD"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for an invalid date #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an invalid lot date #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an orphan after a blank #0": {
+      "acquisitions": [],
+      "annotations": [["view 18", {"$undefined": true}]],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for an orphan line #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an unclosed comment block #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an unclosed lot date #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an unclosed lot note #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an unclosed lot price #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for an unknown booking tag under a declared parent #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker:Margin",
+          "acquiredBy": [103, 138, "Assets:Broker:Margin"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["2", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker:Margin",
+          "acquiredBy": [173, 208, "Assets:Broker:Margin"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "quantity": ["2", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 103", {"$undefined": true}],
+        ["view 138", {"$undefined": true}],
+        ["view 173", {"$undefined": true}],
+        ["view 208", {"$undefined": true}],
+        [
+          "view 244",
+          [
+            {
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "lot": {
+                "account": "Assets:Broker:Margin",
+                "acquiredBy": [173, 208, "Assets:Broker:Margin"],
+                "commodity": "ACME",
+                "date": {"day": 11, "month": 1, "year": 2024},
+                "quantity": ["2", 0, "ACME"]
+              },
+              "posting": [244, 280, "Assets:Broker:Margin"],
+              "quantity": ["-2", 0, "ACME"]
+            },
+            {
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "lot": {
+                "account": "Assets:Broker:Margin",
+                "acquiredBy": [103, 138, "Assets:Broker:Margin"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "quantity": ["2", 0, "ACME"]
+              },
+              "posting": [244, 280, "Assets:Broker:Margin"],
+              "quantity": ["-1", 0, "ACME"]
+            }
+          ]
+        ],
+        ["view 280", {"$undefined": true}]
+      ],
+      "diagnostics": [
+        {
+          "code": "lots/unknown-booking",
+          "journal": "main",
+          "message": "The account \"Assets:Broker:Margin\" declares booking \"newest\", which is not a booking method. Write fifo, lifo or strict; until then the method of a parent account, or fifo, applies.",
+          "severity": "error",
+          "span": {"end": 87, "start": 39}
+        }
+      ],
+      "disposals": [
+        {
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "lot": {
+            "account": "Assets:Broker:Margin",
+            "acquiredBy": [173, 208, "Assets:Broker:Margin"],
+            "commodity": "ACME",
+            "date": {"day": 11, "month": 1, "year": 2024},
+            "quantity": ["2", 0, "ACME"]
+          },
+          "posting": [244, 280, "Assets:Broker:Margin"],
+          "quantity": ["-2", 0, "ACME"]
+        },
+        {
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "lot": {
+            "account": "Assets:Broker:Margin",
+            "acquiredBy": [103, 138, "Assets:Broker:Margin"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "quantity": ["2", 0, "ACME"]
+          },
+          "posting": [244, 280, "Assets:Broker:Margin"],
+          "quantity": ["-1", 0, "ACME"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker:Margin",
+          "acquiredBy": [103, 138, "Assets:Broker:Margin"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "quantity": ["1", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for an unmatched block end #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for costs, lot prices, dates and notes #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [15, 89, "Assets:Broker"],
+          "basis": ["USD", "20/1"],
+          "commodity": "ACME",
+          "date": {"day": 9, "month": 1, "year": 2024},
+          "note": "first",
+          "price": ["USD", "20/1", false],
+          "quantity": ["10", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [130, 185, "Assets:Broker"],
+          "basis": ["USD", "25/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "price": ["USD", "25/1", true],
+          "quantity": ["5", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 15", {"$undefined": true}],
+        ["view 89", {"$undefined": true}],
+        ["view 130", {"$undefined": true}],
+        ["view 185", {"$undefined": true}],
+        [
+          "view 227",
+          [
+            {
+              "basis": ["USD", "80/1"],
+              "date": {"day": 10, "month": 3, "year": 2024},
+              "gain": ["USD", "40/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [15, 89, "Assets:Broker"],
+                "basis": ["USD", "20/1"],
+                "commodity": "ACME",
+                "date": {"day": 9, "month": 1, "year": 2024},
+                "note": "first",
+                "price": ["USD", "20/1", false],
+                "quantity": ["10", 0, "ACME"]
+              },
+              "posting": [227, 301, "Assets:Broker"],
+              "proceeds": ["USD", "120/1"],
+              "quantity": ["-4", 0, "ACME"]
+            }
+          ]
+        ],
+        ["view 301", {"$undefined": true}]
+      ],
+      "diagnostics": [],
+      "disposals": [
+        {
+          "basis": ["USD", "80/1"],
+          "date": {"day": 10, "month": 3, "year": 2024},
+          "gain": ["USD", "40/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [15, 89, "Assets:Broker"],
+            "basis": ["USD", "20/1"],
+            "commodity": "ACME",
+            "date": {"day": 9, "month": 1, "year": 2024},
+            "note": "first",
+            "price": ["USD", "20/1", false],
+            "quantity": ["10", 0, "ACME"]
+          },
+          "posting": [227, 301, "Assets:Broker"],
+          "proceeds": ["USD", "120/1"],
+          "quantity": ["-4", 0, "ACME"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [15, 89, "Assets:Broker"],
+          "basis": ["USD", "20/1"],
+          "commodity": "ACME",
+          "date": {"day": 9, "month": 1, "year": 2024},
+          "note": "first",
+          "price": ["USD", "20/1", false],
+          "quantity": ["6", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [130, 185, "Assets:Broker"],
+          "basis": ["USD", "25/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "price": ["USD", "25/1", true],
+          "quantity": ["5", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for lifo, and a sale past every lot opening a short lot #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [56, 96, "Assets:Broker"],
+          "basis": ["USD", "10/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "price": ["USD", "10/1", false],
+          "quantity": ["2", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [137, 177, "Assets:Broker"],
+          "basis": ["USD", "11/1"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "11/1", false],
+          "quantity": ["2", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [219, 260, "Assets:Broker"],
+          "basis": ["USD", "15/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "price": ["USD", "15/1", false],
+          "quantity": ["-3", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 56", {"$undefined": true}],
+        ["view 96", {"$undefined": true}],
+        ["view 137", {"$undefined": true}],
+        ["view 177", {"$undefined": true}],
+        [
+          "view 219",
+          [
+            {
+              "basis": ["USD", "22/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "8/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [137, 177, "Assets:Broker"],
+                "basis": ["USD", "11/1"],
+                "commodity": "ACME",
+                "date": {"day": 11, "month": 1, "year": 2024},
+                "price": ["USD", "11/1", false],
+                "quantity": ["2", 0, "ACME"]
+              },
+              "posting": [219, 260, "Assets:Broker"],
+              "proceeds": ["USD", "30/1"],
+              "quantity": ["-2", 0, "ACME"]
+            },
+            {
+              "basis": ["USD", "20/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "10/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [56, 96, "Assets:Broker"],
+                "basis": ["USD", "10/1"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "price": ["USD", "10/1", false],
+                "quantity": ["2", 0, "ACME"]
+              },
+              "posting": [219, 260, "Assets:Broker"],
+              "proceeds": ["USD", "30/1"],
+              "quantity": ["-2", 0, "ACME"]
+            }
+          ]
+        ],
+        ["view 260", {"$undefined": true}]
+      ],
+      "diagnostics": [],
+      "disposals": [
+        {
+          "basis": ["USD", "22/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "8/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [137, 177, "Assets:Broker"],
+            "basis": ["USD", "11/1"],
+            "commodity": "ACME",
+            "date": {"day": 11, "month": 1, "year": 2024},
+            "price": ["USD", "11/1", false],
+            "quantity": ["2", 0, "ACME"]
+          },
+          "posting": [219, 260, "Assets:Broker"],
+          "proceeds": ["USD", "30/1"],
+          "quantity": ["-2", 0, "ACME"]
+        },
+        {
+          "basis": ["USD", "20/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "10/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [56, 96, "Assets:Broker"],
+            "basis": ["USD", "10/1"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "price": ["USD", "10/1", false],
+            "quantity": ["2", 0, "ACME"]
+          },
+          "posting": [219, 260, "Assets:Broker"],
+          "proceeds": ["USD", "30/1"],
+          "quantity": ["-2", 0, "ACME"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [219, 260, "Assets:Broker"],
+          "basis": ["USD", "15/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "price": ["USD", "15/1", false],
+          "quantity": ["-3", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for lots and costs #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [15, 86, "Assets:Brokerage"],
+          "basis": ["$", "20/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "note": "first",
+          "price": ["$", "20/1", false],
+          "quantity": ["10", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [86, 138, "Assets:Brokerage"],
+          "basis": ["$", "20/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "price": ["$", "20/1", true],
+          "quantity": ["10", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [138, 193, "Assets:Brokerage"],
+          "basis": ["$", "20/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "price": ["$", "20/1", false],
+          "quantity": ["10", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 15", {"$undefined": true}],
+        ["view 86", {"$undefined": true}],
+        ["view 138", {"$undefined": true}],
+        ["view 193", {"$undefined": true}]
+      ],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": [
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [15, 86, "Assets:Brokerage"],
+          "basis": ["$", "20/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "note": "first",
+          "price": ["$", "20/1", false],
+          "quantity": ["10", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [86, 138, "Assets:Brokerage"],
+          "basis": ["$", "20/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "price": ["$", "20/1", true],
+          "quantity": ["10", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Brokerage",
+          "acquiredBy": [138, 193, "Assets:Brokerage"],
+          "basis": ["$", "20/1"],
+          "commodity": "ACME",
+          "date": {"day": 15, "month": 1, "year": 2024},
+          "price": ["$", "20/1", false],
+          "quantity": ["10", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for no final newline #0": {
+      "acquisitions": [],
+      "annotations": [["view 18", {"$undefined": true}], ["view 46", {"$undefined": true}]],
+      "diagnostics": [],
+      "disposals": [],
+      "openLots": []
+    },
+    "lots over views and columns > gives its saved results for one sale closing several lots #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [56, 96, "Assets:Broker"],
+          "basis": ["USD", "10/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "price": ["USD", "10/1", false],
+          "quantity": ["3", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [137, 177, "Assets:Broker"],
+          "basis": ["USD", "11/1"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "11/1", false],
+          "quantity": ["3", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [218, 258, "Assets:Broker"],
+          "basis": ["USD", "12/1"],
+          "commodity": "ACME",
+          "date": {"day": 12, "month": 1, "year": 2024},
+          "price": ["USD", "12/1", false],
+          "quantity": ["3", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 56", {"$undefined": true}],
+        ["view 96", {"$undefined": true}],
+        ["view 137", {"$undefined": true}],
+        ["view 177", {"$undefined": true}],
+        ["view 218", {"$undefined": true}],
+        ["view 258", {"$undefined": true}],
+        [
+          "view 300",
+          [
+            {
+              "basis": ["USD", "30/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "15/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [56, 96, "Assets:Broker"],
+                "basis": ["USD", "10/1"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "price": ["USD", "10/1", false],
+                "quantity": ["3", 0, "ACME"]
+              },
+              "posting": [300, 341, "Assets:Broker"],
+              "proceeds": ["USD", "45/1"],
+              "quantity": ["-3", 0, "ACME"]
+            },
+            {
+              "basis": ["USD", "33/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "12/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [137, 177, "Assets:Broker"],
+                "basis": ["USD", "11/1"],
+                "commodity": "ACME",
+                "date": {"day": 11, "month": 1, "year": 2024},
+                "price": ["USD", "11/1", false],
+                "quantity": ["3", 0, "ACME"]
+              },
+              "posting": [300, 341, "Assets:Broker"],
+              "proceeds": ["USD", "45/1"],
+              "quantity": ["-3", 0, "ACME"]
+            },
+            {
+              "basis": ["USD", "24/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "6/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [218, 258, "Assets:Broker"],
+                "basis": ["USD", "12/1"],
+                "commodity": "ACME",
+                "date": {"day": 12, "month": 1, "year": 2024},
+                "price": ["USD", "12/1", false],
+                "quantity": ["3", 0, "ACME"]
+              },
+              "posting": [300, 341, "Assets:Broker"],
+              "proceeds": ["USD", "30/1"],
+              "quantity": ["-2", 0, "ACME"]
+            }
+          ]
+        ],
+        ["view 341", {"$undefined": true}]
+      ],
+      "diagnostics": [],
+      "disposals": [
+        {
+          "basis": ["USD", "30/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "15/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [56, 96, "Assets:Broker"],
+            "basis": ["USD", "10/1"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "price": ["USD", "10/1", false],
+            "quantity": ["3", 0, "ACME"]
+          },
+          "posting": [300, 341, "Assets:Broker"],
+          "proceeds": ["USD", "45/1"],
+          "quantity": ["-3", 0, "ACME"]
+        },
+        {
+          "basis": ["USD", "33/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "12/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [137, 177, "Assets:Broker"],
+            "basis": ["USD", "11/1"],
+            "commodity": "ACME",
+            "date": {"day": 11, "month": 1, "year": 2024},
+            "price": ["USD", "11/1", false],
+            "quantity": ["3", 0, "ACME"]
+          },
+          "posting": [300, 341, "Assets:Broker"],
+          "proceeds": ["USD", "45/1"],
+          "quantity": ["-3", 0, "ACME"]
+        },
+        {
+          "basis": ["USD", "24/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "6/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [218, 258, "Assets:Broker"],
+            "basis": ["USD", "12/1"],
+            "commodity": "ACME",
+            "date": {"day": 12, "month": 1, "year": 2024},
+            "price": ["USD", "12/1", false],
+            "quantity": ["3", 0, "ACME"]
+          },
+          "posting": [300, 341, "Assets:Broker"],
+          "proceeds": ["USD", "30/1"],
+          "quantity": ["-2", 0, "ACME"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [218, 258, "Assets:Broker"],
+          "basis": ["USD", "12/1"],
+          "commodity": "ACME",
+          "date": {"day": 12, "month": 1, "year": 2024},
+          "price": ["USD", "12/1", false],
+          "quantity": ["1", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for packages/cli/fixtures/frontmatter/household.journal #0": "sha256:ab7f19be92ee3612a6ff5d0c40e1a635e462b8c6e1f79d830a41780bfe7fdee1",
+    "lots over views and columns > gives its saved results for packages/cli/fixtures/frontmatter/personal.journal #0": "sha256:9e70b5e29808685bc3a41df59c9f418fbfba68c1fd79db032d73aa8727142f28",
+    "lots over views and columns > gives its saved results for packages/cli/fixtures/prices/personal.journal #0": "sha256:45a075d0fa23e64391180d46282ceeb9443b59aa1ea592525ae6acf23a3a2e50",
+    "lots over views and columns > gives its saved results for packages/cli/fixtures/prices/prices.journal #0": "sha256:4351ce667dd9e356ac96719240add34300108cdc14f811d773d1d537e01c86c4",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/01-dates-and-status.journal #0": "sha256:f61167038efa9252658394f53bd0e693f8d5adfa72a5d81732c6492259570f69",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/02-codes-and-payees.journal #0": "sha256:260c09fce50e12c09fc39382df6b7490f8781e66ad32a3feca8977eb9039c487",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/03-transaction-notes.journal #0": "sha256:62a8ac688487f065a5e23d94e4f22688b4af8e26c0cc69df7d86103359c330e8",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/04-posting-notes.journal #0": "sha256:37016fc4ba2167da7df8b68771a59d60f75008dad0a6b5d2400acd56b6ec6072",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal #0": "sha256:9e09f550b9ec35f18a93dd2f57bff210e3ba7dc1867c5cdff3314e970264da41",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/06-elided-amounts.journal #0": "sha256:9a0dbb121c624f2e64c51e55a37d819217faeca09a6347ad95c0c0ba5934a397",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/07-prefix-symbol-amounts.journal #0": "sha256:21aec996dd5d82cbe7ed1c0adc7097c6b68aa94888ab07b7bb4642c23eb1b641",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/08-suffix-and-thousands.journal #0": "sha256:0ab234d408d8b72acdba14c0fd0aebd106cd133d956358560f8b70386191f223",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/09-tabs.journal #0": "sha256:5a45a894baea409c05b5a8930af57ef3752e17aa4027acb06cde08e271813f2e",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/10-accounts-with-spaces.journal #0": "sha256:24c8355494befa796a682cbc25448a9e96fd730ed58fc4078086c55e8b8502ad",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/11-directives.journal #0": "sha256:0bb0de326d10d28e18e185e33dddd1cfbd2e8ba9077969e937206b6ad41831cb",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/12-comment-lines.journal #0": "sha256:26e28e05f23d1bb95d81b10dedd7de899d52842d3e06df4116eed6c0d53ff7b2",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/13-blank-lines.journal #0": "sha256:943ebb12c48222562722443ee41eba9bbae6917b9351e0059256fe3af1714a57",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/14-no-final-newline.journal #0": "sha256:f9871dad5353d38d393112c111355876296e03c63e74e515265448b3abe316d3",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal #0": "sha256:427b1620d373f6cea99cc990643e2fbc0ed88849f019acb7f383147e0bf585ed",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal #0": "sha256:740ddad69aa32b2ba4f40811008385e9b09b6d0dded21ba13176fdbde584e3d7",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/17-prefix-symbol-thousands.journal #0": "sha256:64f9edf3153bedf22ee5eb005352ce844b43a86a0f7c391cf06de99b2ad47b4c",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/18-decimal-places.journal #0": "sha256:b9f48e4666e1f5cee4f3ef304c17983093118cd7294a0c7b0aca96abe5c00442",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal #0": "sha256:8d30a0257f4d45325c94134f9aa459ca60a904c44474dbdbe2edcdc308b375e9",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/20-empty-payee.journal #0": "sha256:649d02f553b22a9d64b50d943f3d323c777d332a11f76e9c4ed037be755b725f",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/21-zero-amounts.journal #0": "sha256:3e295889935d7468f0f562ffb0b4d2c1e25d2779b05d0f6eee1320f10a55f0ec",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/22-balance-tree.journal #0": "sha256:c14f43893e8c053370ea176eedf05226e95d04099d73813d7449a4220ca90620",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/22-quotes-and-backslashes.journal #0": "sha256:88edc776110587b392749f16ee848b4e336a105e5d7c968adde732a81b7121d1",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/23-wide-characters.journal #0": "sha256:c990a149fb584e90cfd66a8dedf9e4257625450408d0c191a7d217d824738a92",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/24-bare-amounts.journal #0": "sha256:5f7e8866870a9ffe9fb4c74a819246ffe11f9cac0491735271d8b7604292a34d",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/26-comment-block.journal #0": "sha256:81a73fcbb487a0a6db779242f605939b20e77ec811d2619cdf786caff97b315c",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/27-comment-block-argument.journal #0": "sha256:e9bac4d71a490f1f65e4e014e62c217498363c28725a66add1e3abac010dae7e",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/28-comment-block-hides-transaction.journal #0": "sha256:bc84ed681a11d06425c5450fe7aa1950f5e3a08ce06b7be494c5a7b771b5f762",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/29-comment-block-crlf.journal #0": "sha256:9684d31eecb6315c2dcc1bfd65fb912643a82234bdb734a52794fdabb24dbd32",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/30-test-block-hides-transaction.journal #0": "sha256:8941a9c7ba3b64473bed6a9337caf72dccf9b84c4d5d406a71566e6eabd44988",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/31-price-directives.journal #0": "sha256:cb3985b3edd21bb7bbebebe83bd9c0022f78f8eedff5d5dcced17b13424f577f",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/32-price-directives-crlf.journal #0": "sha256:20a944a58b65ae5687672b8c21b3eed4fa5f91af9a0537f8fa0fabe8bea62794",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal #0": "sha256:5ed2cd5ccb6c4f6c21a78f73de1985868fc4f55428b614054129d49adfcbd89c",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal #0": "sha256:ac3ba11ce1265e908495327b073790873703261437afbef4e8697fd293255d1e",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal #0": "sha256:ea5eaa02889992e9df612ecef2d7daf92685bd679364691ccce8a3e1e5b24f99",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal #0": "sha256:b3d6cc84d622be7674dd83aa32b264259722082943188f8632f81f23f1819ae6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal #0": "sha256:a872ac4082fffc7c520a9d627e31373e7918afab7ba1ce41a342a304d2aa0c2c",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal #0": "sha256:b95296843350b2152f57ac7c980c54d4a88b1eedeec08fd640ffaa9755bd5651",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal #0": "sha256:3315efb265bcd7c30aabb33e8dfd24f1b2a04d564e1b6e0ab9885e57d9ac0759",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/40-commodity-format.journal #0": "sha256:9fcb63fc5878242031799335d1f6463e29ace419cd98f80fec6e6b7f18639a3a",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/41-ledgerlib-comment-lines.journal #0": "sha256:3b06183c4534429eb02e8f9d18a74e41334ea284b3ca0b220ec6ec4694ebe687",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/42-byte-order-mark-comment.journal #0": "sha256:ebb70dafa2bdcccb0791d86256aac428310e71fcdc38999f899b12ac403bbae3",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/43-periodic-transactions.journal #0": "sha256:0f0fa343b1c1ac61ad22e21c5f696494e37fd0b5b31a8cca1de9e1986b52ff82",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/44-periodic-transactions-crlf.journal #0": "sha256:d3c200fe8bd137f2984d0a68d073c6f665aef636237bf45aa433a649c8c6fb3b",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal #0": "sha256:496300a336020c2137fc09d60b68d653a67ce569e3145532f5538cabefbd1958",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/46-decimal-comma-three-decimals.journal #0": "sha256:0490944e98d6e7e293dafae7297c1f005dbd226538f8914b3181766a004106d5",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/47-full-stop-tag.journal #0": "sha256:775cda0ccd726c30d9ade8c1607ed4f09bde49533c8b5c4666b9379d40d22adf",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/accepted/48-decimal-comma-bare-amounts.journal #0": "sha256:15825af2e677dba3afc1d08ab5f8194b275212b1923c45cdd3d13fe25e0876cc",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/bad-date.journal #0": "sha256:07517827be906e51346419d9f7dfbe5386781e20dddf2c56ea2477001cfd8549",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/byte-order-mark-one-word.journal #0": "sha256:0becb1f8fc152f6794739b74e756cdf3e23cb7afcdb0553fcc29d0f2d54d38e0",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-fixated-missing-price.journal #0": "sha256:d100b93dd48c8978c02668a82d71c0881b96fe2008b170a16b5422186e91e4bd",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-missing-price.journal #0": "sha256:9eea7f650fed813c83ff0e4e404c4c55b4ef44af87e650fd6cb03dfd2fbc309e",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-missing-total.journal #0": "sha256:5d73dd2a2391402ef9496572087cf192f556ec9f7ae417315e7ec92c00a7f1b0",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-negative-total.journal #0": "sha256:67e43dab467e8d0e4da7fcdd1e863477ba76b2ef80631a291d4d7288633e2ea3",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-twice.journal #0": "sha256:f7e58b8db1e5ca9529cdfa972ee43567cf0774f3084cd3746fac6bb912ae2646",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-without-commodity.journal #0": "sha256:5d73dd2a2391402ef9496572087cf192f556ec9f7ae417315e7ec92c00a7f1b0",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-after-amount.journal #0": "sha256:b8c33e7f81a401ad51c2f334ab9f0bc5d918c909a551af170d53c3d482d5e9a6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-and-full-stop-tag.journal #0": "sha256:1d440b75bd0630cf665afb13a0ac644af490daf1acdee6112c595f2b0fb43fa6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-comma-group.journal #0": "sha256:1d440b75bd0630cf665afb13a0ac644af490daf1acdee6112c595f2b0fb43fa6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-full-stop-amount.journal #0": "sha256:1d440b75bd0630cf665afb13a0ac644af490daf1acdee6112c595f2b0fb43fa6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-irregular-group.journal #0": "sha256:1d440b75bd0630cf665afb13a0ac644af490daf1acdee6112c595f2b0fb43fa6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/full-stop-tag-comma.journal #0": "sha256:c6c27ce826dc064f1e8a081becad38d6c6d534a87f9db49c78a1449dfb78996b",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/garbage-line.journal #0": "sha256:1634b10fb3e5c5a9541dc17febff1319c6ada0012f5293d504cb37e96c1e8cd4",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-annotation-after-cost.journal #0": "sha256:ff043f3aa625b49b1a789159165c533625f6b4dba9ed39e70baa34c3dc6ecab3",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-date-invalid.journal #0": "sha256:99f2a563baedc3edf285c3aa010cdfee6d1f92a5011ce5a77392c526a80ddb61",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-fixated-cost-over-plain-price.journal #0": "sha256:a510daab9961bf5a12667d11e53da9d9e6fad342b2e3416302234a748950b0ee",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-negative-price.journal #0": "sha256:52d8d03c5ed7ab36707971382a282ebbfa27f054a8d40270a995835348580727",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-note-unclosed.journal #0": "sha256:c63cad10d3ff5b8afc8d62c6480de17276fa596ba202fe9e71ed5a866002ce6a",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-empty.journal #0": "sha256:787d9c53131d391c860b8536a0c67d30475179b453c04b87eb5c356eb96f9cbb",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-fixated-empty.journal #0": "sha256:475e5a2f3dc5899ed77c17693b66a09fdfbaab67f9aea14909638bae436a761b",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-in-own-commodity.journal #0": "sha256:f6f66ee46bf867d32218f8e198c1efac69515de845f798f9ce55aede67f63e13",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-twice.journal #0": "sha256:db9e81b994cfd0ee6619d9b279157636b37ac24ae0f78275f8c59ae164cf58de",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-unclosed.journal #0": "sha256:67e43dab467e8d0e4da7fcdd1e863477ba76b2ef80631a291d4d7288633e2ea3",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-total-price.journal #0": "sha256:d100b93dd48c8978c02668a82d71c0881b96fe2008b170a16b5422186e91e4bd",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-value-expression.journal #0": "sha256:52d8d03c5ed7ab36707971382a282ebbfa27f054a8d40270a995835348580727",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-virtual-cost.journal #0": "sha256:475e5a2f3dc5899ed77c17693b66a09fdfbaab67f9aea14909638bae436a761b",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/one-bad-between-good.journal #0": "sha256:341466ead69e585fef50c3e1507451a3dde562c28b42f25b9e8190836dd29572",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/option-line.journal #0": "sha256:34081c537725c341f03c730117189f5cae9addc34ba29b491a2f445dbfc3d930",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/orphan-indented-line.journal #0": "sha256:68256a628252bc2bca748f95e1c86ee6b96c0f67687bf89e56860e18f48b1ad5",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/posting-with-assertion.journal #0": "sha256:db9e81b994cfd0ee6619d9b279157636b37ac24ae0f78275f8c59ae164cf58de",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/posting-with-price.journal #0": "sha256:99f2a563baedc3edf285c3aa010cdfee6d1f92a5011ce5a77392c526a80ddb61",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-bad-date.journal #0": "sha256:bac30f7370474b3485bd66c402555ca86d66a4412cfb6b1b0426a4e1d624eb0f",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-bare-keyword.journal #0": "sha256:aa8fcc0ae10441af78251713b5fefbc19a8cdf3666be06fbe426cb491e01587e",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-expression.journal #0": "sha256:89fb364a54f30b26ef5b340deef78a13d4adb5068f662283149e4a181fc15dde",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-hour-out-of-range.journal #0": "sha256:5b05d6aa7345c0ee1f945d065d462fc74bde5e30d2b90bee15f377105d486186",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-indented-comment.journal #0": "sha256:1d440b75bd0630cf665afb13a0ac644af490daf1acdee6112c595f2b0fb43fa6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-missing-commodity.journal #0": "sha256:89fe48c2d57ceb89394845c6475d287b581e9dcbbcd7f47b483227d0034df620",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-missing-price.journal #0": "sha256:21bedfba69360b27d9448dcc5483691116191d1f0f60e289527771a389c917f7",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-time-without-seconds.journal #0": "sha256:89fb364a54f30b26ef5b340deef78a13d4adb5068f662283149e4a181fc15dde",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-trailing-text.journal #0": "sha256:89fb364a54f30b26ef5b340deef78a13d4adb5068f662283149e4a181fc15dde",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/price-word-after-p.journal #0": "sha256:78d44acf79cfcff83707debd64b88bdcf4cb6d43391c93227ac9fad2fc7ca6c6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-adjacent-entries.journal #0": "sha256:e76a74e9a4bc77b9c86afa201184d02c2c5f594de0d9ed282932e1a5e3ddeda6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-several-entries.journal #0": "sha256:a773db8e76ad9b9ffd87ed1467a38f13ff519d2dc0b328e87fcb6019320c11e0",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-two-errors-in-one-entry.journal #0": "sha256:3331a61d26ae242f0f180c8d4ea48e466df1f87c53ac4dd179946b7788731407",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/undeclared-decimal-comma-grouped.journal #0": "sha256:1d440b75bd0630cf665afb13a0ac644af490daf1acdee6112c595f2b0fb43fa6",
+    "lots over views and columns > gives its saved results for packages/core/fixtures/invalid/undeclared-decimal-comma.journal #0": "sha256:1d440b75bd0630cf665afb13a0ac644af490daf1acdee6112c595f2b0fb43fa6",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-equivalent.journal #0": "sha256:ec0981cee055f860743d197054a70051e236df6651d1d77d14e0b238adce0b97",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-starting.journal #0": "sha256:dffeefa4ff2069eed3f8c35eea18652b6d6281bd1aed4f7faeaf4dd75e631716",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-written.journal #0": "sha256:3d09f759b98f54e7f6e4bbb7a72bb4f6ce46b4319d123171472f42c5d44689c8",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-equivalent.journal #0": "sha256:c670ccfec946c4037819588744a0ebe5018a13b183e171a55f19f56739f2f08b",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-written.journal #0": "sha256:4f3efb782ce9c4e16f64ae301014024b889dca4bb02ddf329980558a600e52b0",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal #0": "sha256:dffd18ad4f17f47000a72e4755b5629741f2c29f2d9b5448ca1f1558d143776a",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/parts/declarations.journal #0": "sha256:f13b871d6937502225fe346983f86bf385281c69e3842e872b5b1b830651c9af",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-after-include/main.journal #0": "sha256:5a91cc32f2ce748bd216b59418e8eae0c67e016046774f17a40559099ca9b551",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-after-include/parts/a.journal #0": "sha256:df1352e917be7b3a7cb7370667b4207172fa105fb51e670fe4d3300f5746330a",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-in-part/main.journal #0": "sha256:1ca22247865a9997cb1851bd5438e54e5bdd7a781733bb1effe509f3119bef83",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-in-part/parts/a.journal #0": "sha256:192347b74081d9dbbecc58b074138c5df007170ccb7b88c08a404be2e12bdd68",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-root/main.journal #0": "sha256:e95e0c326a4241123592398405f8af893bd7f1f170995b186d419e69b29909d2",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-root/parts/a.journal #0": "sha256:1d440b75bd0630cf665afb13a0ac644af490daf1acdee6112c595f2b0fb43fa6",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/main.journal #0": "sha256:f68e654ba5c1684d01c1571e0f47a5aa09dff746817a9f1aec3aff34d6d68efd",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/parts/a.journal #0": "sha256:5296c3d34224149c017c6d00042db3557c7d47bb06510562835d6b17220e0d2a",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/parts/sub/b.journal #0": "sha256:d4e949b4a09be419636ef26c3cb6298d53de139f1d468e16ab90183acbf289ec",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/folder/main.journal #0": "sha256:014407ad8960150e18f09ddc146dfe03f2fcdaf704342dd4b35522c5ca9b867b",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/folder/parts/2024.journal #0": "sha256:254b2a07cdb1ebc4778e03315a2b0a930380fca3a1c9df3f7491a7ffec845e27",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/missing/main.journal #0": "sha256:a24efec1660a3664b27c9745cf4f8c7921ecdaa5cd639db3c2bf610d4f254790",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/main.journal #0": "sha256:f68e654ba5c1684d01c1571e0f47a5aa09dff746817a9f1aec3aff34d6d68efd",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/a.journal #0": "sha256:6848b966291cd4ce739dcc45d473f555fba0fef11423b89828fd35244922659d",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/c.journal #0": "sha256:66540e72aafc3ed962e5f32355a4f57f6ee597180f93a0aa4a21b3e4064ad425",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/sub/b.journal #0": "sha256:822bb04c04c8767b9b61279dcf059e563a73f85ec789a9b45f4dfa6152e885b1",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/order/main.journal #0": "sha256:933011029e6649d11b65a0de58234ac4208c5b3f0b1e37550e7ea74f1ba1acd4",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/order/middle.journal #0": "sha256:254b2a07cdb1ebc4778e03315a2b0a930380fca3a1c9df3f7491a7ffec845e27",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/repeated/main.journal #0": "sha256:81579eb5793d34019daf4f6f72d459f3ee1b409eb96dfdc5e667c969fbad018d",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/repeated/parts/monthly.journal #0": "sha256:984e10fe5119e046b4039c6053fd7d5a8e6e6cf40d02c67dba1c9748a4f7d0f4",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/standard-input/main.journal #0": "sha256:a24efec1660a3664b27c9745cf4f8c7921ecdaa5cd639db3c2bf610d4f254790",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/standard-input/parts/2024.journal #0": "sha256:254b2a07cdb1ebc4778e03315a2b0a930380fca3a1c9df3f7491a7ffec845e27",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard-nothing/main.journal #0": "sha256:fb2efee8c47599968eed4e5d397a2b23c20d1041952de80134425b6d04c72b77",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard-nothing/parts/2024.journal #0": "sha256:254b2a07cdb1ebc4778e03315a2b0a930380fca3a1c9df3f7491a7ffec845e27",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/main.journal #0": "sha256:0f246d622cf4706ca3d0afb67310fb2af051e08cfb1b0be28441a39503d52dc3",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-01.journal #0": "sha256:254b2a07cdb1ebc4778e03315a2b0a930380fca3a1c9df3f7491a7ffec845e27",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-02.journal #0": "sha256:254b2a07cdb1ebc4778e03315a2b0a930380fca3a1c9df3f7491a7ffec845e27",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-03.journal #0": "sha256:254b2a07cdb1ebc4778e03315a2b0a930380fca3a1c9df3f7491a7ffec845e27",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/starting.journal #0": "sha256:69c04983ed77a8765af0c6104ba2f5711ac2ae1d21ae91e1ae54bf3f36f8c5fd",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/styled-starting.journal #0": "sha256:d5abfe5200955298caff0db738cd3dbb9a141a368e2632b55cc44b4ffd022a49",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/styled-written.journal #0": "sha256:0e62c9ba61af4b8a05ba479e7a6d0b57d0ca54766c1096a41b0112dc8d4b7412",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/untagged-starting.journal #0": "sha256:00c2995bc4bbbd97437336bf8690f7381edb2d8a6b39e3efb0cacce368e6b7c3",
+    "lots over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/untagged-written.journal #0": "sha256:ed21cbee13c8e2a4f67c260145cf945eafe3785ad0baf04deaf43ed01a890d5c",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-alias.journal #0": "sha256:519fb55b0738dc61bfe3d8ebf5b630468ac1352a5817b40fba770731a15abac9",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-payee.journal #0": "sha256:45622017203d25d5838ae65b1929b0bdee3c8985317c701a597bf0b57d357a2a",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-value.journal #0": "sha256:7cf6834f4d3ebc636fa3e5007b38097731c8eb3607395c66e7c41d7fb2f5062e",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared-after-use.journal #0": "sha256:1fbb67777270f34487fca8c3e5c62a09fe91df6b3c2cc649161fb55764f9d149",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared-between-uses.journal #0": "sha256:54e529bb8edced71f0ac6dfcebf7c24a754e8c192915a7cf2c0754beef58be01",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared.journal #0": "sha256:42c85a58f2c2e9e8e193d9176f057ac4bfe2e0fcc387eda5b564f6589af1353e",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/parent-declared.journal #0": "sha256:6377c216a59d514e093cd53cae9462b3906e7e41c53c4d11deb613e07a9ac7ad",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/undeclared.journal #0": "sha256:1fbb67777270f34487fca8c3e5c62a09fe91df6b3c2cc649161fb55764f9d149",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/household.journal #0": "sha256:eb288974a75d4d9adea5f3e919b756555f56b6c4e6db5b83e7c8a8cc1264e2a1",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/member-a.journal #0": "sha256:e128fda2406e31c6c94d26476b7ea316692d0994802bb7107742cc95aab71bc2",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/member-b.journal #0": "sha256:5414c3a6b56e78cccbbd602eba3e7002f2b9930d0e17607d010de42708893507",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/anchored.journal #0": "sha256:632858f5efddd60f6fe7382d25a7fc1bcc45b72738933bd048f49ef7496de86a",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/bounded.journal #0": "sha256:19ddc04e94fb98773adc6a9b62d0df0d7027d31d646577381803abf6e3cff7a6",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/deeper-first.journal #0": "sha256:b3305f4aea9b3eb19046ef1a3535fe0d430b2e0b0d3824e66906183ed729d645",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/dining-first.journal #0": "sha256:d6273b76a0cbe720b6dad2bc6e87c8ebcf6aa660e73889f96f6e9de1543dc926",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/dining.journal #0": "sha256:d6273b76a0cbe720b6dad2bc6e87c8ebcf6aa660e73889f96f6e9de1543dc926",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/halves.journal #0": "sha256:c92bd4f4e7e6cb1e15c99db11368f0dcc7b6e68a1992c498745eddf435b1d529",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/inactive.journal #0": "sha256:96d935e9f95e3e138019ecd4a22ea41ca0a022a4c2f5ce7fedbd50930183a1d9",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/mid-month.journal #0": "sha256:b4445d9785a46825f8af9baa5eb00dc45c96c5952fd92475ff20559a0a5334f9",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested-dining-first.journal #0": "sha256:bcdc81c7f16971e3e19645657b1e762e97f5733405bab9e852d252ddc84b7f2c",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested-fruit.journal #0": "sha256:af3c3cf8af9f8c35d7f5473f7c045dd998049baaea2f466f8b89f642e6acb213",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested.journal #0": "sha256:bcdc81c7f16971e3e19645657b1e762e97f5733405bab9e852d252ddc84b7f2c",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent-first.journal #0": "sha256:f8c2c9eddd0b209ac6b1f8557c903816e53a2d48db7769c836d34d9e2c35df37",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent-line.journal #0": "sha256:0080beea6c601d637dc5a56138e38cf0d0b7e96f8500bbfefb6e672559a1b3d5",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent.journal #0": "sha256:f3f07622b5402237660b8c8d515f0b75b2fd098246e7f1191e084997e0cc3e31",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/plan.journal #0": "sha256:f8e1572e1d47a409624d441589c5a5b5399935c68f4b330bb7782b5bb6283943",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/spans.journal #0": "sha256:8ebb65a8eb96d943c095ef48a1559ea5d8b499808d121e4b6a4ccb91afbba3c0",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/straddle.journal #0": "sha256:58891b6e88d1573ce141d8e7348b61515095c4e1230bf352d75befce007edb21",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/unplanned.journal #0": "sha256:3d8953170d4e7c4afeb7863598f4675362e0c31f92d10ae9ed394f171e01b1ae",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-alias.journal #0": "sha256:f06dcaa280f598ebf3bb50c7a93b0907e3b320a959348840a16668cc7a04537c",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-default.journal #0": "sha256:591e9367f6f31fa86e69feed5f79c4c1cd0f727707bb4cb0fd8a182e7b596232",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-value.journal #0": "sha256:9eecec0c22d479d5c58f484e9aa5fed9adaef3bc131f3d3372b4c2f23ecfc07b",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/decimal-comma-after-format.journal #0": "sha256:aa26f61524fa6c982a5d59c0eb8a0aadca18f566e19897a48bb01a48d933960d",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/decimal-comma-full-stop-format.journal #0": "sha256:046ee5a06e38c87f2d7b031f1ca5a429192ed3e2568e17b01e5fdddb42ebe940",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/empty-account-segments.journal #0": "sha256:b287d4b9febd74855da92aab9934f34d8b3ba18264915da1354139bd692501ab",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal #0": "sha256:23bf72ac36f8ad666acd3b1bbae096ece29a2dc71c411a54e90116934f5846cd",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal #0": "sha256:61d4a8961bc4b4ea1b131785c3c0a02134ae4308b42c9facdeb650bbdc5548b1",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal #0": "sha256:54840883980e5088127887aae1593f75d5afc970f51e18a76f43c2a9090becc3",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/one-space-amount.journal #0": "sha256:2ecc3d91aaae5ae543c7ec30f4f0f51faf89c32f6ddca65de20c12d6cafea831",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/payee-spaces.journal #0": "sha256:ec3ec0a6d9ea6b6c7323e7977954b753ba1da553a35ae9b13fa8de48aa38a9a7",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal #0": "sha256:3004d8b6d5ba3b24dac17648ed67512ef1c6348bc436a8c9820112fd6c04a619",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal #0": "sha256:3caac91834406852e1009fcd4bbf67dee7f658c803d1d0a362fb6d4d2bc8c418",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/compound-deposit.journal #0": "sha256:24b07ab3448a6012ac516e27967e8f3c639f668a4d976b833347f03a4ff7b961",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/savings-bond.journal #0": "sha256:6777e6252f478a0af6876ec645e9e5aa0eda6b541a3d5e6c834457ef48499102",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/term-deposit.journal #0": "sha256:8df3ae64ccfa5e988f34bd96a9e25e0bffbcf697a91408ae9b3620e4807f5bb0",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal #0": "sha256:99f21b239c1c6d8112757a997242d23b47313267ed4505e1010bb89ba9e41e24",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal #0": "sha256:f972e0419aa4984db53c7695b0497ddfd6053095824a41a52439c52f42a2927a",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal #0": "sha256:56a2875a2d275830e922a7f7aa2646bf85b00b39d2e7f29553b322ba41f0012e",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal #0": "sha256:eec385fe6a71f6873d71d57a8568e77d001da336c53b4df79a7238d2084933b3",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-currency-leg.journal #0": "sha256:7bcbc4cfed81b0d418ea4d89c9bfac5fbc3d29152126e0a669b1c1963ae95f53",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal #0": "sha256:2778754f97b60b942316a179d617edc7b66bd9af7fd34438510bb71779163446",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal #0": "sha256:ebcf1474226036ec18ff618f2aede18a9bd7e14c198694ee814e960b8eb0b2f9",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-stays.journal #0": "sha256:00fa5339a24975d67a452de9ba4a9900a1e108e9dd6c3234bb5a9ea2ad98c1f1",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal #0": "sha256:00ea7c0a0e9962fa907706f0aef31c2a6ab938a606b32bea87a010c15bcb202a",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal #0": "sha256:c851e2dee6161c151b518abdbd1073fd0477b3889fb788ce6b3e4b5204e1568b",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal #0": "sha256:0b2cf3206ee7af4083aa62fa949774bf36dc0f66ab4d20a756221f401d5556c3",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/household.journal #0": "sha256:d03e18f6c0d115c1869cc6e2cd993bd5f085c0e25fa094d328781bfc5af77104",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/member.journal #0": "sha256:c8af91bea1d02242a6211ef078f6cc4a0dd5985203fb7aff94c2fe9694190e90",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/currencies.journal #0": "sha256:7439d9d06096c972ef7dfe642d37f071583aedced1f984c3a04a6a851606b77f",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/declared.journal #0": "sha256:8bd61debbb165342eb964d255627f115bd97fc6925f507a7f0e35e8cf54f1aa9",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal #0": "sha256:27a3fc1591d702640051ba93b22f4c71c6ccbb6f7ac3302bb86edb57f45a8a33",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/folded.journal #0": "sha256:4b69b72c0691329f5f7e58318e1840f982bf365ccfac75fe7628100d5e231320",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/spending.journal #0": "sha256:931b55e483c5acabb7dc37d701c15a7c63cf22734375bc895a2338967562bdc5",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/bare-amounts.journal #0": "sha256:d0830a97a71eab1e5a3c8ae2b662abef518bc9659d549c75c01ae80ad59a8027",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/exact-fractions-parent.journal #0": "sha256:a858d0f4401fc8309c994af4fd730fc45ebe2358fbe8318da3759acd16a36179",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/exact-fractions.journal #0": "sha256:186f09b904786356b668ed4d4173458ac6b7c245fbf0462523839be36b0549c6",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/holdings.journal #0": "sha256:9e7c6ae7bf13db19871c0d7feade890a39ce26134a093195274545740be23647",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/parent-rounds-apart.journal #0": "sha256:b6863d883473385182e790da4a9766813898302640e0bfbb787c6eec391de801",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-chain.journal #0": "sha256:4a0c56941fcb4219971722a48d667368bd43fa115b936b54433771c1cdd14d13",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal-ties/market.journal #0": "sha256:91ef9594fc02cf3f84f53be21d7d043003e9630ebf381baf73fa4358adbdf7e1",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal-ties/personal.journal #0": "sha256:23a1b49ab4fbf949f6f01e2a462d517de8003aacf4d8f2e8e09cf21104456176",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal/market.journal #0": "sha256:40f7d99d16ab61a767da48a9f4751aa2fc47048368585c9817104d1294750a2e",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal/personal.journal #0": "sha256:781994eec7240a53be96d710f633444d0711f39f039b0da827d61229a4e40dfb",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-only-commodity.journal #0": "sha256:5b26c831b9c1a779de4b5b55424115c746d13aeb74c2050296d160c7fb4ee810",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/primary-commodities.journal #0": "sha256:496de056d77408194a651f153e67fcf2ae228fd7bc09986a1974085a15f4cf93",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/rounds-to-zero.journal #0": "sha256:12388d7d0d3acb23f0e683a965eb06dde6e2dabb25701c3d72123e130aedc131",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/same-moment-prices.journal #0": "sha256:9500800f33b2f5af7cfd8eb68686f96952e3a26382eaa96fc7ede6c890a1007a",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/zero-price.journal #0": "sha256:01c6b6e0b0774ceac556c191c133fc2eca16df59022aeffaee90d97cf857a3ca",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/colon-group-in-another-case.journal #0": "sha256:f34f40b8f8a1005424a6787baf4a1e4dde075313bee76523e3c6e410cfb567f9",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal #0": "sha256:f0652a635787bda776e967aa24a714ac7bb35d17d121c86a814a96b4401aaaa9",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal #0": "sha256:eb289076f4affc977e311060ffe94933bf01ccfd6fa1a020494d9d31b7158dd1",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal #0": "sha256:0dceaa2a35644216d18201928fdb2cad060f014859f6e144eed14de2931359e6",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal #0": "sha256:03ab57b2eb9d49ca3242397356244d108f4088cfebd5bc13853d949388b9eb4b",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal #0": "sha256:0b8675293e81eaa26f18aaf067d61c41905899f3518f69b648f05a01d48daa37",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal #0": "sha256:ae1c7b7c7141ecd1f2ed41bc50c0b958df7f1f74a5a39ddf6c8de77b04e22cd1",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal #0": "sha256:fa60cd0f9687296b9f4af055770dc7221293566a462c02604e24adb015f28a8a",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal #0": "sha256:79098202ccb5d2c775e9331865ad22590e13f52230cecebf3f1e7e4c43423932",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal #0": "sha256:fa60cd0f9687296b9f4af055770dc7221293566a462c02604e24adb015f28a8a",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal #0": "sha256:5e6ca572b4bcea521b815a2fcaba9eec8f56a8efdbca48b78d2eeaf37758e463",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal #0": "sha256:d573bb62e1cc50c40cc10e18f7fc78b49d874027aa3e4b55242287d8029d3842",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-empty-quoted.journal #0": "sha256:fecf8ba9ead8c7b52766af61409f705b49159c1a9b2e8446520f5d28562d6080",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-posting.journal #0": "sha256:f9871dad5353d38d393112c111355876296e03c63e74e515265448b3abe316d3",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal #0": "sha256:d9374543164e35a82964b6370b0e28a5dc965a5bc10ffa10b10aa85e9c83748f",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal #0": "sha256:9fa3c0b7b458627bd9eddebcd36acd7724268c87e8e8169cf4ba4e600d526711",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/typed.journal #0": "sha256:f5d37353688c18bc5c3274c342ed9a0e2c34095b5cea000bb01e9673fcd9a9e3",
+    "lots over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal #0": "sha256:56d4ce98d80b96b8e56fd6b2c0edcf9d946b89260781e22acf9e0ba93d311017",
+    "lots over views and columns > gives its saved results for quantities and prices past 2^53 #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [56, 123, "Assets:Broker"],
+          "basis": ["USD", "36028797018963971/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "price": ["USD", "36028797018963971/1", false],
+          "quantity": ["9007199254740993", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [164, 236, "Assets:Broker"],
+          "basis": ["USD", "1/1000000000000000000"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "1/1000000000000000000", false],
+          "quantity": ["90071992547409955", 1, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 56", {"$undefined": true}],
+        ["view 123", {"$undefined": true}],
+        ["view 164", {"$undefined": true}],
+        ["view 236", {"$undefined": true}],
+        [
+          "view 278",
+          [
+            {
+              "basis": ["USD", "324518553658426789833550803763203/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "18014398509481986/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [56, 123, "Assets:Broker"],
+                "basis": ["USD", "36028797018963971/1"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "price": ["USD", "36028797018963971/1", false],
+                "quantity": ["9007199254740993", 0, "ACME"]
+              },
+              "posting": [278, 347, "Assets:Broker"],
+              "proceeds": ["USD", "324518553658426807847949313245189/1"],
+              "quantity": ["-9007199254740993", 0, "ACME"]
+            },
+            {
+              "basis": ["USD", "34359738368/3814697265625"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "1237940039285380446697816063999999965640261632/3814697265625"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [164, 236, "Assets:Broker"],
+                "basis": ["USD", "1/1000000000000000000"],
+                "commodity": "ACME",
+                "date": {"day": 11, "month": 1, "year": 2024},
+                "price": ["USD", "1/1000000000000000000", false],
+                "quantity": ["90071992547409955", 1, "ACME"]
+              },
+              "posting": [278, 347, "Assets:Broker"],
+              "proceeds": ["USD", "324518553658426771819152294281216/1"],
+              "quantity": ["-9007199254740992", 0, "ACME"]
+            }
+          ]
+        ],
+        ["view 347", {"$undefined": true}]
+      ],
+      "diagnostics": [
+        {
+          "code": "balancing/elided-against-lot-price",
+          "journal": "main",
+          "message": "This posting leaves out its amount, but another posting has a lot price and no cost. Ledger would fill it with the lot's commodity, which ledgerlib does not support. Write this posting's amount, or add a cost such as @ to the posting with the lot price.",
+          "severity": "error",
+          "span": {"end": 261, "start": 236}
+        }
+      ],
+      "disposals": [
+        {
+          "basis": ["USD", "324518553658426789833550803763203/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "18014398509481986/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [56, 123, "Assets:Broker"],
+            "basis": ["USD", "36028797018963971/1"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "price": ["USD", "36028797018963971/1", false],
+            "quantity": ["9007199254740993", 0, "ACME"]
+          },
+          "posting": [278, 347, "Assets:Broker"],
+          "proceeds": ["USD", "324518553658426807847949313245189/1"],
+          "quantity": ["-9007199254740993", 0, "ACME"]
+        },
+        {
+          "basis": ["USD", "34359738368/3814697265625"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "1237940039285380446697816063999999965640261632/3814697265625"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [164, 236, "Assets:Broker"],
+            "basis": ["USD", "1/1000000000000000000"],
+            "commodity": "ACME",
+            "date": {"day": 11, "month": 1, "year": 2024},
+            "price": ["USD", "1/1000000000000000000", false],
+            "quantity": ["90071992547409955", 1, "ACME"]
+          },
+          "posting": [278, 347, "Assets:Broker"],
+          "proceeds": ["USD", "324518553658426771819152294281216/1"],
+          "quantity": ["-9007199254740992", 0, "ACME"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [164, 236, "Assets:Broker"],
+          "basis": ["USD", "1/1000000000000000000"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "1/1000000000000000000", false],
+          "quantity": ["35", 1, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for quantities of 16 or more digits and scale gaps in one pair #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [56, 128, "Assets:Broker"],
+          "basis": ["USD", "3/1000000000000000000"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "price": ["USD", "3/1000000000000000000", false],
+          "quantity": ["12345678901234567", 1, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [169, 245, "Assets:Broker"],
+          "basis": ["USD", "123456789012345678900000000000000000/1"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "123456789012345678900000000000000000/1", false],
+          "quantity": ["1", 19, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [286, 341, "Assets:Broker"],
+          "basis": ["USD", "2/1"],
+          "commodity": "ACME",
+          "date": {"day": 12, "month": 1, "year": 2024},
+          "price": ["USD", "2/1", false],
+          "quantity": ["12345678901234567890", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 56", {"$undefined": true}],
+        ["view 128", {"$undefined": true}],
+        ["view 169", {"$undefined": true}],
+        ["view 245", {"$undefined": true}],
+        ["view 286", {"$undefined": true}],
+        ["view 341", {"$undefined": true}],
+        [
+          "view 383",
+          [
+            {
+              "basis": ["USD", "24691357802469135780/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "12345678901234567890/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [286, 341, "Assets:Broker"],
+                "basis": ["USD", "2/1"],
+                "commodity": "ACME",
+                "date": {"day": 12, "month": 1, "year": 2024},
+                "price": ["USD", "2/1", false],
+                "quantity": ["12345678901234567890", 0, "ACME"]
+              },
+              "posting": [383, 460, "Assets:Broker"],
+              "proceeds": ["USD", "37037036703703703670/1"],
+              "quantity": ["-12345678901234567890", 0, "ACME"]
+            },
+            {
+              "basis": ["USD", "1234567890123456789/100"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "-123456789012345678899999999999999997/10000000000000000000"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [169, 245, "Assets:Broker"],
+                "basis": ["USD", "123456789012345678900000000000000000/1"],
+                "commodity": "ACME",
+                "date": {"day": 11, "month": 1, "year": 2024},
+                "price": ["USD", "123456789012345678900000000000000000/1", false],
+                "quantity": ["1", 19, "ACME"]
+              },
+              "posting": [383, 460, "Assets:Broker"],
+              "proceeds": ["USD", "3/10000000000000000000"],
+              "quantity": ["-1", 19, "ACME"]
+            },
+            {
+              "basis": ["USD", "299999999999999999973/100000000000000000000000000000000000000"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": [
+                "USD",
+                "299999999999999999673000000000000000027/100000000000000000000000000000000000000"
+              ],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [56, 128, "Assets:Broker"],
+                "basis": ["USD", "3/1000000000000000000"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "price": ["USD", "3/1000000000000000000", false],
+                "quantity": ["12345678901234567", 1, "ACME"]
+              },
+              "posting": [383, 460, "Assets:Broker"],
+              "proceeds": ["USD", "299999999999999999973/100000000000000000000"],
+              "quantity": ["-99999999999999999991", 20, "ACME"]
+            }
+          ]
+        ],
+        ["view 460", {"$undefined": true}]
+      ],
+      "diagnostics": [
+        {
+          "code": "balancing/elided-against-lot-price",
+          "journal": "main",
+          "message": "This posting leaves out its amount, but another posting has a lot price and no cost. Ledger would fill it with the lot's commodity, which ledgerlib does not support. Write this posting's amount, or add a cost such as @ to the posting with the lot price.",
+          "severity": "error",
+          "span": {"end": 366, "start": 341}
+        }
+      ],
+      "disposals": [
+        {
+          "basis": ["USD", "24691357802469135780/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "12345678901234567890/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [286, 341, "Assets:Broker"],
+            "basis": ["USD", "2/1"],
+            "commodity": "ACME",
+            "date": {"day": 12, "month": 1, "year": 2024},
+            "price": ["USD", "2/1", false],
+            "quantity": ["12345678901234567890", 0, "ACME"]
+          },
+          "posting": [383, 460, "Assets:Broker"],
+          "proceeds": ["USD", "37037036703703703670/1"],
+          "quantity": ["-12345678901234567890", 0, "ACME"]
+        },
+        {
+          "basis": ["USD", "1234567890123456789/100"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "-123456789012345678899999999999999997/10000000000000000000"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [169, 245, "Assets:Broker"],
+            "basis": ["USD", "123456789012345678900000000000000000/1"],
+            "commodity": "ACME",
+            "date": {"day": 11, "month": 1, "year": 2024},
+            "price": ["USD", "123456789012345678900000000000000000/1", false],
+            "quantity": ["1", 19, "ACME"]
+          },
+          "posting": [383, 460, "Assets:Broker"],
+          "proceeds": ["USD", "3/10000000000000000000"],
+          "quantity": ["-1", 19, "ACME"]
+        },
+        {
+          "basis": ["USD", "299999999999999999973/100000000000000000000000000000000000000"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "299999999999999999673000000000000000027/100000000000000000000000000000000000000"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [56, 128, "Assets:Broker"],
+            "basis": ["USD", "3/1000000000000000000"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "price": ["USD", "3/1000000000000000000", false],
+            "quantity": ["12345678901234567", 1, "ACME"]
+          },
+          "posting": [383, 460, "Assets:Broker"],
+          "proceeds": ["USD", "299999999999999999973/100000000000000000000"],
+          "quantity": ["-99999999999999999991", 20, "ACME"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [56, 128, "Assets:Broker"],
+          "basis": ["USD", "3/1000000000000000000"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "price": ["USD", "3/1000000000000000000", false],
+          "quantity": ["123456789012345570000000000000000009", 20, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for strict, an ambiguous sale and a sale naming no open lot #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [58, 98, "Assets:Broker"],
+          "basis": ["USD", "10/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "price": ["USD", "10/1", false],
+          "quantity": ["2", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [139, 179, "Assets:Broker"],
+          "basis": ["USD", "11/1"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "11/1", false],
+          "quantity": ["2", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 58", {"$undefined": true}],
+        ["view 98", {"$undefined": true}],
+        ["view 139", {"$undefined": true}],
+        ["view 179", {"$undefined": true}],
+        [
+          "view 221",
+          [
+            {
+              "basis": ["USD", "10/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "5/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [58, 98, "Assets:Broker"],
+                "basis": ["USD", "10/1"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "price": ["USD", "10/1", false],
+                "quantity": ["2", 0, "ACME"]
+              },
+              "posting": [221, 262, "Assets:Broker"],
+              "proceeds": ["USD", "15/1"],
+              "quantity": ["-1", 0, "ACME"]
+            }
+          ]
+        ],
+        ["view 262", {"$undefined": true}],
+        ["view 304", {"$undefined": true}],
+        ["view 357", {"$undefined": true}]
+      ],
+      "diagnostics": [
+        {
+          "code": "lots/ambiguous-sale",
+          "journal": "main",
+          "message": "The posting to \"Assets:Broker\" closes ACME under strict booking, and more than one open lot fits it. Name the lot with {price}, [date] or (note), or close every fitting lot in full. The oldest lots were closed first for this sale.",
+          "severity": "error",
+          "span": {"end": 262, "start": 221}
+        },
+        {
+          "code": "lots/no-matching-lot",
+          "journal": "main",
+          "message": "The posting to \"Assets:Broker\" closes ACME with an annotation that matches no open lot, so part of it closes nothing. Check its {price}, [date] and (note) against the open lots, or remove them to let the booking method choose.",
+          "severity": "error",
+          "span": {"end": 357, "start": 304}
+        }
+      ],
+      "disposals": [
+        {
+          "basis": ["USD", "10/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "5/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [58, 98, "Assets:Broker"],
+            "basis": ["USD", "10/1"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "price": ["USD", "10/1", false],
+            "quantity": ["2", 0, "ACME"]
+          },
+          "posting": [221, 262, "Assets:Broker"],
+          "proceeds": ["USD", "15/1"],
+          "quantity": ["-1", 0, "ACME"]
+        }
+      ],
+      "openLots": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [58, 98, "Assets:Broker"],
+          "basis": ["USD", "10/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "price": ["USD", "10/1", false],
+          "quantity": ["1", 0, "ACME"]
+        },
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [139, 179, "Assets:Broker"],
+          "basis": ["USD", "11/1"],
+          "commodity": "ACME",
+          "date": {"day": 11, "month": 1, "year": 2024},
+          "price": ["USD", "11/1", false],
+          "quantity": ["2", 0, "ACME"]
+        }
+      ]
+    },
+    "lots over views and columns > gives its saved results for text after a keyword #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for two costs #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for two prices in braces #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for two signs #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for unexpected text #0": {"acquisitions": [], "annotations": [], "diagnostics": [], "disposals": [], "openLots": []},
+    "lots over views and columns > gives its saved results for zero amounts in a tracked pair #0": {
+      "acquisitions": [
+        {
+          "account": "Assets:Broker",
+          "acquiredBy": [58, 98, "Assets:Broker"],
+          "basis": ["USD", "10/1"],
+          "commodity": "ACME",
+          "date": {"day": 10, "month": 1, "year": 2024},
+          "price": ["USD", "10/1", false],
+          "quantity": ["2", 0, "ACME"]
+        }
+      ],
+      "annotations": [
+        ["view 58", {"$undefined": true}],
+        ["view 98", {"$undefined": true}],
+        ["view 143", {"$undefined": true}],
+        ["view 183", {"$undefined": true}],
+        ["view 214", {"$undefined": true}],
+        [
+          "view 265",
+          [
+            {
+              "basis": ["USD", "20/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "4/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [58, 98, "Assets:Broker"],
+                "basis": ["USD", "10/1"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "price": ["USD", "10/1", false],
+                "quantity": ["2", 0, "ACME"]
+              },
+              "posting": [265, 306, "Assets:Broker"],
+              "proceeds": ["USD", "24/1"],
+              "quantity": ["-2", 0, "ACME"]
+            }
+          ]
+        ],
+        ["view 306", {"$undefined": true}]
+      ],
+      "diagnostics": [],
+      "disposals": [
+        {
+          "basis": ["USD", "20/1"],
+          "date": {"day": 10, "month": 2, "year": 2024},
+          "gain": ["USD", "4/1"],
+          "lot": {
+            "account": "Assets:Broker",
+            "acquiredBy": [58, 98, "Assets:Broker"],
+            "basis": ["USD", "10/1"],
+            "commodity": "ACME",
+            "date": {"day": 10, "month": 1, "year": 2024},
+            "price": ["USD", "10/1", false],
+            "quantity": ["2", 0, "ACME"]
+          },
+          "posting": [265, 306, "Assets:Broker"],
+          "proceeds": ["USD", "24/1"],
+          "quantity": ["-2", 0, "ACME"]
+        }
+      ],
+      "openLots": []
+    },
+    "lots over views and columns, across a journal set > puts each journal's disposals in its own column #0": {
+      "diagnostics": [],
+      "journals": [
+        {
+          "acquisitions": [
+            {
+              "account": "Assets:Broker",
+              "acquiredBy": [55, 95, "Assets:Broker"],
+              "basis": ["USD", "10/1"],
+              "commodity": "ACME",
+              "date": {"day": 10, "month": 1, "year": 2024},
+              "price": ["USD", "10/1", false],
+              "quantity": ["5", 0, "ACME"]
+            }
+          ],
+          "annotations": [
+            [55, {"$undefined": true}],
+            [95, {"$undefined": true}],
+            [
+              137,
+              [
+                {
+                  "basis": ["USD", "10/1"],
+                  "date": {"day": 10, "month": 2, "year": 2024},
+                  "gain": ["USD", "2/1"],
+                  "lot": {
+                    "account": "Assets:Broker",
+                    "acquiredBy": [55, 95, "Assets:Broker"],
+                    "basis": ["USD", "10/1"],
+                    "commodity": "ACME",
+                    "date": {"day": 10, "month": 1, "year": 2024},
+                    "price": ["USD", "10/1", false],
+                    "quantity": ["5", 0, "ACME"]
+                  },
+                  "posting": [137, 178, "Assets:Broker"],
+                  "proceeds": ["USD", "12/1"],
+                  "quantity": ["-1", 0, "ACME"]
+                }
+              ]
+            ],
+            [178, {"$undefined": true}]
+          ],
+          "disposals": [
+            {
+              "basis": ["USD", "10/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "2/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [55, 95, "Assets:Broker"],
+                "basis": ["USD", "10/1"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "price": ["USD", "10/1", false],
+                "quantity": ["5", 0, "ACME"]
+              },
+              "posting": [137, 178, "Assets:Broker"],
+              "proceeds": ["USD", "12/1"],
+              "quantity": ["-1", 0, "ACME"]
+            }
+          ],
+          "openLots": [
+            {
+              "account": "Assets:Broker",
+              "acquiredBy": [55, 95, "Assets:Broker"],
+              "basis": ["USD", "10/1"],
+              "commodity": "ACME",
+              "date": {"day": 10, "month": 1, "year": 2024},
+              "price": ["USD", "10/1", false],
+              "quantity": ["4", 0, "ACME"]
+            }
+          ]
+        },
+        {
+          "acquisitions": [
+            {
+              "account": "Assets:Broker",
+              "acquiredBy": [55, 95, "Assets:Broker"],
+              "basis": ["USD", "10/1"],
+              "commodity": "ACME",
+              "date": {"day": 10, "month": 1, "year": 2024},
+              "price": ["USD", "10/1", false],
+              "quantity": ["5", 0, "ACME"]
+            }
+          ],
+          "annotations": [
+            [55, {"$undefined": true}],
+            [95, {"$undefined": true}],
+            [
+              137,
+              [
+                {
+                  "basis": ["USD", "40/1"],
+                  "date": {"day": 10, "month": 2, "year": 2024},
+                  "gain": ["USD", "8/1"],
+                  "lot": {
+                    "account": "Assets:Broker",
+                    "acquiredBy": [55, 95, "Assets:Broker"],
+                    "basis": ["USD", "10/1"],
+                    "commodity": "ACME",
+                    "date": {"day": 10, "month": 1, "year": 2024},
+                    "price": ["USD", "10/1", false],
+                    "quantity": ["5", 0, "ACME"]
+                  },
+                  "posting": [137, 178, "Assets:Broker"],
+                  "proceeds": ["USD", "48/1"],
+                  "quantity": ["-4", 0, "ACME"]
+                }
+              ]
+            ],
+            [178, {"$undefined": true}]
+          ],
+          "disposals": [
+            {
+              "basis": ["USD", "40/1"],
+              "date": {"day": 10, "month": 2, "year": 2024},
+              "gain": ["USD", "8/1"],
+              "lot": {
+                "account": "Assets:Broker",
+                "acquiredBy": [55, 95, "Assets:Broker"],
+                "basis": ["USD", "10/1"],
+                "commodity": "ACME",
+                "date": {"day": 10, "month": 1, "year": 2024},
+                "price": ["USD", "10/1", false],
+                "quantity": ["5", 0, "ACME"]
+              },
+              "posting": [137, 178, "Assets:Broker"],
+              "proceeds": ["USD", "48/1"],
+              "quantity": ["-4", 0, "ACME"]
+            }
+          ],
+          "openLots": [
+            {
+              "account": "Assets:Broker",
+              "acquiredBy": [55, 95, "Assets:Broker"],
+              "basis": ["USD", "10/1"],
+              "commodity": "ACME",
+              "date": {"day": 10, "month": 1, "year": 2024},
+              "price": ["USD", "10/1", false],
+              "quantity": ["1", 0, "ACME"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

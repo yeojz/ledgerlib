@@ -1,0 +1,4 @@
+{
+  "extends": "@example.com/tsconfig",
+  "compilerOptions": { "types": [] }
+}

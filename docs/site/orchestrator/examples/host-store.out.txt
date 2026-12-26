@@ -1,0 +1,6 @@
+          -45.00 SGD  Assets:Bank:Checking
+           45.00 SGD  Expenses:Groceries
+--------------------
+                   0
+
+[{"on":"request","kind":"journal","code":"journal/missing","subject":"away.journal","message":"No journal at away.journal."}]

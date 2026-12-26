@@ -1,0 +1,7 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Ledgerlib inset double L journal rules monochrome icon</title>
+  <desc>One-colour version of the inset double-L journal rules icon.</desc>
+  <rect x="144" y="144" width="736" height="736" rx="184" fill="currentColor"/>
+  <path d="M320 300V694C320 723 343 746 372 746H542M500 300V584C500 613 523 636 552 636H672" stroke="white" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M626 320H766M626 392H766M626 464H708" stroke="white" stroke-width="28" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,8 @@
+; A bare number has no commodity, so it is never valued, whatever the prices say.
+P 2024-01-02 ACME 0.333
+P 2024-01-02 ACME $2.00
+
+2024-01-03 Opening balances
+    Assets:Counter                    1
+    Assets:Brokerage                 10 ACME
+    Equity:Opening

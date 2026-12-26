@@ -1,0 +1,32 @@
+; Periodic transactions, invented for a household budget. Ledger reads them
+; only for its budget reports, so every other report leaves them out.
+~ monthly
+    Expenses:Food                 200.00 SGD
+    Expenses:Rent                1000.00 SGD
+    Assets:Bank:Checking
+
+~ Yearly
+    ; A comment line inside a periodic transaction.
+    Expenses:Insurance            600.00 SGD  ; Note: paid once a year
+    Assets:Bank:Checking         -600.00 SGD
+
+~monthly from 2024-03
+    Expenses:Transport             50.00 SGD
+    Assets:Bank:Checking
+
+~	quarterly
+    ; Kind: invented
+    Expenses:Gifts                100.00 SGD
+    Assets:Bank:Checking
+
+2024-01-05 * Example Grocer
+    Expenses:Food                  25.00 SGD
+    Assets:Bank:Checking
+
+~ weekly from 2024-01-01 to 2024-07-01
+    Expenses:Food                  10.00 SGD
+    Assets:Bank:Checking
+
+2024-02-10 Example Landlord
+    Expenses:Rent                1000.00 SGD
+    Assets:Bank:Checking

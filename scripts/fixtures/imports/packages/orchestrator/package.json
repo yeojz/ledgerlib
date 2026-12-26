@@ -1,0 +1,6 @@
+{
+  "name": "@example.com/orchestrator",
+  "dependencies": {
+    "@ledgerlib/fs-node": "workspace:*"
+  }
+}

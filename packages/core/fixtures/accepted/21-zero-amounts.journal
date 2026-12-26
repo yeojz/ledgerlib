@@ -1,0 +1,10 @@
+2024-05-10 Empty entry
+
+2024-05-11 Zero amount
+    Assets:Bank:Checking            0.00 EUR
+    Equity:Opening
+
+2024-05-12 Two commodities with one elision
+    Assets:Bank:Checking          100.00 EUR
+    Assets:Bank:Savings            50.00 $
+    Equity:Opening

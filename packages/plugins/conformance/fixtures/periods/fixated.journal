@@ -1,0 +1,21 @@
+2024-01-05 Example Broker
+    Assets:Brokerage:Main          10 ACME {=USD 20.00}
+    Assets:Bank:Checking          USD -200.00
+
+2024-01-20 Example Broker
+    Assets:Brokerage:Main         -10 ACME {=USD 30.00}
+    Assets:Bank:Checking           USD 300.00
+
+2024-02-10 Example Broker
+    Assets:Brokerage:Main           1 ACME {=USD 25.00}
+    Assets:Bank:Checking           USD -25.00
+
+2024-03-05 Example Broker
+    Assets:Brokerage:Main           5 ACME {=USD 20.00} @ USD 20.00
+    Assets:Bank:Checking          USD -100.00
+    Assets:Brokerage:Side          -5 ACME {=USD 30.00} @ USD 30.00
+    Assets:Bank:Checking           USD 150.00
+
+2024-03-20 Example Broker
+    Assets:Brokerage:Side           2 ACME {=USD 10.00}
+    Assets:Bank:Checking           USD -20.00

@@ -1,0 +1,6 @@
+#ledgerlib config decimal-mark full-stop
+--decimal-comma
+
+2024-01-01 Grocer
+    Expenses:Food    12,50 EUR
+    Assets:Bank:Checking

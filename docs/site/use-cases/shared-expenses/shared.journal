@@ -1,0 +1,44 @@
+#ledgerlib rule accounts/undeclared-account error
+
+account Assets:Bank:Checking
+account Assets:Receivable:Room2
+account Assets:Receivable:Room3
+account Liabilities:Card
+account Liabilities:Payable:Room2
+account Liabilities:Payable:Room3
+account Equity:Opening
+account Expenses:Rent
+account Expenses:Groceries
+account Expenses:Utilities
+account Expenses:Internet
+
+2024-03-01 * Opening balance
+    Assets:Bank:Checking           $2,000.00
+    Equity:Opening
+
+2024-03-02 * Landlord
+    Expenses:Rent                    $500.00
+    Assets:Receivable:Room2          $500.00
+    Assets:Receivable:Room3          $500.00
+    Assets:Bank:Checking
+
+2024-03-08 * Power company
+    ; Room 2 paid the $90.00 bill.
+    Expenses:Utilities                $30.00
+    Liabilities:Payable:Room2
+
+2024-03-15 * Grocery store
+    Expenses:Groceries                $40.00
+    Assets:Receivable:Room2           $40.00
+    Assets:Receivable:Room3           $40.00
+    Liabilities:Card
+
+2024-03-20 * Internet provider
+    ; Room 3 paid the $60.00 bill.
+    Expenses:Internet                 $20.00
+    Liabilities:Payable:Room3
+
+2024-03-31 * Room 2 settles up
+    Assets:Bank:Checking             $510.00
+    Liabilities:Payable:Room2         $30.00
+    Assets:Receivable:Room2

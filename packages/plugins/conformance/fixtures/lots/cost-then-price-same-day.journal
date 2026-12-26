@@ -1,0 +1,13 @@
+; A cost and a P line on one date: the later line is the price on that date.
+
+2024-01-15 Buy ACME at a cost
+    Assets:Brokerage              10 ACME @ USD 20.00
+    Assets:Cash                   USD -200.00
+
+P 2024-01-15 ACME USD 23.00
+
+2024-01-15 Buy BETA at a cost
+    Assets:Brokerage              4 BETA @ EUR 12.50
+    Assets:Cash:EUR               EUR -50.00
+
+P 2024-01-15 BETA EUR 11.00

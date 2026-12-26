@@ -1,0 +1,9 @@
+2024-01-01 Opening balance
+    Assets:Bank:Checking    1,000.00 EUR
+    Equity:Opening
+
+include parts/a.journal
+
+2024-01-03 Grocer
+    Expenses:Food    1.000 EUR
+    Assets:Bank:Checking

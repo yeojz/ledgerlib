@@ -1,0 +1,45 @@
+#ledgerlib rule accounts/undeclared-account error
+
+account Assets:Bank:Checking
+account Assets:Home
+account Liabilities:Mortgage
+account Equity:Opening
+account Expenses:Interest
+
+2023-10-01 * Opening balance
+    Assets:Bank:Checking        80,000.00 USD
+    Equity:Opening
+
+2023-10-20 * Home purchase
+    Assets:Home                300,000.00 USD
+    Assets:Bank:Checking       -60,000.00 USD
+    Liabilities:Mortgage
+
+2023-11-20 * Mortgage repayment
+    Liabilities:Mortgage           500.00 USD
+    Expenses:Interest          1,000.00 USD
+    Assets:Bank:Checking
+
+2023-12-20 * Mortgage repayment
+    Liabilities:Mortgage           502.00 USD
+    Expenses:Interest            998.00 USD
+    Assets:Bank:Checking
+
+2024-01-20 * Mortgage repayment
+    Liabilities:Mortgage           504.00 USD
+    Expenses:Interest            996.00 USD
+    Assets:Bank:Checking
+
+2024-02-10 * Extra repayment
+    Liabilities:Mortgage         5,000.00 USD
+    Assets:Bank:Checking
+
+2024-02-20 * Mortgage repayment
+    Liabilities:Mortgage           527.00 USD
+    Expenses:Interest            973.00 USD
+    Assets:Bank:Checking
+
+2024-03-20 * Mortgage repayment
+    Liabilities:Mortgage           529.00 USD
+    Expenses:Interest            971.00 USD
+    Assets:Bank:Checking

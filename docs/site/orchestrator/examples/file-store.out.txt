@@ -1,0 +1,6 @@
+[{"kind":"journal-address","address":"home.journal"}]
+          -45.00 SGD  Assets:Bank:Checking
+           45.00 SGD  Expenses:Groceries
+--------------------
+                   0
+

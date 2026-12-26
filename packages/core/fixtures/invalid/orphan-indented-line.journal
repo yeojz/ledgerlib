@@ -1,0 +1,6 @@
+; header comment
+    Expenses:Groceries              10.00 EUR
+
+2024-04-01 Grocery Store
+    Expenses:Groceries              45.00 EUR
+    Assets:Bank:Savings

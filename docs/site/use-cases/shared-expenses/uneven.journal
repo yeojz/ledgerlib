@@ -1,0 +1,10 @@
+account Assets:Bank:Checking
+account Assets:Receivable:Room2
+account Assets:Receivable:Room3
+account Expenses:Rent
+
+2024-03-02 * Landlord
+    Expenses:Rent                    $500.00
+    Assets:Receivable:Room2          $500.00
+    Assets:Receivable:Room3          $500.00
+    Assets:Bank:Checking          $-1,600.00

@@ -1,0 +1,273 @@
+/*
+ * The site's tokens: VitePress's own faces, a near-black ink on white or near-white on near-black,
+ * and one green accent used sparingly. Every page reads them, so the landing page and the pages
+ * behind it look alike.
+ */
+:root {
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f4f6f5;
+  --vp-c-bg-soft: #f4f6f5;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-text-1: #0d1512;
+  --vp-c-text-2: #5a6560;
+  --vp-c-text-3: #707a75;
+  --vp-c-divider: #e3e7e5;
+  --vp-c-gutter: #e3e7e5;
+  --vp-c-border: #c9d0cd;
+
+  --vp-c-brand-1: #0b6e57;
+  --vp-c-brand-2: #0d7d63;
+  --vp-c-brand-3: #0b6e57;
+  --vp-c-brand-soft: rgb(11 110 87 / 0.12);
+
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-active-text: #ffffff;
+
+  --vp-home-hero-name-color: var(--vp-c-text-1);
+
+  /* The trace's tints: lit pieces, and the row in focus. */
+  --ll-tint: #dff1eb;
+  --ll-tint-strong: #bfe3d8;
+  --ll-on-accent: #ffffff;
+  --ll-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+}
+
+.dark {
+  --vp-c-bg: #0e1110;
+  --vp-c-bg-alt: #161a18;
+  --vp-c-bg-soft: #161a18;
+  --vp-c-bg-elv: #161a18;
+  --vp-c-text-1: #edf1ef;
+  --vp-c-text-2: #98a39e;
+  --vp-c-text-3: #7f8a85;
+  --vp-c-divider: #262c29;
+  --vp-c-gutter: #000000;
+  --vp-c-border: #39413d;
+
+  --vp-c-brand-1: #56c7a5;
+  --vp-c-brand-2: #6fd2b3;
+  --vp-c-brand-3: #56c7a5;
+  --vp-c-brand-soft: rgb(86 199 165 / 0.16);
+
+  --vp-button-brand-text: #06231b;
+  --vp-button-brand-hover-text: #06231b;
+  --vp-button-brand-active-text: #06231b;
+
+  --ll-tint: #15322a;
+  --ll-tint-strong: #1f4a3e;
+  --ll-on-accent: #06231b;
+  --ll-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+/* The home page's hero, set in the site's type scale instead of VitePress's gradient name. */
+.VPHome .VPHero .heading {
+  max-width: none;
+}
+
+.VPHome .VPHero .text {
+  display: block;
+  max-width: 14ch;
+  font-size: clamp(40px, 6.6vw, 72px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--vp-c-text-1);
+}
+
+.VPHome .VPHero .tagline {
+  padding-top: 24px;
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--vp-c-text-1);
+  max-width: 30ch;
+}
+
+.VPHome .VPHero .actions {
+  padding-top: 28px;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.VPHome .VPHero .action .VPButton.medium {
+  border-radius: 999px;
+  padding: 0 26px;
+  line-height: 46px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* The second action reads as a link, so the page has one button. */
+.VPHome .VPHero .action .VPButton.alt {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 2px;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPHome .VPHero .action .VPButton.alt:hover {
+  border-bottom-color: var(--vp-c-text-1);
+}
+
+.VPHome .VPHero .image {
+  margin: 0;
+  order: 2;
+}
+
+.VPHome .VPHero .image-container {
+  width: auto;
+  height: auto;
+  transform: none;
+  justify-content: flex-end;
+}
+
+.VPHome .VPHero .image-bg {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .VPHome .VPHero .container {
+    align-items: center;
+    gap: 40px;
+  }
+
+  .VPHome .VPHero.has-image .heading,
+  .VPHome .VPHero.has-image .tagline {
+    margin: 0;
+  }
+
+  .VPHome .VPHero .main {
+    flex: 6;
+    max-width: none;
+  }
+
+  .VPHome .VPHero .image {
+    flex: 5;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 959px) {
+  .VPHome .VPHero.has-image .container {
+    text-align: left;
+  }
+
+  .VPHome .VPHero.has-image .heading,
+  .VPHome .VPHero.has-image .tagline {
+    margin: 0;
+  }
+
+  .VPHome .VPHero.has-image .actions {
+    justify-content: flex-start;
+  }
+
+  .VPHome .VPHero .image {
+    margin-top: 40px;
+  }
+
+  .VPHome .VPHero .image-container {
+    justify-content: stretch;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+/* The home page's facts and routes into the docs: plain text, no cards. */
+.home-facts {
+  padding: clamp(64px, 9vw, 120px) 24px 72px;
+}
+
+.home-facts > * {
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 640px) {
+  .home-facts {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 960px) {
+  .home-facts {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+.home-facts h2 {
+  margin-bottom: 32px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+}
+
+.home-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 40px 64px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.home-facts dl > div {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.home-facts dt {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.home-facts dd {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+  max-width: 44ch;
+}
+
+.home-facts code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.9em;
+}
+
+.home-facts .home-routes {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.home-routes p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  margin: 0;
+}
+
+.home-routes a {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.home-routes a::after {
+  content: " \2192";
+  color: var(--vp-c-brand-1);
+}
+
+.home-routes a:hover {
+  color: var(--vp-c-brand-1);
+}

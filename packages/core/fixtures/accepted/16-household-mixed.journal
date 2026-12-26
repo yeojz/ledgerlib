@@ -1,0 +1,23 @@
+; Household journal for the example family
+account Assets:Bank:Savings
+    note Main account, see https://example.com/accounts
+
+commodity EUR
+    format 1,000.00 EUR
+
+2025-03-01 * Salary
+    Assets:Bank:Savings           5,000.00 EUR
+    Income:Salary
+
+2025-03-01 * (A1) Long-term savings contribution
+    ; reference: REF-1
+    Assets:Savings:Long Term         1,300.00 EUR  ; month: 2025-03
+    Income:Salary
+
+2025-03-05 ! Grocery Store  ; weekly shop
+    Expenses:Groceries              80.00 EUR
+    Assets:Bank:Savings
+
+2025/03/07 Cafe
+    Expenses:Dining                 $10.00
+    Assets:Cash

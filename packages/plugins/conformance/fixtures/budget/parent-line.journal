@@ -1,0 +1,19 @@
+~ monthly
+    Expenses:Food:Dining:Cafe     USD 200.00
+    Assets:Bank:Checking
+
+~ monthly to 2024-09-01
+    Expenses:Food:Dining          USD 200.00
+    Assets:Bank:Checking
+
+~ monthly
+    Expenses:Food                 USD 400.00
+    Assets:Bank:Checking
+
+2024-04-12 Cafe
+    Expenses:Food:Dining          USD 20.00
+    Assets:Bank:Checking
+
+2024-09-17 Grocer
+    Expenses:Food                 USD 30.00
+    Assets:Bank:Checking

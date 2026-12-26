@@ -1,0 +1,9 @@
+account Liabilities:Card
+account Expenses:Trip:Food
+
+commodity USD
+commodity EUR
+
+2024-05-12 * Cafe
+    Expenses:Trip:Food             30.00 EUR
+    Liabilities:Card              -33.00 USD

@@ -1,0 +1,6 @@
+include parts/a.journal
+--decimal-comma
+
+2024-01-02 Grocer
+    Expenses:Food    12,50 EUR
+    Assets:Bank:Checking

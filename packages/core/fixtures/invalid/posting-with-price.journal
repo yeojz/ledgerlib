@@ -1,0 +1,11 @@
+2024-02-01 Good before
+    Expenses:Groceries              10.00 EUR
+    Assets:Bank:Savings
+
+2024-02-02 Virtual cost
+    Assets:Wallet:USD               50.00 USD (@) 1.35 EUR
+    Assets:Bank:Savings
+
+2024-02-03 Good after
+    Expenses:Groceries              12.00 EUR
+    Assets:Bank:Savings

@@ -1,0 +1,13 @@
+--decimal-comma
+
+2024-01-01 Fuel
+    Expenses:Fuel    1.000,000 EUR
+    Assets:Bank:Checking
+
+2024-01-02 Fuel
+    Expenses:Fuel    0,125 EUR
+    Assets:Bank:Checking
+
+2024-01-03 Bonus
+    Assets:Bank:Checking    1.000 EUR
+    Income:Bonus

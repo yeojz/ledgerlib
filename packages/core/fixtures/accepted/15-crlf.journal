@@ -1,0 +1,10 @@
+2025-02-01 * (88) Grocery Store  ; weekly shop
+    Expenses:Groceries              45.00 EUR ; produce
+    Assets:Bank:Savings
+
+; a comment
+
+2025/02/02 Market lunch
+    ; receipt: example.com/r/12
+    Expenses:Dining                  $6.00
+    Assets:Cash

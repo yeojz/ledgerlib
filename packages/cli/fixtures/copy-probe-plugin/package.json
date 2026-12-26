@@ -1,0 +1,8 @@
+{
+  "name": "@example.com/ledgerlib-copy-probe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A third-party plugin used to test that an imported plugin shares the command-line tool's copy of the core and the plugins",
+  "type": "module",
+  "exports": "./index.js"
+}

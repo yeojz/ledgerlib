@@ -1,0 +1,201 @@
+name: publish-packages
+
+# Publishes the packages from a release tag. tag-release dispatches it on the
+# tag it creates; a v tag the owner pushes by hand starts it too. Any other ref is refused.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*.*.*"]
+
+permissions: {}
+
+# An explicit bash runs each step with -eo pipefail, so a failing command in a pipe fails its step.
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    environment: general
+    permissions:
+      contents: read
+    outputs:
+      checksums: ${{ steps.checksums.outputs.sha256 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Every branch, so check-tag can find the tag on the default branch.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Verify the release tag
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: node scripts/release.ts check-tag "$REF_TYPE" "$GITHUB_REF_NAME" "$DEFAULT_BRANCH"
+      - name: Set up pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # The gate runs here, where no job holds an OIDC token.
+      - name: Check
+        run: pnpm check
+      # The only pack of the release: these files are smoke-tested, published and attached to the
+      # GitHub Release. pnpm lists each tarball's contents as it packs it.
+      - name: Pack the packages
+        run: |
+          mkdir "$RUNNER_TEMP/packages"
+          pnpm -r --filter "./packages/*" --filter "!@ledgerlib/bench" pack --pack-destination "$RUNNER_TEMP/packages"
+      # Installs the packed tarballs with npm into a project outside the workspace, then imports
+      # every entry, type-checks against them, and runs both bins from the install.
+      - name: Smoke test the packed packages
+        run: pnpm smoke:packed --tarballs "$RUNNER_TEMP/packages"
+      # A job output, which the artifact's uploader cannot change, so the publish job checks the
+      # files it downloads against what this job tested.
+      - name: Record the packed packages' checksums
+        id: checksums
+        run: |
+          cd "$RUNNER_TEMP/packages"
+          {
+            echo "sha256<<EOF"
+            sha256sum -- *.tgz
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: Upload the packed packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages/*.tgz
+          if-no-files-found: error
+          # A re-run of the whole workflow packs again and replaces the earlier attempt's files.
+          overwrite: true
+
+  publish:
+    needs: dry-run
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      # npm's trusted publishing exchanges this job's OIDC token for a short-lived publish token,
+      # so no npm token is kept, and the packages are published with provenance. The job neither
+      # installs, builds nor packs: it publishes the dry run's tarballs.
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Verify the release tag
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: node scripts/release.ts check-tag "$REF_TYPE" "$GITHUB_REF_NAME" "$DEFAULT_BRANCH"
+      - name: Download the packed packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+          digest-mismatch: error
+      # Refuses a file the dry run did not record, a changed one and a missing one.
+      - name: Verify the packed packages' checksums
+        env:
+          CHECKSUMS: ${{ needs.dry-run.outputs.checksums }}
+        run: |
+          cd "$RUNNER_TEMP/packages"
+          printf '%s\n' "$CHECKSUMS" > "$RUNNER_TEMP/packages.sha256"
+          sha256sum --check --strict "$RUNNER_TEMP/packages.sha256"
+          diff <(awk '{ print $2 }' "$RUNNER_TEMP/packages.sha256" | sort) <(ls | sort)
+      # Publishes the tarballs the dry run tested, @ledgerlib/core first and every package after the
+      # packages it needs. A version already on the registry with this run's integrity, as a first
+      # release published by hand from this run's artifact is, is left as it is. One with another
+      # integrity fails the job before anything is published.
+      - name: Publish to npm
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          npm_version="$(npm --version)"
+          if [ "$(printf '%s\n' 11.5.1 "$npm_version" | sort -V | head -n 1)" != 11.5.1 ]; then
+            echo "npm $npm_version is older than 11.5.1, the first that publishes with trusted publishing." >&2
+            exit 1
+          fi
+          cd "$RUNNER_TEMP"
+          node "$GITHUB_WORKSPACE/scripts/release.ts" publish-order "$version" "$RUNNER_TEMP"/packages/*.tgz > publish-order
+          : > to-publish
+          # The lists are read on their own descriptor, so an npm that reads stdin cannot take them.
+          while read -r name tarball <&3; do
+            if [ "$(npm view "$name@$version" version 2> /dev/null)" != "$version" ]; then
+              echo "$name $tarball" >> to-publish
+              continue
+            fi
+            registry="$(npm view "$name@$version" dist.integrity)"
+            packed="sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
+            if [ "$registry" != "$packed" ]; then
+              echo "::error::The registry's $name@$version differs from $tarball, which this run tested. Publish a first release by hand from this run's packages artifact."
+              exit 1
+            fi
+            echo "$name@$version is on the registry already, with this run's integrity, so it is not published again."
+          done 3< publish-order
+          while read -r _name tarball <&3; do
+            npm publish "$tarball" --access public --provenance
+          done 3< to-publish
+
+  release:
+    needs: [dry-run, publish]
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write # create the GitHub Release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Verify the release tag
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: node scripts/release.ts check-tag "$REF_TYPE" "$GITHUB_REF_NAME" "$DEFAULT_BRANCH"
+      - name: Download the packed packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+          digest-mismatch: error
+      # Attaches the tarballs the dry run tested and the publish job published, nothing else.
+      - name: Verify the packed packages' checksums
+        env:
+          CHECKSUMS: ${{ needs.dry-run.outputs.checksums }}
+        run: |
+          cd "$RUNNER_TEMP/packages"
+          printf '%s\n' "$CHECKSUMS" > "$RUNNER_TEMP/packages.sha256"
+          sha256sum --check --strict "$RUNNER_TEMP/packages.sha256"
+          diff <(awk '{ print $2 }' "$RUNNER_TEMP/packages.sha256" | sort) <(ls | sort)
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            echo "The release $GITHUB_REF_NAME exists already."
+            exit 0
+          fi
+          node scripts/release.ts notes "$version" > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP"/packages/*.tgz

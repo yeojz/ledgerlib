@@ -1,0 +1,6 @@
+account Assets:Bank:Checking
+account Expenses:Groceries
+
+2024-01-07 * Grocery store
+    Expenses:Groceries    50.00 USD
+    Assets:Bank:Checking  -45.00 USD

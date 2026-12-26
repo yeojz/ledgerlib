@@ -1,0 +1,8 @@
+2024-03-20 Supermarket  ; reference: REF-1
+    Expenses:Groceries            100.00 EUR
+    Assets:Bank:Savings
+
+2024-03-21 * (A1) Pharmacy  ; reference: REF-2
+    ; category: health
+    Expenses:Health                20.00 EUR
+    Assets:Bank:Savings

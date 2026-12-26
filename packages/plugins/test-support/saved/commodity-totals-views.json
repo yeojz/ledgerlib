@@ -1,0 +1,708 @@
+{
+  "cases": {
+    "commodity totals over views and columns > gives its saved results for CRLF line ends #0": {
+      "commodities": [["amount", ["$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["2000", 2, "$", {"$undefined": true}]]],
+        ["amount view 48", [["-2000", 2, "$", {"$undefined": true}]]],
+        ["basis view 19", [["2000", 2, "$", {"$undefined": true}]]],
+        ["basis view 48", [["-2000", 2, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a bad quantity #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a closed comment block #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a cost in the same commodity #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a cost of negative zero #0": {
+      "commodities": [["amount", ["ACME"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 15", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 15", [["0", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a cost on a bare amount #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a cost without commodity #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a duplicate lot date #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a duplicate lot note #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a duplicate lot price #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a fixated cost after a lot price #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a journal of blank lines #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a large residual in two commodities beside a safe one #0": {
+      "commodities": [["amount", ["EUR", "ACME"]], ["basis", ["EUR", "$"]]],
+      "postings": [
+        ["amount view 19", [["1000", 2, "EUR", {"$undefined": true}]]],
+        ["amount view 57", [["10000000", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 113", [["-500", 2, "EUR", {"$undefined": true}]]],
+        ["basis view 19", [["1000", 2, "EUR", {"$undefined": true}]]],
+        ["basis view 57", [["10000000001230000000", 3, "$", {"$undefined": true}]]],
+        ["basis view 113", [["-500", 2, "EUR", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a line of neither kind #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a line that is not a posting #0": {
+      "commodities": [["amount", []], ["basis", []]],
+      "postings": [["amount view 34", []], ["basis view 34", []]]
+    },
+    "commodity totals over views and columns > gives its saved results for a lone carriage return #0": {
+      "commodities": [["amount", []], ["basis", []]],
+      "postings": [["amount view 19", []], ["basis view 19", []]]
+    },
+    "commodity totals over views and columns > gives its saved results for a lot after the cost #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a lot date and note together #0": {
+      "commodities": [["amount", ["ACME"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 15", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 15", [["50", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a lot note starting with @ #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a lot price in the same commodity #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a lot price of negative zero #0": {
+      "commodities": [["amount", ["ACME"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 15", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 15", [["0", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a lot price without commodity #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a lot value expression #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a missing cost #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a missing lot price #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a negative cost #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a negative lot price #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a note inside a price commodity #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a payee line starting with P #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a posting state mark #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with a bad amount #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with a quoted commodity #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with a time #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with an indented line #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with an invalid date #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with an invalid time #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with no amount #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with no commodity #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with no date #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with trailing text #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a price with two signs #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a product past 2^53 filling an elided posting #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10000000", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 75", [["-10000000001230000000", 3, "$", {"$undefined": true}]]],
+        ["basis view 19", [["10000000001230000000", 3, "$", {"$undefined": true}]]],
+        ["basis view 75", [["-10000000001230000000", 3, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a product past 2^53 that does not balance #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10000000", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 75", [["-10000000001230000000001", 3, "$", {"$undefined": true}]]],
+        ["basis view 19", [["10000000001230000000", 3, "$", {"$undefined": true}]]],
+        ["basis view 75", [["-10000000001230000000001", 3, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a product past 2^53 under a lot price #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10000000", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 93", [["-10000000001230000000000", 3, "$", {"$undefined": true}]]],
+        ["basis view 19", [["10000000001230000000", 3, "$", {"$undefined": true}]]],
+        ["basis view 93", [["-10000000001230000000000", 3, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a quantity of 19 digits #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["100000000000000000000", 2, "USD", {"$undefined": true}]]],
+        ["amount view 74", [["-100000000000000000000", 2, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["100000000000000000000", 2, "USD", {"$undefined": true}]]],
+        ["basis view 74", [["-100000000000000000000", 2, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a quantity of 19 digits that does not balance #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["100000000000000000000", 2, "USD", {"$undefined": true}]]],
+        ["amount view 74", [["-99999999999999999999", 2, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["100000000000000000000", 2, "USD", {"$undefined": true}]]],
+        ["basis view 74", [["-99999999999999999999", 2, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a quoted commodity in a posting #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a scale of 22 #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["1", 22, "USD", {"$undefined": true}]]],
+        ["amount view 76", [["-1", 22, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["1", 22, "USD", {"$undefined": true}]]],
+        ["basis view 76", [["-1", 22, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a scaling past 2^53 #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["1000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 56", [["1", 14, "USD", {"$undefined": true}]]],
+        ["amount view 104", [["-100000000000000001", 14, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["1000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 56", [["1", 14, "USD", {"$undefined": true}]]],
+        ["basis view 104", [["-100000000000000001", 14, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a stray fixation #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a sum past 2^53 #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["999999999999999", 0, "USD", {"$undefined": true}]]],
+        ["amount view 67", [["1", 1, "USD", {"$undefined": true}]]],
+        ["amount view 102", [["-9999999999999991", 1, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["999999999999999", 0, "USD", {"$undefined": true}]]],
+        ["basis view 67", [["1", 1, "USD", {"$undefined": true}]]],
+        ["basis view 102", [["-9999999999999991", 1, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a sum past 2^53 that does not balance #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 67", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 114", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 162", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 209", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 257", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 304", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 352", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 399", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 447", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 494", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 542", [["-1", 0, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 67", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 114", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 162", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 209", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 257", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 304", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 352", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 399", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 447", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 494", [["900000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 542", [["-1", 0, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a total cost of 19 digits with a negative quantity #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["-5", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 78", [["100000000000000000000", 2, "$", {"$undefined": true}]]],
+        ["basis view 19", [["-100000000000000000000", 2, "$", {"$undefined": true}]]],
+        ["basis view 78", [["100000000000000000000", 2, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for a total lot price #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a virtual cost #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for a virtual posting #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an astral character in a payee #0": {
+      "commodities": [["amount", []], ["basis", []]],
+      "postings": [["amount view 21", []], ["basis view 21", []]]
+    },
+    "commodity totals over views and columns > gives its saved results for an empty comment block at the end #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an empty fixated cost #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an empty fixated lot price #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an empty journal #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an invalid date #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an invalid lot date #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an orphan after a blank #0": {
+      "commodities": [["amount", []], ["basis", []]],
+      "postings": [["amount view 18", []], ["basis view 18", []]]
+    },
+    "commodity totals over views and columns > gives its saved results for an orphan line #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an unclosed comment block #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an unclosed lot date #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an unclosed lot note #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an unclosed lot price #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for an unmatched block end #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for lots and costs #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 15", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 86", [["10", 0, "ACME", ["$", "20", "1"]]]],
+        ["amount view 138", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 193", [["-60000", 2, "$", {"$undefined": true}]]],
+        ["basis view 15", [["20000", 2, "$", {"$undefined": true}]]],
+        ["basis view 86", [["20000", 2, "$", {"$undefined": true}]]],
+        ["basis view 138", [["20000", 2, "$", {"$undefined": true}]]],
+        ["basis view 193", [["-60000", 2, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for no final newline #0": {
+      "commodities": [["amount", ["$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 18", [["2000", 2, "$", {"$undefined": true}]]],
+        ["amount view 46", [["-2000", 2, "$", {"$undefined": true}]]],
+        ["basis view 18", [["2000", 2, "$", {"$undefined": true}]]],
+        ["basis view 46", [["-2000", 2, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > gives its saved results for packages/cli/fixtures/frontmatter/household.journal #0": "sha256:3354c586cfc407e493985ecec7df2014a7076e67c484b3d4d2591c27fdc71f42",
+    "commodity totals over views and columns > gives its saved results for packages/cli/fixtures/frontmatter/personal.journal #0": "sha256:d4620b5badbd6d566ecac2d024c0de37627258a1d441f60c6ce3f1129dbcee52",
+    "commodity totals over views and columns > gives its saved results for packages/cli/fixtures/prices/personal.journal #0": "sha256:c858c73797e9107c5aeb635a1bb6b585d154a6ed2e49a65e34ed79a2259b274c",
+    "commodity totals over views and columns > gives its saved results for packages/cli/fixtures/prices/prices.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/01-dates-and-status.journal #0": "sha256:32260221b5754b2ebcdf4d2fd17009101ce1dbe30d6340140059688f0afdffa2",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/02-codes-and-payees.journal #0": "sha256:88b04cb7af02fd4c1fd7370a1af616dbe38d0c6eb30ae6cbe81a4c86278e7d91",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/03-transaction-notes.journal #0": "sha256:e7014f74b3c95b9fa42cca99fad6d5752b78b38a7800affad69c1588d79a58ed",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/04-posting-notes.journal #0": "sha256:d167666a489114fd5f4fdfd70a71ff26fee53189e2edfc5865a0d155fdb2bc64",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal #0": "sha256:e4a0bf2c8e543370156cd6b321cc01001505bd0c51346b1188d4089f909c3f2a",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/06-elided-amounts.journal #0": "sha256:2bd6d05127afed0f4c325d4f2a853d7e40ec61e6acee73862ccc33f2f07b4057",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/07-prefix-symbol-amounts.journal #0": "sha256:bce24c1e364604c39af8e957a4f9587a9945a83a742f461582f16371e1c31efa",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/08-suffix-and-thousands.journal #0": "sha256:7749900d7a5c5b633003cb57b4fdb0afcae4170e80eb6947c733e5f009a2f04e",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/09-tabs.journal #0": "sha256:4da2a90dfa8af6e3d993a5fa332265374c548d0a7f1acb5d92c89d9ccdc3fe74",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/10-accounts-with-spaces.journal #0": "sha256:95fe1dddc53549cc041026cdae2be8bee6700a917c202f4da97a068995d55a70",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/11-directives.journal #0": "sha256:cbad26e4fb7143cb9c1aff6871e7c750cd885dc29fd9a66136b7d2d1a3dabccf",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/12-comment-lines.journal #0": "sha256:a4554884a4c0ebff1d8eb57e8078a792d83f0daebda9186aa2b0a2856abe3bcf",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/13-blank-lines.journal #0": "sha256:eaced5db3eecc77f56b32017e0b70007ff39020e20c80cf6eade2ebba4d19e85",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/14-no-final-newline.journal #0": "sha256:2ad71fb2dfc743cb3238bac3a10c9157e126fb87af2b3a78b010bc405de6b759",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal #0": "sha256:fc27dde889fa3b14e2dc243d5e0a9b8a7e0ed225e8f746f8bf676cbad4420fbb",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal #0": "sha256:36a36d4168440781c17ec2c9af4fb4b44cb20dde7b950214f7665dfb22c47d35",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/17-prefix-symbol-thousands.journal #0": "sha256:8c3198dbcb65534f1f261437e986be0b6d20300b3b6a1c1b15070aa0ec65b042",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/18-decimal-places.journal #0": "sha256:2fbc02d956aa60b0bc702a98605dcba441eaec15ac856e76ae17ca77d19b3f84",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal #0": "sha256:eb7016bb7f5415051979958a303c4d74c121bcaa496d990aceba7547ace902d3",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/20-empty-payee.journal #0": "sha256:6dd414d9ebac9757c91f9701c3cdf1767f3bf37a5829d80199cf5ac29da15901",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/21-zero-amounts.journal #0": "sha256:5f65edc845acffa3e9a915835c27f6acd4653ccbf134080c0f229600b96d27cc",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/22-balance-tree.journal #0": "sha256:f35891f39a88844d316f4d70bbd9a0056586b11dab9ee4f989b28bbec05eca77",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/22-quotes-and-backslashes.journal #0": "sha256:955338e669473d47a2a7e0ed09f92f76bcc93ea723b327a9000163a18a0a77c5",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/23-wide-characters.journal #0": "sha256:d4582f6b8bcbeed9171991d33497fef54af4f81f94931a7f191dc0227a25678d",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/24-bare-amounts.journal #0": "sha256:c19d8804ffe1150949d18c01008c05c1e314e23e2c828ff368fdc0b38207823d",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/26-comment-block.journal #0": "sha256:82ac980bef76fc787c82b18bd2d07685c275534f7a1e816d55b518cffbda126b",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/27-comment-block-argument.journal #0": "sha256:f6fda8d5eedcff10cff84f42d7df566a6831c7178e582a17b0e04532ec388e7f",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/28-comment-block-hides-transaction.journal #0": "sha256:dd4b9339130529fecd8c5594091f97f2c081444bbc90f5b9d5771cccc7b46014",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/29-comment-block-crlf.journal #0": "sha256:f08f2d64468439f09e6a91f28abdee037dd0f26385638f23d524d6d0db2b3815",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/30-test-block-hides-transaction.journal #0": "sha256:506c104e126ddeae8b483bdf53abac24221bb26f455876b34cc688dd438cff48",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/31-price-directives.journal #0": "sha256:750c7a0b353aa4371ea046f1022bbd9ecf4ce6c5187013e51c1961cb570163e3",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/32-price-directives-crlf.journal #0": "sha256:378a8fd152e315cb228c487083ba4ee35e8e6fe07a5e575477ea665bb0a4f235",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal #0": "sha256:f8f800780386f9bef44d3e397a1d0c4a338afc6c0b7e5396b70b4c9127011c26",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal #0": "sha256:88fd7a38d5c8c1e5648feab6b40e8c3c29939c9cc4e96a6121abb64d9a9f3c14",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal #0": "sha256:9bebc76c47d0efc810a27fee172cde3a1627baa4b4bd1f4265b25782a43ba1ff",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal #0": "sha256:cab871d3c3d243e347b5791543ce9dd4bdf92d487341187c0e906ab1f9caf8de",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal #0": "sha256:99fa8fe5325dadd97986fd00f7fc19b1ba8a0abb6ea2cc26120c7afa2c3a8bf3",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal #0": "sha256:43eef4006c8e5dbe44119f9a09cbbd37aea439084175c89eb45b7aae6673ff1a",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal #0": "sha256:6a992b2f2e67d43eca34ba9077f2f2c8de0ce7d4c4ec114dc1d4931798187fd6",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/40-commodity-format.journal #0": "sha256:7c4169539022e71599c4845ad7cd211b04887b8baaa679d6e626712b54ca454c",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/41-ledgerlib-comment-lines.journal #0": "sha256:350cbed1228fbde825258978f6f0d6ca20eb95fc00c9489dd01e3f48d4dd1dac",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/42-byte-order-mark-comment.journal #0": "sha256:d23c7da4dd8cb497b8acdcacffffe0680009bceb47f0d70a45fe07553dbefd40",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/43-periodic-transactions.journal #0": "sha256:df8a46d9c96fd4b3839c186ea214e28d050deff306d06af45de67bda602b671c",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/44-periodic-transactions-crlf.journal #0": "sha256:52344e5f7ca122960dd369ad75656ba323d62a6baa3bd31b218ae9818c82789a",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal #0": "sha256:4a91633419756c9272a45344e4d91f300f8e035aa9dde261ffd169bf182e4072",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/46-decimal-comma-three-decimals.journal #0": "sha256:52c27d006b0876bffec6a5dfdb0bb22eb62e57f528148ce52dfc805c4cbc648a",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/47-full-stop-tag.journal #0": "sha256:43d53cd667b30f28a82547bf9c7647d6d7008fbf3720887ff32ca1a44e725df3",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/accepted/48-decimal-comma-bare-amounts.journal #0": "sha256:1fa2c0a3b6b27a6d8733de66a25e647d6181a4367250499d33968e275cec2a7e",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/bad-date.journal #0": "sha256:42e4e139c4aa85c38ffc6b7a6d8755945a6f79f1929fed75e3fe69849e5b9240",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/byte-order-mark-one-word.journal #0": "sha256:ea3804025f4a0c3b11c44d2ad17dc59bcf3dc2d9ad5974e9e1c44d2ba25811ea",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-fixated-missing-price.journal #0": "sha256:55b8f2972c34ca28667888256f9d4e7dd3408a843bdd43581c42933dcaef9c3e",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-missing-price.journal #0": "sha256:4a375a3ff36cc1d13ca52c3118037eb5a27aa3bb9b43916e208236a7b7fb381a",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-missing-total.journal #0": "sha256:1b7e35998b9662921ff4497a323c9a8600489638e2fa2f1a7ae95f8f8388cbba",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-negative-total.journal #0": "sha256:cfd03023de1992dcf358dbb2ae2bc93110afb6d23a8a760b19d7036d6d1578de",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-twice.journal #0": "sha256:31b133fff8fc79c8848ab297f53ebf1216e1ba68156d720eb7ba2abae5c0336d",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/cost-without-commodity.journal #0": "sha256:1b7e35998b9662921ff4497a323c9a8600489638e2fa2f1a7ae95f8f8388cbba",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-after-amount.journal #0": "sha256:a22753e181a5d551d6d75bae76b025c5e87a123dc3cff70f77103798540ebff5",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-and-full-stop-tag.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-comma-group.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-full-stop-amount.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/decimal-comma-irregular-group.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/full-stop-tag-comma.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/garbage-line.journal #0": "sha256:99658cee1c5134e3ff51db33aef313134f231195cedf22b89aa9c71db04ef01f",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-annotation-after-cost.journal #0": "sha256:ee477d684110be930387579fb50ab01759dcda49952ea31f4badb297c9c16935",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-date-invalid.journal #0": "sha256:912f08d0e6ca257dd8ca3a18f5fe8ba95a574ed738a2f216a62a3611c8687765",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-fixated-cost-over-plain-price.journal #0": "sha256:0b4df058e2080e4cf2a1676d860d642c4c0821e06d6b858bc753c0ffb3de55fa",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-negative-price.journal #0": "sha256:b6c5fe9f7f6a8b9300863d2253507ed5ece8bd3c554a8eeabb4b92386dfd4578",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-note-unclosed.journal #0": "sha256:3444b7ba2e5dc8e573470d0f8e9c1c98c132225a32ce5ba87b4e116bf63fe0e5",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-empty.journal #0": "sha256:c734bfab70f023a09cb0b23f2547c8a4574abf8906d419059c48cf328fd662ab",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-fixated-empty.journal #0": "sha256:7820ed950ed4efad06f4112e56dc4a82cc7f2ecd0ed3efe93c6de3b3f08f61c1",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-in-own-commodity.journal #0": "sha256:c28345c2183c7077decb5a277fcf136c35625c23bc2ebe9703bdb0617e6c0c3d",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-twice.journal #0": "sha256:468c8ad9a4f9c9353fa3093bcbd157fefc9f6d610fdf011d9117f27667759d1b",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-price-unclosed.journal #0": "sha256:cfd03023de1992dcf358dbb2ae2bc93110afb6d23a8a760b19d7036d6d1578de",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-total-price.journal #0": "sha256:55b8f2972c34ca28667888256f9d4e7dd3408a843bdd43581c42933dcaef9c3e",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-value-expression.journal #0": "sha256:b6c5fe9f7f6a8b9300863d2253507ed5ece8bd3c554a8eeabb4b92386dfd4578",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/lot-virtual-cost.journal #0": "sha256:7820ed950ed4efad06f4112e56dc4a82cc7f2ecd0ed3efe93c6de3b3f08f61c1",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/one-bad-between-good.journal #0": "sha256:46e566dfdcbb13c0660067f9d4d85ba8aa142210c6b669dc87aa4621d5a3ae02",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/option-line.journal #0": "sha256:43f3f0eb3bb482a59474f5fdcbc7db322076db26ce5911b91e551a7036afeb1a",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/orphan-indented-line.journal #0": "sha256:5d96f05bccf2641cfd0856b3cbd9b66463ee87fd8ca5f6e1bd70a32e2a206beb",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/posting-with-assertion.journal #0": "sha256:28b09a29fc0790e82c17abe5a74f0be32c9d8bc20efa0addd090f9fca05837d4",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/posting-with-price.journal #0": "sha256:0336a19bbca964408be071ccf4c2b0d12ec60560e719ffbae3bc71bf4ab15ac2",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-bad-date.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-bare-keyword.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-expression.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-hour-out-of-range.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-indented-comment.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-missing-commodity.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-missing-price.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-time-without-seconds.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-trailing-text.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/price-word-after-p.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-adjacent-entries.journal #0": "sha256:33891247866eb96c6f51db72a778c98e556a2e9d55844b2bdee3123f5b0479a6",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-several-entries.journal #0": "sha256:531e0890269e843dae12a1879d373945fe6a806448622503f70d27a08d22b4db",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/recovery-two-errors-in-one-entry.journal #0": "sha256:4c72bbc947d55a1f704dc215c6917a197941c5181feb35ac2a625d50bddf09a5",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/undeclared-decimal-comma-grouped.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/core/fixtures/invalid/undeclared-decimal-comma.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-equivalent.journal #0": "sha256:5e09d74df24861ef02fe780483fca5858bca7dfa3b1f1f89d8476cdff0249b34",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-starting.journal #0": "sha256:b4bf5646d0200f4cd6060db50f0554a597857c43e3e9e0df621ccf9d9dc998f1",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-written.journal #0": "sha256:deb212e45d5efffc57db99d885a4481fe2f5144f6aff0aed25c211f45ba9e76d",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-equivalent.journal #0": "sha256:c94df5fbef8421884f6d9c27222201cd7204adcae429e21ab498b4326989bef5",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-written.journal #0": "sha256:59bbd67aeeb7722b692cc995939e38f7448f634700f29efe51b6110205110aea",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal #0": "sha256:eb4095704af5b4927dd4bdf9943e165de38fabb2e3a3575414d49cdcce708f7e",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/parts/declarations.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-after-include/main.journal #0": "sha256:cc564ad11286f4baaedf7cfb4b4cee475bd8f48b176be980f63c5288c3b2b33c",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-after-include/parts/a.journal #0": "sha256:82d8e5b9a9782c176ed88f7aa7f13c08c0d8bdb25570331ac3d819c4b4d93533",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-in-part/main.journal #0": "sha256:b84f8959ee33d39143aea9838a11cb24327a47c757b0466566dd50691c182c41",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-in-part/parts/a.journal #0": "sha256:2fab6da8a1d12e3a7458fdd65d62417090f7731e1f485709ce1096d927d6d4f1",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-root/main.journal #0": "sha256:73dcc21e45198bc0bb25d98e658c298c36ed4c0ddd14f293bd42a3ffc6fa83e0",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/decimal-comma-root/parts/a.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/main.journal #0": "sha256:8bc66410ed1be33898031283e11facf11a278cf8cc80a48bb693ed99d68c96b9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/parts/a.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/error-in-part/parts/sub/b.journal #0": "sha256:428938e9d21615600fe81404c821501b5888c465dcef23531d1d8cc928371dc8",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/folder/main.journal #0": "sha256:8bc66410ed1be33898031283e11facf11a278cf8cc80a48bb693ed99d68c96b9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/folder/parts/2024.journal #0": "sha256:8922d3119d16b7df8819cca53b0ad017eb4bf356fb33ac55c1bf5919556830c2",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/missing/main.journal #0": "sha256:8bc66410ed1be33898031283e11facf11a278cf8cc80a48bb693ed99d68c96b9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/main.journal #0": "sha256:8bc66410ed1be33898031283e11facf11a278cf8cc80a48bb693ed99d68c96b9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/a.journal #0": "sha256:8922d3119d16b7df8819cca53b0ad017eb4bf356fb33ac55c1bf5919556830c2",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/c.journal #0": "sha256:1f468d90823dd59fa0a82b8ff7c4d35b0bc836d4d422d5f5ab2c573351adad16",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/nesting/parts/sub/b.journal #0": "sha256:f537d631df9e41f7d8cb3f20b249f18d8a23f2a2884a931eaee671f2325a284d",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/order/main.journal #0": "sha256:98880175eefe648c5f02bc21fba33c6601412f3804e78d05282bbf454486004d",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/order/middle.journal #0": "sha256:8922d3119d16b7df8819cca53b0ad017eb4bf356fb33ac55c1bf5919556830c2",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/repeated/main.journal #0": "sha256:8bc66410ed1be33898031283e11facf11a278cf8cc80a48bb693ed99d68c96b9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/repeated/parts/monthly.journal #0": "sha256:57a08609531f0610751ae05d9307c6dcf0ca88d4e9f2c31701a0278c63e1d477",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/standard-input/main.journal #0": "sha256:8bc66410ed1be33898031283e11facf11a278cf8cc80a48bb693ed99d68c96b9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/standard-input/parts/2024.journal #0": "sha256:8922d3119d16b7df8819cca53b0ad017eb4bf356fb33ac55c1bf5919556830c2",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard-nothing/main.journal #0": "sha256:8bc66410ed1be33898031283e11facf11a278cf8cc80a48bb693ed99d68c96b9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard-nothing/parts/2024.journal #0": "sha256:8922d3119d16b7df8819cca53b0ad017eb4bf356fb33ac55c1bf5919556830c2",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/main.journal #0": "sha256:8bc66410ed1be33898031283e11facf11a278cf8cc80a48bb693ed99d68c96b9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-01.journal #0": "sha256:d291a7dee83c43e6a21dcb89e760090b0d1affb6d314da8ada040e44f8478bde",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-02.journal #0": "sha256:8922d3119d16b7df8819cca53b0ad017eb4bf356fb33ac55c1bf5919556830c2",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/wildcard/parts/2024-03.journal #0": "sha256:6e2b943dda0f08b3e9b181a69386b5a8fa086943fd303d891056f7e9e43cdc56",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/starting.journal #0": "sha256:b06388c88d09b3f27948ce9cdf81d133e2b6789a58af581e6b0d02789f649fa9",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/styled-starting.journal #0": "sha256:6cf9369568fd4d80525679013e2ea9526c3d565610da914d06dfabb6c8658480",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/styled-written.journal #0": "sha256:193dc6649bf5d3ddcf63a4aba5452f0ee93d6d59d27d77ca0739a9a17e182d7c",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/untagged-starting.journal #0": "sha256:19aaeaf22dc8cb663687f8711160c4ab1a3dfc743639cfc077843b50d3a0225d",
+    "commodity totals over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/untagged-written.journal #0": "sha256:db49ed59807d5b9752a154212cd49440315b6fa68d2e535f2c198a5940bef881",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-alias.journal #0": "sha256:8fa98209b5ec87df153417a42ee0323e15f9e16ddd0493b3dfe8ffbcf3743057",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-payee.journal #0": "sha256:e392eb3260dfcf6d1ea45d4ba75bc9a8b0651a9c5eaef7daf5e39b737d627b20",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/account-value.journal #0": "sha256:76954c04a60fed29f6650180c09211c5200541fdee4570446df96aebeb4f5413",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared-after-use.journal #0": "sha256:208b5c943a97b70233a73e8a793e1ef91422f975e66e4ef3cff1ab07b24f219b",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared-between-uses.journal #0": "sha256:e1de782e986b6a2fe772fec8057a6a533ac06c9133039cea6eb291199ed36c31",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/declared.journal #0": "sha256:8cc8653f1c23172ae1617005ab827b8093b3008548dc380110ee7151bac565e0",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/parent-declared.journal #0": "sha256:77e3c7e067c44c9226121d406537151c2c01222b9c1072c5ee147ea3919a9d0b",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/accounts/undeclared.journal #0": "sha256:208b5c943a97b70233a73e8a793e1ef91422f975e66e4ef3cff1ab07b24f219b",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/household.journal #0": "sha256:fe17090d7bfbf7f58115010a0b3ba2ada402b177ddeacd74ae615aaa8963f29a",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/member-a.journal #0": "sha256:de8b03bfff7b6e4a43c8a7f5161e5cdc5d73f55c77a9ed1b81df633a7ae4e4a7",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/aggregates/member-b.journal #0": "sha256:4e52ea0fc7a87dcaa2ad165112d3e4b7dcf126d6d033af4671582effec6f8e30",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/anchored.journal #0": "sha256:980683ffe0e314dbf8afde6b013a42e4976f24ea7738e93059ed53e9cb3490d7",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/bounded.journal #0": "sha256:78255d3c4579282f323ab04d9d1288b47938c3ea9cc8f2a0c3592cbe90c24cef",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/deeper-first.journal #0": "sha256:65d3754c1557255a485e4c2e2aea210700762e3415946c614ed05881b13a7086",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/dining-first.journal #0": "sha256:10afee41abefe3deae3ca037d25934ba72560a7d705f8dc3e52b858aa120971d",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/dining.journal #0": "sha256:10afee41abefe3deae3ca037d25934ba72560a7d705f8dc3e52b858aa120971d",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/halves.journal #0": "sha256:972f7625aa014d1cdb7ed720da937e00798530e202d0063f553ba4c43b7b598b",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/inactive.journal #0": "sha256:85837680fd47f0e0583f55fa4d92e4b73d3ed2d472b3749c6d1e9852efbd89d6",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/mid-month.journal #0": "sha256:03257ccc66f8363c683f54872ce1ae97cd66cc059d4790cdb9cb389e470f9821",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested-dining-first.journal #0": "sha256:bbfd3947819d3ce100ec0970f07f04d5920aca008341214e2ca4737b2ef14bcf",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested-fruit.journal #0": "sha256:73b99775ab74e03a391fb42b976c8c9420b16a79ea0edfc648369ac3e3ab68fe",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/nested.journal #0": "sha256:bbfd3947819d3ce100ec0970f07f04d5920aca008341214e2ca4737b2ef14bcf",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent-first.journal #0": "sha256:c4e670f69be4815ee3c421a16b4c86ddf1419659625db9464aa3e0d20ad9f343",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent-line.journal #0": "sha256:5ed92bb756de108e55b7a3aaa68567e0a7ec9688fda52e8cd1068a0df55cbc6a",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/parent.journal #0": "sha256:605159bc2c11a9f7bc22e13bbbc2e1132a6018f422db5a1d8e308ad82c26901d",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/plan.journal #0": "sha256:dd168e324dc71472db69a9968732b7dbcae6f3d9d632dbe6b78a3892517c1844",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/spans.journal #0": "sha256:4324438dc10ed5df1bf1fdd43a6287d7656f71f104e52b8f16ca978683bb5dfc",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/straddle.journal #0": "sha256:f1caa74d65a75f34c4e2b5ffd127db6173c0cdcf7985d59da759f1206f1174c6",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/budget/unplanned.journal #0": "sha256:3764940640078da999e09af11ee3a060376a1936088eba1c44656380ca4201e2",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-alias.journal #0": "sha256:988d91ce79c071aeaeb5436c4099592bd7d2403db0c4856c9598848db36b1dfe",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-default.journal #0": "sha256:d69bc6cca08f2fcdceabe56f700b9eac2b3c3c38b956c9cf80e4aca6d4c573db",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/commodity-value.journal #0": "sha256:f8f24683d4a05c700d9eec4b2712ed27a1429aeb5b0bcf561a0f1733fca4f855",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/decimal-comma-after-format.journal #0": "sha256:ba5029f1049f5a2c5130d3eb02524d1e1486480f32b1177736db1c2e44c87718",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/commodities/decimal-comma-full-stop-format.journal #0": "sha256:a7862e15a5bbadce0a34b4746f311698a6a7e7e588e4aa2b0c01dea803d6fa5c",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/empty-account-segments.journal #0": "sha256:4c7b96b916fc1925513f1606cac8ee74665bafdd1131f72b06d9094a79338f72",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal #0": "sha256:68352f147b852a83b5fddc6d07b24df48d30c40098a96fa249eaea7a515c5ac9",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal #0": "sha256:d8d057e2e058125f042ded886d0fd4ff466115bfc173c49d53a8b0503ece1eec",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal #0": "sha256:0641361b178d82e7ab490d7bded74a688a50ab035c0fd437e31292ec07bc4d8c",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/one-space-amount.journal #0": "sha256:c9cf848ad4161637509a2c6f087497bc7c4be100702c00c6b42369760b68fced",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/payee-spaces.journal #0": "sha256:20fc040c98a92f46550b5ccdd63540eda48f973e0fb708f128e1af6bb83e57d3",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal #0": "sha256:25e3bdbbe3a4be1981bee52ea73f77119f109e84ad7c5b4619ebb88bd4b684b1",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal #0": "sha256:3e0ada26d071d3880569839ce7fe7347065693f45b8ec1aad5fbc101be9e352c",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/compound-deposit.journal #0": "sha256:b659e93b881ca56b8738d6d9af12b2ff7ace327eca308afc8701dddbd0593117",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/savings-bond.journal #0": "sha256:73ba90cfe3960055de196c084ef2d1b02f2b41cff216c60ddafd8f99c9f6528e",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/term-deposit.journal #0": "sha256:936ef1b8d38db96a3089bacd482eba48c75f502cf00bf96392eeb5b7dc57e1b2",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal #0": "sha256:edbfe5a61ab54385ef2e810b7e01cf3517a45c673831059411c9d60dbc2591aa",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal #0": "sha256:f52929fd3d198e2c3e817062ecced4a83a02cbbdc98a4b0b6d19d791fbc5ad45",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal #0": "sha256:5c71e77f153b53fabff803010664ec0e5f5518a9d8f1c900871bf2ae4bcee3f8",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal #0": "sha256:48c63721e148955442ef83bd0a4ea95a8b5189a88f79b39b52d8e3c4f916cdba",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-currency-leg.journal #0": "sha256:b935f77220a68256a73f2550e8a012ce93e79bf43f18f401317f100de1cbe1dd",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal #0": "sha256:907984a0d0fac80175711d305073747e799c9f906d910ae1a25a522ff41ebe89",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal #0": "sha256:42db80fff88ce201663a6861875346248529a1a76dd15a6568299a700eea9fcd",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-stays.journal #0": "sha256:03a4e472cf718c223d857e5d5aec1dee9a0cb8aa28d12829ab483e703c9db8be",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal #0": "sha256:7005ac0e362dfaff63fe159c1c1c08231f73c638b669c130a20f37de7b636ffa",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal #0": "sha256:535075623dbb7656d2a2c4d4a08eff4e5d1d9cf5f1018497149cf22300fd52df",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal #0": "sha256:97d055efaa2273d941ea36c2b4a7572e98919ebde17275b9dda1fd52395356c7",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/household.journal #0": "sha256:584c22f507178f735d0339cccd71fb7ca26be0b587445d93dc65d6338c9803b3",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/member.journal #0": "sha256:7352746ecaa59f56262ba38f17f4dfb02fa59f6dabea764524fa4d5c091e961f",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/currencies.journal #0": "sha256:b2f00c7fd33e807d83badc89725c91deeee05205b9d1691469d0d7b1b6ce7914",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/declared.journal #0": "sha256:0078e872f5064750fd3c75d4e61905d7da618536f521c33a73dea871cbdde39e",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal #0": "sha256:272c4c5798604af135d8dcbff386692489a65f3b32614dd45e62d4039e25b1df",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/folded.journal #0": "sha256:d1c757f65a29beb10dfbe83238351824096c57655e4dd641834140ee40e709c6",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/spending.journal #0": "sha256:36a12d81957eab2ee8ea8e8e190dd3d7865dd96e0407270a16075fb865ef8be2",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/bare-amounts.journal #0": "sha256:7d76af3f7aae12e073d84329cc30ea8b4931968033db76b408f2afb43a8c18b3",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/exact-fractions-parent.journal #0": "sha256:c7ca0fcf2f214c9a6d47bac4661a56160ddf5b41bb692dae54ffb29e1be930b0",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/exact-fractions.journal #0": "sha256:9431953cd9e842ade282f0cf65d40c43ab0b27609e0433b528082555d4cdc878",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/holdings.journal #0": "sha256:d4a8846789fa6758f7c3e8c3ce611b5013af9702cfce38071b4d97461c03cc41",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/parent-rounds-apart.journal #0": "sha256:c4901837f2da15e89de392a854d67e097505bea1ebb7c1730fb9a497092cc18f",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-chain.journal #0": "sha256:4110d978dab879ebd82f801e6f191ada7d1c9339599f756cd2d02d7f09562a7f",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal-ties/market.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal-ties/personal.journal #0": "sha256:e6ceea31829d4a639d3b1998fc5291793cc12c3f6da5cd5c1d2041be45f0c2f6",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal/market.journal #0": "sha256:4f1bfec9ef27a85ddcb6c31f43a3227291bf0854d59cbef7b74111665c659791",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-journal/personal.journal #0": "sha256:5897bfce32e77eefdd7ef103f37b573fce0287ce667567f2d848f509a68f237a",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/price-only-commodity.journal #0": "sha256:a7b6c0b5c6503ce4b8b400bd2349cc6646b75f95ae6b26979529c7b254f91266",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/primary-commodities.journal #0": "sha256:221f6489d483d80342da80dd0a162a35e357f2bf896792711e87c3c8604b8e65",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/rounds-to-zero.journal #0": "sha256:ee4d0164ea0ed41410dec417eb9cd04d0b9dd5a6b3d50081cbfe98cad718233f",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/same-moment-prices.journal #0": "sha256:3008fb160c703c98c16f5cae3300f0fcd41c8bfbb7cd172587ec2bd4060d611a",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/prices/zero-price.journal #0": "sha256:7eaa177c3874f689a973d6568bad39f93382db6e978e00e2e40249b5a80458b9",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/colon-group-in-another-case.journal #0": "sha256:c289044fee589ab67d3ebc7ce5e5a185e86801efd8ddbf260877997a5f439ec8",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal #0": "sha256:fa605c3dbb3c22e3de6723645f7ad3ad1e95c40f45927a513667784fdf486ff2",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal #0": "sha256:f1f83f16a03b850574d742471246e087981a24fc968d9ede49f08eb84fd188c5",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal #0": "sha256:1c4fb129d32b812e2ebe9d3a89c0b04e101725db4d863811e9fe38587ba306de",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal #0": "sha256:217c4e364e2420b826bacc84c61bc747ea3ef98c7c6436802c62446cebc62ba8",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal #0": "sha256:4c4688d2196f9d199d11302c550e35cde3fda47d1e9070f427660559eb9d61ca",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal #0": "sha256:443f7a27704f9042f9781cb59595d97c4abddfe97632e81285b00c54252211e8",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal #0": "sha256:69b353ea13e2e584fb575a1d831d11a571757d7fd6a2a3dd8180c96555fd6144",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal #0": "sha256:f8a8dfe70addd2ea908807cb4497bfa8b047598f62b9607d4d5f0683c37c26ee",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal #0": "sha256:69b353ea13e2e584fb575a1d831d11a571757d7fd6a2a3dd8180c96555fd6144",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal #0": "sha256:049d714521c058a0da070003f4402145c29ac3be9e1c34c1dcc4349c302ba869",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal #0": "sha256:fa605c3dbb3c22e3de6723645f7ad3ad1e95c40f45927a513667784fdf486ff2",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-empty-quoted.journal #0": "sha256:bf958762e8662617396035a75e1da66f407f486dacfe79e520e38926d6beb835",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-posting.journal #0": "sha256:74f96ef57a67a2d7fe9c34035e108fd415fcb324fb2cda5f39bfd0f45cb8bce9",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal #0": "sha256:14c19ec3841cd255945a36e03b123c09b49fd66e2b1121521ac63cf50ed5872b",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal #0": "sha256:3e1406da5431e462fcbc42eb77964a93293f55eb7909692ebcb84c90560491ac",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/typed.journal #0": "sha256:7e9eb407c9b5eda59e987a127b678db18156b1ea655ec5e87adbcf0374fa9782",
+    "commodity totals over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal #0": "sha256:80d3db2a53c1a700f0758d67113af51f8993a2711db8376e454f2840102ca65a",
+    "commodity totals over views and columns > gives its saved results for text after a keyword #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for two costs #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for two prices in braces #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for two signs #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for unexpected text #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > gives its saved results for zero sums in two commodities with a zero amount past 2^53 elsewhere #0": {
+      "commodities": [["amount", ["USD", "ACME"]], ["basis", ["USD", "ACME"]]],
+      "postings": [
+        ["amount view 19", [["10000000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 69", [["-10000000000000000", 0, "USD", {"$undefined": true}]]],
+        ["amount view 119", [["0", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 150", []],
+        ["basis view 19", [["10000000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 69", [["-10000000000000000", 0, "USD", {"$undefined": true}]]],
+        ["basis view 119", [["0", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 150", []]
+      ]
+    },
+    "commodity totals over views and columns > measures a commodity at name index 0 #0": {
+      "commodities": [["amount", ["P"]], ["basis", ["P"]]],
+      "postings": [
+        ["amount view 41", [["10", 0, "P", {"$undefined": true}]]],
+        ["amount view 74", [["-10", 0, "P", {"$undefined": true}]]],
+        ["basis view 41", [["10", 0, "P", {"$undefined": true}]]],
+        ["basis view 74", [["-10", 0, "P", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a fixated cost on a quantity of more than 15 digits #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10000000000000000", 16, "ACME", ["$", "5", "1"]]]],
+        ["amount view 73", [["-10000000000000000", 16, "ACME", {"$undefined": true}]]],
+        ["basis view 19", [["50000000000000000", 16, "$", {"$undefined": true}]]],
+        ["basis view 73", [["-50000000000000000", 16, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a fixated cost on a zero of more than 15 digits has no fixation #0": {
+      "commodities": [["amount", ["ACME"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["0", 16, "ACME", {"$undefined": true}]]],
+        ["amount view 73", [["0", 16, "ACME", {"$undefined": true}]]],
+        ["basis view 19", [["0", 16, "$", {"$undefined": true}]]],
+        ["basis view 73", [["0", 16, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a fixated cost on a zero quantity has no fixation #0": {
+      "commodities": [["amount", ["ACME"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["0", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 56", [["0", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 19", [["0", 0, "$", {"$undefined": true}]]],
+        ["basis view 56", [["0", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a fixated lot price beside a fixated cost is fixated at the lot price #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["EUR"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "ACME", ["$", "20", "1"]]]],
+        ["amount view 68", [["-10", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 19", [["210", 0, "EUR", {"$undefined": true}]]],
+        ["basis view 68", [["-210", 0, "EUR", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a fixated lot price beside an unfixated cost is fixated at the lot price #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["EUR"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "ACME", ["$", "20", "1"]]]],
+        ["amount view 67", [["-10", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 19", [["210", 0, "EUR", {"$undefined": true}]]],
+        ["basis view 67", [["-210", 0, "EUR", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a fixated total cost #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "ACME", ["$", "5", "1"]]]],
+        ["amount view 59", [["-10", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 19", [["50", 0, "$", {"$undefined": true}]]],
+        ["basis view 59", [["-50", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a fixated unit cost #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "ACME", ["$", "21", "1"]]]],
+        ["amount view 58", [["-10", 0, "ACME", {"$undefined": true}]]],
+        ["basis view 19", [["210", 0, "$", {"$undefined": true}]]],
+        ["basis view 58", [["-210", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a lot price and a cost in one commodity weigh at the lot price #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 63", [["-200", 0, "$", {"$undefined": true}]]],
+        ["basis view 19", [["200", 0, "$", {"$undefined": true}]]],
+        ["basis view 63", [["-200", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a lot price with no cost weighs in the lot's commodity #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 57", [["-200", 0, "$", {"$undefined": true}]]],
+        ["basis view 19", [["200", 0, "$", {"$undefined": true}]]],
+        ["basis view 57", [["-200", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures a posting elided against a lot price with no cost is filled with nothing #0": {
+      "commodities": [["amount", ["ACME"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 57", []],
+        ["basis view 19", [["200", 0, "$", {"$undefined": true}]]],
+        ["basis view 57", []]
+      ]
+    },
+    "commodity totals over views and columns > measures a posting elided against zero sums is filled with nothing #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "USD", {"$undefined": true}]]],
+        ["amount view 54", [["-10", 0, "USD", {"$undefined": true}]]],
+        ["amount view 89", []],
+        ["basis view 19", [["10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 54", [["-10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 89", []]
+      ]
+    },
+    "commodity totals over views and columns > measures a posting with no lot price and no cost weighs its amount #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "USD", {"$undefined": true}]]],
+        ["amount view 54", [["-10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 54", [["-10", 0, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures an elided posting filled in a commodity no amount is written in #0": {
+      "commodities": [["amount", ["ACME", "$"]], ["basis", ["$"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "ACME", {"$undefined": true}]]],
+        ["amount view 56", [["-50", 0, "$", {"$undefined": true}]]],
+        ["basis view 19", [["50", 0, "$", {"$undefined": true}]]],
+        ["basis view 56", [["-50", 0, "$", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures an elided posting filled in balancing's order of sums #0": {
+      "commodities": [["amount", ["EUR", "USD"]], ["basis", ["EUR", "USD"]]],
+      "postings": [
+        [
+          "amount view 19",
+          [["-5", 0, "EUR", {"$undefined": true}], ["-10", 0, "USD", {"$undefined": true}]]
+        ],
+        ["amount view 38", [["5", 0, "EUR", {"$undefined": true}]]],
+        ["amount view 72", [["10", 0, "USD", {"$undefined": true}]]],
+        [
+          "basis view 19",
+          [["-5", 0, "EUR", {"$undefined": true}], ["-10", 0, "USD", {"$undefined": true}]]
+        ],
+        ["basis view 38", [["5", 0, "EUR", {"$undefined": true}]]],
+        ["basis view 72", [["10", 0, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures commodities in the order first met across transactions #0": {
+      "commodities": [["amount", ["USD", "ACME", "EUR"]], ["basis", ["USD", "EUR"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "USD", {"$undefined": true}]]],
+        ["amount view 54", [["-10", 0, "USD", {"$undefined": true}]]],
+        ["amount view 93", [["10", 0, "ACME", ["EUR", "5", "1"]]]],
+        ["amount view 134", [["-50", 0, "EUR", {"$undefined": true}]]],
+        ["amount view 170", [["1", 0, "USD", {"$undefined": true}]]],
+        ["amount view 203", [["-1", 0, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 54", [["-10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 93", [["50", 0, "EUR", {"$undefined": true}]]],
+        ["basis view 134", [["-50", 0, "EUR", {"$undefined": true}]]],
+        ["basis view 170", [["1", 0, "USD", {"$undefined": true}]]],
+        ["basis view 203", [["-1", 0, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures commodity-less amounts #0": {
+      "commodities": [["amount", ["", "USD"]], ["basis", ["", "USD"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "", {"$undefined": true}]]],
+        ["amount view 50", [["-10", 0, "", {"$undefined": true}]]],
+        ["amount view 96", [["10", 0, "USD", {"$undefined": true}]]],
+        ["amount view 131", [["-10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["10", 0, "", {"$undefined": true}]]],
+        ["basis view 50", [["-10", 0, "", {"$undefined": true}]]],
+        ["basis view 96", [["10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 131", [["-10", 0, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures each journal of a set from its own rows, whichever balancing service is asked #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["1000", 2, "USD", {"$undefined": true}]]],
+        ["amount view 50", [["-1000", 2, "USD", {"$undefined": true}]]],
+        ["basis view 19", [["1000", 2, "USD", {"$undefined": true}]]],
+        ["basis view 50", [["-1000", 2, "USD", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures each journal of a set from its own rows, whichever balancing service is asked #1": {
+      "commodities": [["amount", ["EUR"]], ["basis", ["EUR"]]],
+      "postings": [
+        ["amount view 19", [["2500", 2, "EUR", {"$undefined": true}]]],
+        ["amount view 50", [["-2500", 2, "EUR", {"$undefined": true}]]],
+        ["basis view 19", [["2500", 2, "EUR", {"$undefined": true}]]],
+        ["basis view 50", [["-2500", 2, "EUR", {"$undefined": true}]]]
+      ]
+    },
+    "commodity totals over views and columns > measures nothing for a fixated cost under an unfixated lot price, which the core refuses #0": {"commodities": [["amount", []], ["basis", []]], "postings": []},
+    "commodity totals over views and columns > measures two elided postings are filled with nothing #0": {
+      "commodities": [["amount", ["USD"]], ["basis", ["USD"]]],
+      "postings": [
+        ["amount view 19", [["10", 0, "USD", {"$undefined": true}]]],
+        ["amount view 54", []],
+        ["amount view 73", []],
+        ["basis view 19", [["10", 0, "USD", {"$undefined": true}]]],
+        ["basis view 54", []],
+        ["basis view 73", []]
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+; A five-year savings bond whose rate steps up each year, paying simple interest on 30/360 once a year.
+
+account Assets:Bank:Checking
+account Assets:Bonds:Savings
+    ; instrument: bond
+    ; maturity: 2031-01-01
+    ; rate: 2026-01-01 2.50%
+    ; rate: 2027-01-01 2.75%
+    ; rate: 2028-01-01 3.00%
+    ; day-count: 30/360
+    ; compounding: simple
+    ; payout: annual
+account Equity:Opening
+account Income:Interest
+
+commodity SGD
+
+2026-01-01 Opening balance
+    Assets:Bank:Checking          SGD 20,000.00
+    Equity:Opening
+
+2026-01-01 Buy savings bond
+    Assets:Bonds:Savings          SGD 5,000.00
+    Assets:Bank:Checking
+
+2027-01-01 Savings bond interest
+    Assets:Bank:Checking          SGD 125.00
+    Income:Interest

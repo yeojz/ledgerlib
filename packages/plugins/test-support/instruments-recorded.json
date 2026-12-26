@@ -1,0 +1,276 @@
+{
+  "term-deposit.journal": {
+    "diagnostics": [],
+    "placements": [
+      {
+        "account": "Assets:Deposits:Term",
+        "lot": [
+          "SGD",
+          "1000000",
+          2,
+          {
+            "year": 2026,
+            "month": 1,
+            "day": 15
+          }
+        ],
+        "acquiredBy": [494, 542],
+        "disposals": [[[648, 697], [494, 542], "-1000000"]]
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-04-15\n\nOpen\nMatures     Account               Kind     Started         Principal    Accrued          Value    At maturity     Earned\n2026-07-15  Assets:Deposits:Term  deposit  2026-01-15  SGD 10,000.00  SGD 86.30  SGD 10,086.30  SGD 10,173.56  SGD 86.30\n",
+      "Instruments as of 2026-07-15\n\nClosed\nClosed      Account               Kind     Started         Earned\n2026-07-15  Assets:Deposits:Term  deposit  2026-01-15  SGD 173.56\n",
+      "Instruments as of 2026-08-01\n\nClosed\nClosed      Account               Kind     Started         Earned\n2026-07-15  Assets:Deposits:Term  deposit  2026-01-15  SGD 173.56\n"
+    ],
+    "lots": "Open lots\n  No open lots.\n\nDisposals\nDate       Account                  Quantity Lot date         Proceeds          Basis           Gain\n2026-07-15 Assets:Deposits:Term SGD -10,000.00 2026-01-15        unknown        unknown        unknown\n\nRealised gain\n  No realised gain.\n  Left out: 1 disposal with an unknown gain.\n"
+  },
+  "compound-deposit.journal": {
+    "diagnostics": [],
+    "placements": [
+      {
+        "account": "Assets:Deposits:Compound",
+        "lot": [
+          "SGD",
+          "1000000",
+          2,
+          {
+            "year": 2026,
+            "month": 1,
+            "day": 1
+          }
+        ],
+        "acquiredBy": [481, 529],
+        "disposals": []
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-06-30\n\nOpen\nMatures     Account                   Kind     Started         Principal    Accrued          Value    At maturity     Earned\n2026-04-01  Assets:Deposits:Compound  deposit  2026-01-01  SGD 10,000.00  SGD 90.27  SGD 10,090.27  SGD 10,090.27  SGD 90.27\n",
+      "Instruments as of 2027-01-15\n\nOpen\nMatures     Account                   Kind     Started         Principal    Accrued          Value    At maturity     Earned\n2026-04-01  Assets:Deposits:Compound  deposit  2026-01-01  SGD 10,000.00  SGD 90.27  SGD 10,090.27  SGD 10,090.27  SGD 90.27\n"
+    ],
+    "lots": "Open lots\nAssets:Deposits:Compound  SGD\n  Lot date       Quantity          Lot price     Cost basis Note\n  2026-01-01 SGD 10,000.00               none        unknown\n\nDisposals\n  No disposals.\n\nRealised gain\n  No realised gain.\n"
+  },
+  "savings-bond.journal": {
+    "diagnostics": [],
+    "placements": [
+      {
+        "account": "Assets:Bonds:Savings",
+        "lot": [
+          "SGD",
+          "500000",
+          2,
+          {
+            "year": 2026,
+            "month": 1,
+            "day": 1
+          }
+        ],
+        "acquiredBy": [557, 604],
+        "disposals": []
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-06-30\n\nOpen\nMatures     Account               Kind  Started        Principal    Accrued         Value   At maturity     Earned\n2031-01-01  Assets:Bonds:Savings  bond  2026-01-01  SGD 5,000.00  SGD 62.15  SGD 5,062.15  SGD 5,150.00  SGD 62.15\n",
+      "Instruments as of 2027-06-30\n\nOpen\nMatures     Account               Kind  Started        Principal    Accrued         Value   At maturity      Earned\n2031-01-01  Assets:Bonds:Savings  bond  2026-01-01  SGD 5,000.00  SGD 68.37  SGD 5,068.37  SGD 5,150.00  SGD 193.37\n"
+    ],
+    "lots": "Open lots\nAssets:Bonds:Savings  SGD\n  Lot date       Quantity          Lot price     Cost basis Note\n  2026-01-01 SGD 5,000.00               none        unknown\n\nDisposals\n  No disposals.\n\nRealised gain\n  No realised gain.\n"
+  },
+  "treasury-bill.journal": {
+    "diagnostics": [],
+    "placements": [
+      {
+        "account": "Assets:Bills:Six",
+        "lot": [
+          "TBILLA",
+          "10",
+          0,
+          {
+            "year": 2026,
+            "month": 2,
+            "day": 1
+          }
+        ],
+        "acquiredBy": [456, 513],
+        "disposals": [[[572, 645], [456, 513], "-10"]]
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-03-01\n\nOpen\nMatures     Account           Kind  Started        Principal    Accrued         Value    At maturity     Earned\n2026-08-01  Assets:Bills:Six  bill  2026-02-01  SGD 9,800.00  SGD 30.94  SGD 9,830.94  SGD 10,000.00  SGD 30.94\n",
+      "Instruments as of 2026-08-01\n\nClosed\nClosed      Account           Kind  Started         Earned\n2026-08-01  Assets:Bills:Six  bill  2026-02-01  SGD 200.00\n"
+    ],
+    "lots": "Open lots\n  No open lots.\n\nDisposals\nDate       Account                  Quantity Lot date         Proceeds          Basis           Gain\n2026-08-01 Assets:Bills:Six       -10 TBILLA 2026-02-01  SGD 10,000.00   SGD 9,800.00     SGD 200.00\n\nRealised gain\n                                                                                          SGD 200.00\n"
+  },
+  "withdrawals closing one placement and several": {
+    "diagnostics": [],
+    "placements": [
+      {
+        "account": "Assets:Deposits:Term",
+        "lot": [
+          "SGD",
+          "100000",
+          2,
+          {
+            "year": 2026,
+            "month": 1,
+            "day": 15
+          }
+        ],
+        "acquiredBy": [180, 217],
+        "disposals": [
+          [[349, 385], [180, 217], "-40000"],
+          [[441, 479], [180, 217], "-60000"]
+        ]
+      },
+      {
+        "account": "Assets:Deposits:Term",
+        "lot": [
+          "SGD",
+          "200000",
+          2,
+          {
+            "year": 2026,
+            "month": 2,
+            "day": 15
+          }
+        ],
+        "acquiredBy": [263, 300],
+        "disposals": [[[441, 479], [263, 300], "-50000"]]
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-05-01\n\nOpen\nMatures     Account               Kind     Started        Principal    Accrued         Value   At maturity     Earned\n2026-07-15  Assets:Deposits:Term  deposit  2026-02-15  SGD 1,500.00  SGD 10.79  SGD 1,510.79  SGD 1,521.58  SGD 13.62\n\nClosed\nClosed      Account               Kind     Started       Earned\n2026-04-15  Assets:Deposits:Term  deposit  2026-01-15  SGD 7.44\n",
+      "Instruments as of 2026-07-15\n\nOpen\nMatures     Account               Kind     Started        Principal    Accrued         Value   At maturity     Earned\n2026-07-15  Assets:Deposits:Term  deposit  2026-02-15  SGD 1,500.00  SGD 21.58  SGD 1,521.58  SGD 1,521.58  SGD 24.40\n\nClosed\nClosed      Account               Kind     Started       Earned\n2026-04-15  Assets:Deposits:Term  deposit  2026-01-15  SGD 7.44\n"
+    ],
+    "lots": "Open lots\nAssets:Deposits:Term  SGD\n  Lot date       Quantity          Lot price     Cost basis Note\n  2026-02-15 SGD 1,500.00               none        unknown\n\nDisposals\nDate       Account                  Quantity Lot date         Proceeds          Basis           Gain\n2026-03-15 Assets:Deposits:Term  SGD -400.00 2026-01-15        unknown        unknown        unknown\n2026-04-15 Assets:Deposits:Term  SGD -600.00 2026-01-15        unknown        unknown        unknown\n2026-04-15 Assets:Deposits:Term  SGD -500.00 2026-02-15        unknown        unknown        unknown\n\nRealised gain\n  No realised gain.\n  Left out: 3 disposals with an unknown gain.\n"
+  },
+  "a placement after maturity": {
+    "diagnostics": [
+      {
+        "code": "instruments/placement-after-maturity",
+        "severity": "warning",
+        "span": [263, 300],
+        "message": "The SGD placed in \"Assets:Deposits:Term\" is dated 2026-08-01, after the account's maturity 2026-07-15, so it cannot earn anything. Date it on or before the maturity date, or place it in an account that matures later."
+      }
+    ],
+    "placements": [
+      {
+        "account": "Assets:Deposits:Term",
+        "lot": [
+          "SGD",
+          "100000",
+          2,
+          {
+            "year": 2026,
+            "month": 1,
+            "day": 15
+          }
+        ],
+        "acquiredBy": [180, 217],
+        "disposals": []
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-07-15\n\nOpen\nMatures     Account               Kind     Started        Principal    Accrued         Value   At maturity     Earned\n2026-07-15  Assets:Deposits:Term  deposit  2026-01-15  SGD 1,000.00  SGD 17.36  SGD 1,017.36  SGD 1,017.36  SGD 17.36\n"
+    ],
+    "lots": "Open lots\nAssets:Deposits:Term  SGD\n  Lot date       Quantity          Lot price     Cost basis Note\n  2026-01-15 SGD 1,000.00               none        unknown\n  2026-08-01 SGD 2,000.00               none        unknown\n\nDisposals\n  No disposals.\n\nRealised gain\n  No realised gain.\n"
+  },
+  "a placement before the first dated rate": {
+    "diagnostics": [
+      {
+        "code": "instruments/placement-before-rate",
+        "severity": "warning",
+        "span": [197, 234],
+        "message": "The SGD placed in \"Assets:Deposits:Term\" is dated 2026-01-15, before the first rate starts on 2026-03-01, so no rate applies to it. Add a rate that starts on or before 2026-01-15, or write the rate without a date."
+      }
+    ],
+    "placements": [
+      {
+        "account": "Assets:Deposits:Term",
+        "lot": [
+          "SGD",
+          "50000",
+          2,
+          {
+            "year": 2026,
+            "month": 3,
+            "day": 15
+          }
+        ],
+        "acquiredBy": [275, 310],
+        "disposals": []
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-07-15\n\nOpen\nMatures     Account               Kind     Started      Principal   Accrued       Value  At maturity    Earned\n2026-07-15  Assets:Deposits:Term  deposit  2026-03-15  SGD 500.00  SGD 3.34  SGD 503.34   SGD 503.34  SGD 3.34\n"
+    ],
+    "lots": "Open lots\nAssets:Deposits:Term  SGD\n  Lot date       Quantity          Lot price     Cost basis Note\n  2026-01-15 SGD 1,000.00               none        unknown\n  2026-03-15   SGD 500.00               none        unknown\n\nDisposals\n  No disposals.\n\nRealised gain\n  No realised gain.\n"
+  },
+  "bills without a cost in the face commodity": {
+    "diagnostics": [
+      {
+        "code": "instruments/bill-without-cost",
+        "severity": "warning",
+        "span": [152, 182],
+        "message": "The TBILLA placed in \"Assets:Bills:Six\" on 2026-02-01 has no cost in SGD, so its discount cannot be worked out. Write the price paid in SGD, such as @ SGD 980.00."
+      },
+      {
+        "code": "instruments/bill-without-cost",
+        "severity": "warning",
+        "span": [236, 278],
+        "message": "The TBILLA placed in \"Assets:Bills:Six\" on 2026-02-02 has no cost in SGD, so its discount cannot be worked out. Write the price paid in SGD, such as @ SGD 980.00."
+      }
+    ],
+    "placements": [
+      {
+        "account": "Assets:Bills:Six",
+        "lot": [
+          "TBILLA",
+          "10",
+          0,
+          {
+            "year": 2026,
+            "month": 2,
+            "day": 3
+          }
+        ],
+        "acquiredBy": [340, 383],
+        "disposals": []
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-08-01\n\nOpen\nMatures     Account           Kind  Started     Principal  Accrued     Value  At maturity  Earned\n2026-08-01  Assets:Bills:Six  bill  2026-02-03    SGD9800   SGD200  SGD10000     SGD10000  SGD200\n"
+    ],
+    "lots": "Open lots\nAssets:Bills:Six  TBILLA\n  Lot date       Quantity          Lot price     Cost basis Note\n  2026-02-01     6 TBILLA               none        unknown\n  2026-02-02    10 TBILLA              USD98         USD980\n  2026-02-03    10 TBILLA             SGD980        SGD9800\n\nDisposals\nDate       Account                  Quantity Lot date         Proceeds          Basis           Gain\n2026-03-03 Assets:Bills:Six        -4 TBILLA 2026-02-01        SGD3960        unknown        unknown\n\nRealised gain\n  No realised gain.\n  Left out: 1 disposal with an unknown gain.\n"
+  },
+  "an overdrawn deposit": {
+    "diagnostics": [
+      {
+        "code": "instruments/overdrawn",
+        "severity": "warning",
+        "span": [270, 308],
+        "message": "A withdrawal took more SGD out of \"Assets:Deposits:Term\" than the account held. Withdraw no more than the account holds, or place the missing amount in it first."
+      }
+    ],
+    "placements": [
+      {
+        "account": "Assets:Deposits:Term",
+        "lot": [
+          "SGD",
+          "100000",
+          2,
+          {
+            "year": 2026,
+            "month": 1,
+            "day": 15
+          }
+        ],
+        "acquiredBy": [180, 217],
+        "disposals": [[[270, 308], [180, 217], "-100000"]]
+      }
+    ],
+    "reports": [
+      "Instruments as of 2026-07-15\n\nClosed\nClosed      Account               Kind     Started       Earned\n2026-02-15  Assets:Deposits:Term  deposit  2026-01-15  SGD 2.97\n"
+    ],
+    "lots": "Open lots\nAssets:Deposits:Term  SGD\n  Lot date       Quantity          Lot price     Cost basis Note\n  2026-02-15  SGD -500.00               none        unknown\n\nDisposals\nDate       Account                  Quantity Lot date         Proceeds          Basis           Gain\n2026-02-15 Assets:Deposits:Term SGD -1,000.00 2026-01-15        unknown        unknown        unknown\n\nRealised gain\n  No realised gain.\n  Left out: 1 disposal with an unknown gain.\n"
+  }
+}

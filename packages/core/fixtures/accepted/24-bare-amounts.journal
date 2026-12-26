@@ -1,0 +1,22 @@
+2024-06-01 Corner shop
+    Expenses:Food                   12
+    Expenses:Drinks                3.5
+    Assets:Cash
+
+2024-06-02 Bakery
+    Expenses:Food                 4.50
+    Assets:Cash                  -4.50
+
+2024-06-03 Market
+    Expenses:Food             1,000.25
+    Assets:Cash
+
+2024-06-04 Scale
+    Expenses:Food          0.123456789
+    Assets:Cash         -0.123456789
+
+2024-06-05 Kiosk
+    Expenses:Drinks               2.00
+    Expenses:Drinks           1.50 EUR
+    Assets:Cash                     -2
+    Assets:Cash

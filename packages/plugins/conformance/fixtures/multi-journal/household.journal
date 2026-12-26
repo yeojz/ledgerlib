@@ -1,0 +1,44 @@
+; Household journal, named "household", funded by personal contributions
+
+commodity SGD
+    format 1,000.00 SGD
+
+account Assets:Bank:Checking
+account Equity:Contributions:Personal
+    ; journal: personal
+account Expenses:Groceries
+account Expenses:Utilities
+
+2026-01-10 * Contribution received
+    Assets:Bank:Checking             500.00 SGD
+    Equity:Contributions:Personal   -500.00 SGD
+
+2026-01-20 * Weekly shop, household only
+    Expenses:Groceries               120.00 SGD
+    Assets:Bank:Checking
+
+2026-02-10 * Contribution received, amount elided
+    Assets:Bank:Checking             500.00 SGD
+    Equity:Contributions:Personal
+
+2026-02-20 * Electricity, household only
+    Expenses:Utilities                80.00 SGD
+    Assets:Bank:Checking
+
+2026-03-10 * Contribution received
+    Assets:Bank:Checking             300.00 SGD
+    Equity:Contributions:Personal   -300.00 SGD
+
+2026-04-01 * Second top-up received
+    Assets:Bank:Checking             200.00 SGD
+    Equity:Contributions:Personal   -200.00 SGD
+        ; link: top-up-second
+
+2026-04-01 * First top-up received
+    Assets:Bank:Checking             200.00 SGD
+    Equity:Contributions:Personal   -200.00 SGD
+        ; link: top-up-first
+
+2026-05-10 * Savings contribution received
+    Assets:Bank:Checking             250.00 SGD
+    Equity:Contributions:Personal   -250.00 SGD

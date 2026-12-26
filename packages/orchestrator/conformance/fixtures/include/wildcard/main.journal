@@ -1,0 +1,5 @@
+2024-01-02 Opening
+    Assets:Bank:Checking  1000.00 SGD
+    Equity:Opening
+
+include parts/2024-*.journal

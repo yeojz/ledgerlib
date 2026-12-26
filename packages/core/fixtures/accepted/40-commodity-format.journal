@@ -1,0 +1,27 @@
+; A format line declares how a commodity prints, rounding amounts written with more places.
+commodity EUR
+    format EUR 1,000.00
+
+commodity ACME
+    format 1000 ACME
+
+2024-01-01 * Opening
+    Assets:Bank:Checking    1234.5678 EUR
+    Assets:Broker           2,000.4 ACME
+    Equity:Opening
+
+2024-01-02 * Amounts after a format do not change it
+    Assets:Bank:Checking    10.123 EUR
+    Equity:Opening
+
+2024-01-03 * Gold
+    Assets:Vault    1.5 GLD
+    Equity:Opening
+
+; Written after an amount, a format merges with what came before it.
+commodity GLD
+    format 1,000.000 GLD
+
+2024-01-04 * More gold
+    Assets:Vault    GLD 1000
+    Equity:Opening

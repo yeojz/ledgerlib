@@ -1,0 +1,9 @@
+#ledgerlib config decimal-mark full-stop
+
+2024-01-01 Opening balance
+    Assets:Bank:Checking    1,000.00 USD
+    Equity:Opening
+
+2024-01-02 Grocer
+    Expenses:Food    12.50 USD
+    Assets:Bank:Checking

@@ -1,0 +1,15 @@
+2024-06-01 Opening cash
+    Assets:Cash                    $100.00
+    Equity:Opening
+
+2024-06-02 Coffee
+    Expenses:Dining                 $2.50
+    Assets:Cash                    $-2.50
+
+2024-06-03 Taxi
+    Expenses:Transport             $14.00
+    Assets:Cash                   -$14.00
+
+2024-06-04 Coffee again
+    Expenses:Dining                 $-2.50
+    Assets:Cash

@@ -1,0 +1,16 @@
+#ledgerlib option format indent 2
+#ledgerlib option format amount-column 40
+
+tag UUID
+
+commodity USD
+    format 1,000.00 USD
+
+account Assets:Bank:Checking
+account Expenses:Food
+account Income:Salary
+
+2026-01-15 Example Employer
+  ; UUID: 00000000-0000-4000-8000-0000000000a1
+  Assets:Bank:Checking      3,000.00 USD
+  Income:Salary

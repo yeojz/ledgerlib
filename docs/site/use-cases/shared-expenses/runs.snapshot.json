@@ -1,0 +1,378 @@
+{
+  "runs": [
+    {
+      "id": "who-owes",
+      "command": "ledgerlib balance shared.journal ^Assets:Receivable ^Liabilities:Payable",
+      "status": 0,
+      "stdout": [
+        "             $540.00  Assets:Receivable:Room3",
+        "             $-20.00  Liabilities:Payable:Room3",
+        "--------------------",
+        "             $520.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "shared.journal",
+          "from": 19,
+          "to": 23
+        },
+        {
+          "file": "shared.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "shared.journal",
+          "from": 30,
+          "to": 34
+        },
+        {
+          "file": "shared.journal",
+          "from": 36,
+          "to": 39
+        },
+        {
+          "file": "shared.journal",
+          "from": 41,
+          "to": 44
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 19,
+              "to": 23
+            },
+            {
+              "file": "shared.journal",
+              "from": 30,
+              "to": 34
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 36,
+              "to": 39
+            }
+          ]
+        }
+      ],
+      "decoration": [3, 4]
+    },
+    {
+      "id": "room-2",
+      "command": "ledgerlib register shared.journal Room2",
+      "status": 0,
+      "stdout": [
+        "2024-03-02 Landlord             Asset:Receivable:Room2      $500.00      $500.00",
+        "2024-03-08 Power company        Liabilit:Payable:Room2      $-30.00      $470.00",
+        "2024-03-15 Grocery store        Asset:Receivable:Room2       $40.00      $510.00",
+        "2024-03-31 Room 2 settles up    Liabilit:Payable:Room2       $30.00      $540.00",
+        "                                Asset:Receivable:Room2     $-540.00            0",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "shared.journal",
+          "from": 19,
+          "to": 23
+        },
+        {
+          "file": "shared.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "shared.journal",
+          "from": 30,
+          "to": 34
+        },
+        {
+          "file": "shared.journal",
+          "from": 41,
+          "to": 44
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 19,
+              "to": 23
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 25,
+              "to": 28
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 30,
+              "to": 34
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 41,
+              "to": 44
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 41,
+              "to": 44
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "my-share",
+      "command": "ledgerlib balance shared.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "             $590.00  Expenses",
+        "              $40.00    Groceries",
+        "              $20.00    Internet",
+        "             $500.00    Rent",
+        "              $30.00    Utilities",
+        "--------------------",
+        "             $590.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "shared.journal",
+          "from": 19,
+          "to": 23
+        },
+        {
+          "file": "shared.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "shared.journal",
+          "from": 30,
+          "to": 34
+        },
+        {
+          "file": "shared.journal",
+          "from": 36,
+          "to": 39
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 19,
+              "to": 23
+            },
+            {
+              "file": "shared.journal",
+              "from": 25,
+              "to": 28
+            },
+            {
+              "file": "shared.journal",
+              "from": 30,
+              "to": 34
+            },
+            {
+              "file": "shared.journal",
+              "from": 36,
+              "to": 39
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 30,
+              "to": 34
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 36,
+              "to": 39
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 19,
+              "to": 23
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 25,
+              "to": 28
+            }
+          ]
+        }
+      ],
+      "decoration": [6, 7]
+    },
+    {
+      "id": "settlement",
+      "command": "ledgerlib print shared.journal @settles",
+      "status": 0,
+      "stdout": [
+        "2024-03-31 * Room 2 settles up",
+        "    Assets:Bank:Checking             $510.00",
+        "    Liabilities:Payable:Room2         $30.00",
+        "    Assets:Receivable:Room2",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "shared.journal",
+          "from": 41,
+          "to": 44
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "shared.journal",
+              "from": 41,
+              "to": 44
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "virtual",
+      "command": "ledgerlib balance virtual.journal",
+      "status": 1,
+      "stdout": [],
+      "stderr": [
+        "virtual.journal:9:5: error: Virtual postings and posting state are not supported [syntax/unsupported]",
+        "virtual.journal:10:5: error: Virtual postings and posting state are not supported [syntax/unsupported]",
+        ""
+      ],
+      "lines": [
+        {
+          "file": "virtual.journal",
+          "from": 6,
+          "to": 10
+        }
+      ],
+      "rows": [],
+      "decoration": []
+    },
+    {
+      "id": "uneven",
+      "command": "ledgerlib balance uneven.journal",
+      "status": 1,
+      "stdout": [],
+      "stderr": [
+        "uneven.journal:6:1: error: The postings do not add up to zero; they are off by $-100.00. Change an amount, or leave one posting without an amount so it takes up the difference. [balancing/unbalanced]",
+        ""
+      ],
+      "lines": [
+        {
+          "file": "uneven.journal",
+          "from": 6,
+          "to": 10
+        }
+      ],
+      "rows": [],
+      "decoration": []
+    }
+  ]
+}

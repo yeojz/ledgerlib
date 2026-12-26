@@ -1,0 +1,5 @@
+2024-03-01 Example Cafe
+    Expenses:Food  15.00 SGD
+    Assets:Bank:Checking
+
+include ../c.journal

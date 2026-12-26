@@ -1,0 +1,5 @@
+2024-02-01 Example Grocer
+    Expenses:Food  20.00 SGD
+    Assets:Bank:Checking
+
+include sub/b.journal

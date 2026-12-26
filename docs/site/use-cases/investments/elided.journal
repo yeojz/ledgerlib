@@ -1,0 +1,9 @@
+account Assets:Bank:Checking
+account Assets:Brokerage
+
+commodity USD
+commodity ACME
+
+2024-01-10 * Buy ACME
+    Assets:Brokerage      10 ACME {USD 100.00} [2024-01-10]
+    Assets:Bank:Checking

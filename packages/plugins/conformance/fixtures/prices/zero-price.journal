@@ -1,0 +1,8 @@
+; A price of zero values the whole holding at nothing, so the account disappears from the report.
+P 2024-01-10 ACME $20.00
+P 2024-01-20 ACME $0.00
+
+2024-01-05 Opening balances
+    Assets:Brokerage               10 ACME
+    Assets:Bank:Checking          $500.00
+    Equity:Opening

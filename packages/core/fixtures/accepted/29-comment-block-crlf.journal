@@ -1,0 +1,7 @@
+comment ledgerlib
+{ "plugins": { "balancing": {} } }
+end comment
+
+2024-10-01 Groceries
+    Expenses:Food            25.00 SGD
+    Assets:Bank:Checking

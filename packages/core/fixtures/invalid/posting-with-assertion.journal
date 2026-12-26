@@ -1,0 +1,11 @@
+2024-03-01 Good before
+    Expenses:Groceries              10.00 EUR
+    Assets:Bank:Savings
+
+2024-03-02 Balance check
+    Assets:Bank:Savings               0.00 EUR = -10.00 EUR
+    Equity:Adjustments
+
+2024-03-03 Good after
+    Expenses:Groceries              12.00 EUR
+    Assets:Bank:Savings

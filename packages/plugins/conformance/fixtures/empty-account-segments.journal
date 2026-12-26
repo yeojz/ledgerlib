@@ -1,0 +1,37 @@
+; Empty account segments: leading, middle, trailing, and accounts made only of colons
+2024-04-01 * Doubled colon
+    Assets::Savings                 10.00 USD
+    Equity:Opening
+
+2024-04-02 * Single colon
+    Assets:Savings                   5.00 USD
+    Equity:Opening
+
+2024-04-03 * Leading colon
+    :Float                           3.00 USD
+    Equity:Opening
+
+2024-04-04 * Trailing colon
+    Reserve:                         2.00 USD
+    Equity:Opening
+
+2024-04-05 * Three colons
+    Assets:::Spare                   1.00 USD
+    Equity:Opening
+
+2024-04-06 * Two trailing colons
+    Holding::                        4.00 USD
+    Equity:Opening
+
+2024-04-07 * Two leading colons
+    ::Petty                          6.00 USD
+    Equity:Opening
+
+2024-04-08 * Colons only
+    :                                7.00 USD
+    ::                               8.00 USD
+    Equity:Opening
+
+2024-04-09 * Long name with empty segments
+    Liabilities:::CreditCardAccounts    9.00 USD
+    Equity:Opening

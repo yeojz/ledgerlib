@@ -1,0 +1,9 @@
+2024-03-01 Good before
+    Expenses:Groceries              10.00 USD
+    Assets:Bank:Savings
+
+-not an entry
+
+2024-03-03 Good after
+    Expenses:Groceries              12.00 USD
+    Assets:Bank:Savings

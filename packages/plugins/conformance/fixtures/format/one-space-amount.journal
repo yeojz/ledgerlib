@@ -1,0 +1,11 @@
+#ledgerlib option format amount-column 40
+
+; A posting whose amount sits one space after its account, which ledger reads as part of the account name.
+
+2024-01-04 Lunch
+    Expenses:Food 12.00 USD   12.00 USD
+    Assets:Bank:Checking
+
+2024-01-05 Dinner
+    Assets:Bank:Checking  -30.00 USD
+    Expenses:Food 30.00 USD

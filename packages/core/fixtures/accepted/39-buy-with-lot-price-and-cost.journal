@@ -1,0 +1,9 @@
+; A lot price and a cost on one posting: the lot price in the cost's commodity is what the posting weighs.
+
+2024-01-10 Buy ACME at a lot price and a cost
+    Assets:Brokerage              10 ACME {USD 20.00} @ USD 21.00
+    Assets:Cash                   USD -200.00
+
+2024-01-11 Buy ACME at a lot price and a total cost
+    Assets:Brokerage              10 ACME {USD 20.00} @@ USD 210.00
+    Assets:Cash                   USD -200.00

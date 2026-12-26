@@ -1,0 +1,23 @@
+account Assets:Bank:Savings
+    note Everyday savings account at the bank
+
+account Expenses:Groceries
+    note Supermarkets and grocers
+
+account Income:Salary
+
+commodity EUR
+    note Euros
+    format 1,000.00 EUR
+
+commodity $
+    note Dollars written with a symbol
+    format $1,000.00
+
+2024-10-01 Salary
+    Assets:Bank:Savings           3,000.00 EUR
+    Income:Salary
+
+2024-10-02 Grocery Store
+    Expenses:Groceries              $25.00
+    Assets:Bank:Savings            -$25.00

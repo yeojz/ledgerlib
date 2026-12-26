@@ -1,0 +1,8 @@
+2024-03-10 Supermarket
+    Expenses:Groceries              65.00 EUR  ; fruit and vegetables
+    ; weekend market prices
+    Assets:Bank:Savings                          ; paid by card
+
+2024-03-11 Pharmacy
+    Expenses:Health                 25.00 EUR ; vitamins
+    Assets:Bank:Savings             -25.00 EUR ; same amount, explicit

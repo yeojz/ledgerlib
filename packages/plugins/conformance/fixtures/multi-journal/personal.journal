@@ -1,0 +1,50 @@
+; Personal journal, named "personal", that contributes to a shared household
+
+commodity SGD
+    format 1,000.00 SGD
+
+account Assets:Bank:Checking
+account Assets:Shared:Household
+    ; journal: household
+account Assets:Shared:Household:Savings
+account Expenses:Dining
+account Expenses:Groceries
+account Income:Salary
+
+2026-01-05 * Salary
+    Assets:Bank:Checking           3,000.00 SGD
+    Income:Salary
+
+2026-01-10 * Monthly household contribution
+    Assets:Shared:Household          500.00 SGD
+    Assets:Bank:Checking            -500.00 SGD
+
+2026-01-18 * Lunch out
+    Expenses:Dining                   40.00 SGD
+    Assets:Bank:Checking
+
+2026-02-10 * Monthly household contribution
+    Assets:Shared:Household          500.00 SGD
+    Assets:Bank:Checking            -500.00 SGD
+
+2026-03-10 * Monthly household contribution, amount elided
+    Assets:Shared:Household
+    Assets:Bank:Checking            -300.00 SGD
+
+2026-03-22 * Corner shop
+    Expenses:Groceries                60.00 SGD
+    Assets:Bank:Checking
+
+2026-04-01 * First top-up
+    Assets:Shared:Household          200.00 SGD
+        ; link: top-up-first
+    Assets:Bank:Checking
+
+2026-04-01 * Second top-up
+    Assets:Shared:Household          200.00 SGD
+        ; link: top-up-second
+    Assets:Bank:Checking
+
+2026-05-10 * Savings contribution to a sub-account
+    Assets:Shared:Household:Savings  250.00 SGD
+    Assets:Bank:Checking

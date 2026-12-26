@@ -1,0 +1,6 @@
+P 2024-01-15 ACME $20.00
+P 2024-01-16 10:00:00 ACME $21.00 ; crlf note
+
+2024-01-17 Buy shares
+    Assets:Brokerage              10 ACME
+    Equity:Opening

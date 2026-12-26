@@ -1,0 +1,38 @@
+{
+  "name": "@ledgerlib/cli",
+  "version": "0.0.0",
+  "description": "Command-line tools for ledger-compatible journals",
+  "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/yeojz/ledgerlib/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeojz/ledgerlib.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "ledgerlib": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.d.ts.map",
+    "NOTICE"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/bundle-package.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ledgerlib/core": "workspace:*",
+    "@ledgerlib/fs-node": "workspace:*",
+    "@ledgerlib/orchestrator": "workspace:*",
+    "@ledgerlib/plugins": "workspace:*",
+    "@ledgerlib/store": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24.3"
+  }
+}

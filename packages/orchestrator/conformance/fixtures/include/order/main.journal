@@ -1,0 +1,9 @@
+2024-01-02 Opening
+    Assets:Bank:Checking  1000.00 SGD
+    Equity:Opening
+
+include middle.journal
+
+2024-01-03 Example Landlord
+    Expenses:Rent  500.00 SGD
+    Assets:Bank:Checking

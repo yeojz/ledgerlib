@@ -1,0 +1,20 @@
+; The household's journal, named "household", which declares no reference to any member
+
+commodity USD
+    format 1,000.00 USD
+
+account Assets:Pool:Cash
+account Equity:Contributions:Members
+account Expenses:Utilities
+
+2026-01-10 * Contribution received
+    Assets:Pool:Cash                 500.00 USD
+    Equity:Contributions:Members
+
+2026-01-25 * Electricity
+    Expenses:Utilities               120.00 USD
+    Assets:Pool:Cash
+
+2026-02-10 * Contribution received
+    Assets:Pool:Cash                 500.00 USD
+    Equity:Contributions:Members

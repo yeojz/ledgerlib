@@ -1,0 +1,36 @@
+2023-12-28 Example Grocer
+    Expenses:Food:Groceries        USD 25.00
+    Assets:Bank:Checking
+
+2024-01-05 Example Grocer
+    Expenses:Food:Groceries        USD 50.00
+    Assets:Bank:Checking
+
+2024-01-20 Example Cafe
+    Expenses:Food:Dining           USD 20.00
+    Assets:Bank:Checking
+
+2024-02-03 Example Grocer
+    Expenses:Food:Groceries        USD 40.00
+    Assets:Bank:Checking
+
+2024-02-15 Example Employer
+    Assets:Bank:Checking           USD 1000.00
+    Income:Salary
+
+2024-01-25 Example Rail
+    Expenses:Transport             USD 15.00
+    Assets:Bank:Checking
+
+2024-03-31 Example Rail
+    Expenses:Transport             USD 30.00
+    Assets:Bank:Checking
+
+2024-04-01 Example Grocer
+    Expenses:Food:Groceries        USD 60.00
+    Expenses:Food:Dining           USD 10.00
+    Assets:Bank:Checking
+
+2024-07-04 Example Cafe
+    Expenses:Food:Dining           USD 12.50
+    Assets:Cash

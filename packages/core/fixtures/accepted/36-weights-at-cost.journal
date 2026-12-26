@@ -1,0 +1,21 @@
+; A cost sets what a posting weighs, so the transaction balances in the cost's commodity.
+
+2024-01-10 Buy ACME at a unit cost
+    Assets:Brokerage              10 ACME @ USD 20.00
+    Assets:Cash                   USD -200.00
+
+2024-01-11 Buy ACME for a total cost
+    Assets:Brokerage              5 ACME @@ USD 110.00
+    Assets:Cash                   USD -110.00
+
+2024-01-12 Buy BETA and leave the payment to ledger
+    Assets:Brokerage              4 BETA @ EUR 12.50
+    Assets:Cash:EUR
+
+2024-01-13 Buy BETA at a unit cost with decimals
+    Assets:Brokerage              3 BETA @ EUR 12.25
+    Assets:Cash:EUR               EUR -36.75
+
+2024-01-14 Buy BETA with the cost written first in a total
+    Assets:Brokerage              2 BETA @@ EUR 25.00
+    Assets:Cash:EUR               EUR -25.00

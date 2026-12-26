@@ -1,0 +1,761 @@
+{
+  "runs": [
+    {
+      "id": "against-plan",
+      "command": "ledgerlib budget budget.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "   $3,280.00    $3,400.00     $-120.00   96%  Expenses",
+        "     $840.00      $800.00       $40.00  105%    Food",
+        "      $40.00      $200.00     $-160.00   20%    Fun",
+        "   $2,400.00    $2,400.00            0  100%    Rent",
+        "------------ ------------ ------------ -----",
+        "   $3,280.00    $3,400.00     $-120.00   96%",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "budget.journal",
+          "from": 15,
+          "to": 19
+        },
+        {
+          "file": "budget.journal",
+          "from": 35,
+          "to": 37
+        },
+        {
+          "file": "budget.journal",
+          "from": 39,
+          "to": 41
+        },
+        {
+          "file": "budget.journal",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "file": "budget.journal",
+          "from": 47,
+          "to": 49
+        },
+        {
+          "file": "budget.journal",
+          "from": 61,
+          "to": 63
+        },
+        {
+          "file": "budget.journal",
+          "from": 65,
+          "to": 67
+        },
+        {
+          "file": "budget.journal",
+          "from": 69,
+          "to": 71
+        },
+        {
+          "file": "budget.journal",
+          "from": 73,
+          "to": 75
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 15,
+              "to": 19
+            },
+            {
+              "file": "budget.journal",
+              "from": 35,
+              "to": 37
+            },
+            {
+              "file": "budget.journal",
+              "from": 39,
+              "to": 41
+            },
+            {
+              "file": "budget.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "budget.journal",
+              "from": 47,
+              "to": 49
+            },
+            {
+              "file": "budget.journal",
+              "from": 61,
+              "to": 63
+            },
+            {
+              "file": "budget.journal",
+              "from": 65,
+              "to": 67
+            },
+            {
+              "file": "budget.journal",
+              "from": 73,
+              "to": 75
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 15,
+              "to": 19
+            },
+            {
+              "file": "budget.journal",
+              "from": 39,
+              "to": 41
+            },
+            {
+              "file": "budget.journal",
+              "from": 47,
+              "to": 49
+            },
+            {
+              "file": "budget.journal",
+              "from": 65,
+              "to": 67
+            },
+            {
+              "file": "budget.journal",
+              "from": 73,
+              "to": 75
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 15,
+              "to": 19
+            },
+            {
+              "file": "budget.journal",
+              "from": 43,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 15,
+              "to": 19
+            },
+            {
+              "file": "budget.journal",
+              "from": 35,
+              "to": 37
+            },
+            {
+              "file": "budget.journal",
+              "from": 61,
+              "to": 63
+            }
+          ]
+        }
+      ],
+      "decoration": [5, 6]
+    },
+    {
+      "id": "february",
+      "command": "ledgerlib budget -p 2024-02 budget.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "   $1,670.00    $1,700.00      $-30.00   98%  Expenses",
+        "     $470.00      $400.00       $70.00  118%    Food",
+        "           0      $100.00     $-100.00     0    Fun",
+        "   $1,200.00    $1,200.00            0  100%    Rent",
+        "------------ ------------ ------------ -----",
+        "   $1,670.00    $1,700.00      $-30.00   98%",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "budget.journal",
+          "from": 15,
+          "to": 19
+        },
+        {
+          "file": "budget.journal",
+          "from": 61,
+          "to": 63
+        },
+        {
+          "file": "budget.journal",
+          "from": 65,
+          "to": 67
+        },
+        {
+          "file": "budget.journal",
+          "from": 69,
+          "to": 71
+        },
+        {
+          "file": "budget.journal",
+          "from": 73,
+          "to": 75
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 15,
+              "to": 19
+            },
+            {
+              "file": "budget.journal",
+              "from": 61,
+              "to": 63
+            },
+            {
+              "file": "budget.journal",
+              "from": 65,
+              "to": 67
+            },
+            {
+              "file": "budget.journal",
+              "from": 73,
+              "to": 75
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 15,
+              "to": 19
+            },
+            {
+              "file": "budget.journal",
+              "from": 65,
+              "to": 67
+            },
+            {
+              "file": "budget.journal",
+              "from": 73,
+              "to": 75
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 15,
+              "to": 19
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 15,
+              "to": 19
+            },
+            {
+              "file": "budget.journal",
+              "from": 61,
+              "to": 63
+            }
+          ]
+        }
+      ],
+      "decoration": [5, 6]
+    },
+    {
+      "id": "envelopes",
+      "command": "ledgerlib balance budget.journal ^Assets:Envelopes",
+      "status": 0,
+      "stdout": [
+        "           $3,170.00  Assets:Envelopes",
+        "              $30.00    Food",
+        "              $90.00    Fun",
+        "           $3,050.00    Unassigned",
+        "--------------------",
+        "           $3,170.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "budget.journal",
+          "from": 21,
+          "to": 23
+        },
+        {
+          "file": "budget.journal",
+          "from": 25,
+          "to": 27
+        },
+        {
+          "file": "budget.journal",
+          "from": 29,
+          "to": 33
+        },
+        {
+          "file": "budget.journal",
+          "from": 35,
+          "to": 37
+        },
+        {
+          "file": "budget.journal",
+          "from": 39,
+          "to": 41
+        },
+        {
+          "file": "budget.journal",
+          "from": 43,
+          "to": 45
+        },
+        {
+          "file": "budget.journal",
+          "from": 47,
+          "to": 49
+        },
+        {
+          "file": "budget.journal",
+          "from": 51,
+          "to": 53
+        },
+        {
+          "file": "budget.journal",
+          "from": 55,
+          "to": 59
+        },
+        {
+          "file": "budget.journal",
+          "from": 61,
+          "to": 63
+        },
+        {
+          "file": "budget.journal",
+          "from": 65,
+          "to": 67
+        },
+        {
+          "file": "budget.journal",
+          "from": 69,
+          "to": 71
+        },
+        {
+          "file": "budget.journal",
+          "from": 73,
+          "to": 75
+        },
+        {
+          "file": "budget.journal",
+          "from": 77,
+          "to": 79
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 21,
+              "to": 23
+            },
+            {
+              "file": "budget.journal",
+              "from": 25,
+              "to": 27
+            },
+            {
+              "file": "budget.journal",
+              "from": 29,
+              "to": 33
+            },
+            {
+              "file": "budget.journal",
+              "from": 35,
+              "to": 37
+            },
+            {
+              "file": "budget.journal",
+              "from": 39,
+              "to": 41
+            },
+            {
+              "file": "budget.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "budget.journal",
+              "from": 47,
+              "to": 49
+            },
+            {
+              "file": "budget.journal",
+              "from": 51,
+              "to": 53
+            },
+            {
+              "file": "budget.journal",
+              "from": 55,
+              "to": 59
+            },
+            {
+              "file": "budget.journal",
+              "from": 61,
+              "to": 63
+            },
+            {
+              "file": "budget.journal",
+              "from": 65,
+              "to": 67
+            },
+            {
+              "file": "budget.journal",
+              "from": 69,
+              "to": 71
+            },
+            {
+              "file": "budget.journal",
+              "from": 73,
+              "to": 75
+            },
+            {
+              "file": "budget.journal",
+              "from": 77,
+              "to": 79
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 29,
+              "to": 33
+            },
+            {
+              "file": "budget.journal",
+              "from": 39,
+              "to": 41
+            },
+            {
+              "file": "budget.journal",
+              "from": 47,
+              "to": 49
+            },
+            {
+              "file": "budget.journal",
+              "from": 55,
+              "to": 59
+            },
+            {
+              "file": "budget.journal",
+              "from": 65,
+              "to": 67
+            },
+            {
+              "file": "budget.journal",
+              "from": 73,
+              "to": 75
+            },
+            {
+              "file": "budget.journal",
+              "from": 77,
+              "to": 79
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 29,
+              "to": 33
+            },
+            {
+              "file": "budget.journal",
+              "from": 43,
+              "to": 45
+            },
+            {
+              "file": "budget.journal",
+              "from": 55,
+              "to": 59
+            },
+            {
+              "file": "budget.journal",
+              "from": 77,
+              "to": 79
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 21,
+              "to": 23
+            },
+            {
+              "file": "budget.journal",
+              "from": 25,
+              "to": 27
+            },
+            {
+              "file": "budget.journal",
+              "from": 29,
+              "to": 33
+            },
+            {
+              "file": "budget.journal",
+              "from": 51,
+              "to": 53
+            },
+            {
+              "file": "budget.journal",
+              "from": 55,
+              "to": 59
+            },
+            {
+              "file": "budget.journal",
+              "from": 69,
+              "to": 71
+            }
+          ]
+        }
+      ],
+      "decoration": [5, 6]
+    },
+    {
+      "id": "food-envelope",
+      "command": "ledgerlib register budget.journal Envelopes:Food",
+      "status": 0,
+      "stdout": [
+        "2024-01-05 Fill the envelopes   Assets:Envelopes:Food       $400.00      $400.00",
+        "2024-01-14 Grocery store        Assets:Envelopes:Food      $-180.00      $220.00",
+        "2024-01-28 Grocery store        Assets:Envelopes:Food      $-190.00       $30.00",
+        "2024-02-05 Fill the envelopes   Assets:Envelopes:Food       $400.00      $430.00",
+        "2024-02-11 Grocery store        Assets:Envelopes:Food      $-260.00      $170.00",
+        "2024-02-24 Grocery store        Assets:Envelopes:Food      $-210.00      $-40.00",
+        "2024-02-25 Move from fun        Assets:Envelopes:Food        $70.00       $30.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "budget.journal",
+          "from": 29,
+          "to": 33
+        },
+        {
+          "file": "budget.journal",
+          "from": 39,
+          "to": 41
+        },
+        {
+          "file": "budget.journal",
+          "from": 47,
+          "to": 49
+        },
+        {
+          "file": "budget.journal",
+          "from": 55,
+          "to": 59
+        },
+        {
+          "file": "budget.journal",
+          "from": 65,
+          "to": 67
+        },
+        {
+          "file": "budget.journal",
+          "from": 73,
+          "to": 75
+        },
+        {
+          "file": "budget.journal",
+          "from": 77,
+          "to": 79
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 29,
+              "to": 33
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 39,
+              "to": 41
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 47,
+              "to": 49
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 55,
+              "to": 59
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 65,
+              "to": 67
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 6,
+            "to": 6
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 73,
+              "to": 75
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 7,
+            "to": 7
+          },
+          "lines": [
+            {
+              "file": "budget.journal",
+              "from": 77,
+              "to": 79
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "undeclared",
+      "command": "ledgerlib budget undeclared.journal ^Expenses",
+      "status": 1,
+      "stdout": [],
+      "stderr": [
+        "undeclared.journal:18:1: error: The account \"Assets:Envelopes\" is used but never declared. Add \"account Assets:Envelopes\" above its first use, or check the account name for a typo. [accounts/undeclared-account]",
+        ""
+      ],
+      "lines": [
+        {
+          "file": "undeclared.journal",
+          "from": 14,
+          "to": 18
+        }
+      ],
+      "rows": [],
+      "decoration": []
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+name: tag-release
+
+# Tags a merged release pull request and starts publish-packages on the tag.
+# A tag made with the workflow's token starts no push workflow, so this one dispatches the publish.
+on:
+  pull_request:
+    types:
+      - closed
+
+permissions: {}
+
+env:
+  # The account id of github-actions[bot], the identity the workflow's token acts as, which
+  # prepare-release opens the pull request with. An id does not change when a login is renamed.
+  RELEASE_BOT_ID: "41898282"
+  # The commit identity prepare-release sets. Commit metadata is unsigned, so this is no proof of
+  # who made it, only a check that the two workflows still agree.
+  RELEASE_BOT_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
+
+jobs:
+  tag-release:
+    # Only a merged pull request with the label prepare-release puts on it.
+    if: ${{ github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'ci-release') }}
+    # Every closed pull request starts the workflow, so only a job that runs waits its turn.
+    concurrency:
+      group: tag-release
+      cancel-in-progress: false
+    # No environment: the job uses no secret but the workflow's token, and
+    # a deployment rule for v tags would not match the pull request's ref the job runs on.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release tag
+      actions: write # dispatch publish-packages on the tag
+    steps:
+      - name: Verify the pull request's author
+        env:
+          PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          # Anyone who can triage may label a pull request, so the label alone proves nothing. The
+          # author's id comes from the event, from the token that opened the pull request.
+          if [ "$PR_AUTHOR_ID" != "$RELEASE_BOT_ID" ]; then
+            echo "::error::A release pull request is opened by account $RELEASE_BOT_ID, not $PR_AUTHOR_ID ($PR_AUTHOR)"
+            exit 1
+          fi
+      - name: Verify the pull request's base
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          # A pull request can be retargeted and keep its label, author and branch, so a release
+          # merged into another branch would tag that branch's tree.
+          if [ "$BASE_REF" != "$DEFAULT_BRANCH" ]; then
+            echo "::error::A release pull request targets $DEFAULT_BRANCH, not $BASE_REF"
+            exit 1
+          fi
+      - name: Checkout the merge commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          # The merge commit and its parent, for check-merged.
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the release commit's identity
+        run: |
+          email=$(git log -1 --format='%ae' HEAD)
+          if [ "$email" != "$RELEASE_BOT_EMAIL" ]; then
+            echo "::error::The release commit is authored by $email, not $RELEASE_BOT_EMAIL"
+            exit 1
+          fi
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Resolve the version
+        id: version
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # prepare-release names its branch release/packages-v<version>.
+          if [[ ! "$HEAD_REF" =~ ^release/packages-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::$HEAD_REF is not a release branch, release/packages-v<version>"
+            exit 1
+          fi
+          echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+      - name: Verify the packages and the changelog name the version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: node scripts/release.ts check-sync "$VERSION"
+      - name: Verify the release was merged onto the commit it was prepared on
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The checkout kept no token, so this step alone authenticates, to fetch the pull
+          # request's head and its parent.
+          gh auth setup-git
+          git fetch --depth=2 origin "+refs/pull/$PR_NUMBER/head"
+          node scripts/release.ts check-merged "$HEAD_SHA" "$MERGE_SHA"
+      - name: Create the release tag
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const tag = `v${process.env.VERSION}`;
+            const sha = process.env.SHA;
+            try {
+              const { data } = await github.rest.git.getRef({ ...context.repo, ref: `tags/${tag}` });
+              if (data.object.sha !== sha) {
+                core.setFailed(`${tag} exists at ${data.object.sha}; it is not moved to ${sha}`);
+                return;
+              }
+              core.info(`${tag} is at ${sha} already`);
+            } catch (error) {
+              if (error.status !== 404) {
+                throw error;
+              }
+              await github.rest.git.createRef({ ...context.repo, ref: `refs/tags/${tag}`, sha });
+              core.info(`Tagged ${sha} as ${tag}`);
+            }
+      - name: Publish the tag
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              ...context.repo,
+              workflow_id: "publish-packages.yml",
+              ref: `refs/tags/v${process.env.VERSION}`,
+            });

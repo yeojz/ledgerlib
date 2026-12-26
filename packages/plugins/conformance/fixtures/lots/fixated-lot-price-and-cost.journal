@@ -1,0 +1,8 @@
+; A fixated lot price values its posting at SGD 30.00 a unit under -V and -X alike, whatever the prices say later.
+
+2024-01-10 Buy ACME at a fixated lot price and a cost
+    Assets:Brokerage              10 ACME {=SGD 30.00} @ USD 20.00
+    Assets:Cash                   USD -200.00
+
+P 2024-06-01 USD SGD 1.40
+P 2024-06-01 ACME USD 25.00

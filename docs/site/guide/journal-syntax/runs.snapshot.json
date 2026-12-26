@@ -1,0 +1,23 @@
+{
+  "runs": [
+    {
+      "id": "balance-tags",
+      "command": "ledgerlib balance tags.journal",
+      "status": 0,
+      "stdout": [
+        "          -35.00 USD  Assets:Bank:Checking",
+        "           35.00 USD  Expenses:Food",
+        "--------------------",
+        "                   0",
+        ""
+      ],
+      "stderr": [
+        "tags.journal:7:1: warning: This \"check\" line is not run: ledgerlib does not evaluate it, while ledger warns when it is false. Check the journal with ledger, then turn off tags/unrun-check in the config file. [tags/unrun-check]",
+        "tags.journal:15:7: warning: The tag \"trip\" is declared only as \"Trip\", and ledger matches tag declarations by exact case. Add \"tag trip\", or write the tag as \"Trip\". [tags/undeclared-tag]",
+        "tags.journal:16:35: warning: The tag \"Receipt\" is used but never declared. Add \"tag Receipt\" above its first use, or check the tag name for a typo. [tags/undeclared-tag]",
+        ""
+      ],
+      "lines": []
+    }
+  ]
+}

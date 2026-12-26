@@ -1,0 +1,13 @@
+; Ledgerlib lines at the top, which ledger reads as comments.
+#ledgerlib plugin uses accounts
+#ledgerlib plugin uses tags
+#ledgerlib rule commodities/commodity-value error
+#ll plugin uses tags
+
+2024-11-01 Coffee
+    Expenses:Dining                  2.50 EUR
+    Assets:Cash
+# a pound comment between transactions
+2024-11-02 Tea
+    Expenses:Dining                  2.00 EUR
+    Assets:Cash

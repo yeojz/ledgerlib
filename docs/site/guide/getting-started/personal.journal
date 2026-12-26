@@ -1,0 +1,21 @@
+account Assets:Bank:Checking
+account Equity:Opening
+account Income:Salary
+account Expenses:Groceries
+account Expenses:Rent
+
+2024-01-01 * Opening balance
+    Assets:Bank:Checking    1,000.00 USD
+    Equity:Opening
+
+2024-01-05 * Employer
+    Assets:Bank:Checking    3,000.00 USD
+    Income:Salary
+
+2024-01-07 * Grocery store
+    Expenses:Groceries    50.00 USD
+    Assets:Bank:Checking
+
+2024-01-10 * Landlord
+    Expenses:Rent    1,200.00 USD
+    Assets:Bank:Checking

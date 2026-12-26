@@ -1,0 +1,22 @@
+--decimal-comma
+
+commodity EUR
+    format 1.000,00 EUR
+
+P 2024-01-01 ACME 12,50 EUR
+
+2024-01-01 Opening balance
+    Assets:Bank:Checking    1.000,00 EUR
+    Equity:Opening
+
+2024-01-02 Grocer
+    Expenses:Food    12,5 EUR
+    Assets:Bank:Checking
+
+2024-01-03 Broker
+    Assets:Brokerage    10 ACME {12,50 EUR} @@ 125,00 EUR
+    Assets:Bank:Checking    -125,00 EUR
+
+2024-01-04 Payroll
+    Assets:Bank:Checking    2.500,00 EUR
+    Income:Salary

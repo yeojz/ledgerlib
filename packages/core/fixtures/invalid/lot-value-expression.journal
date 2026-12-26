@@ -1,0 +1,11 @@
+2024-03-01 Good before
+    Expenses:Groceries              10.00 USD
+    Assets:Bank:Savings
+
+2024-03-02 Lot value expression
+    Assets:Brokerage              10 ACME ((USD 20))
+    Assets:Cash
+
+2024-03-03 Good after
+    Expenses:Groceries              12.00 USD
+    Assets:Bank:Savings

@@ -1,0 +1,528 @@
+{
+  "runs": [
+    {
+      "id": "owed",
+      "command": "ledgerlib balance mortgage.journal ^Liabilities:Mortgage",
+      "status": 0,
+      "stdout": ["     -232,438.00 USD  Liabilities:Mortgage", ""],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "mortgage.journal",
+          "from": 13,
+          "to": 16
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 18,
+          "to": 21
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 23,
+          "to": 26
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 28,
+          "to": 31
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 33,
+          "to": 35
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 37,
+          "to": 40
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 42,
+          "to": 45
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 13,
+              "to": 16
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 18,
+              "to": 21
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 23,
+              "to": 26
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 28,
+              "to": 31
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 33,
+              "to": 35
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 37,
+              "to": 40
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 42,
+              "to": 45
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "repayments",
+      "command": "ledgerlib register mortgage.journal ^Liabilities:Mortgage",
+      "status": 0,
+      "stdout": [
+        "2023-10-20 Home purchase        Liabilities:Mortgage   -240,000.00 USD -240,000.00 USD",
+        "2023-11-20 Mortgage repayment   Liabilities:Mortgage     500.00 USD -239,500.00 USD",
+        "2023-12-20 Mortgage repayment   Liabilities:Mortgage     502.00 USD -238,998.00 USD",
+        "2024-01-20 Mortgage repayment   Liabilities:Mortgage     504.00 USD -238,494.00 USD",
+        "2024-02-10 Extra repayment      Liabilities:Mortgage   5,000.00 USD -233,494.00 USD",
+        "2024-02-20 Mortgage repayment   Liabilities:Mortgage     527.00 USD -232,967.00 USD",
+        "2024-03-20 Mortgage repayment   Liabilities:Mortgage     529.00 USD -232,438.00 USD",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "mortgage.journal",
+          "from": 13,
+          "to": 16
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 18,
+          "to": 21
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 23,
+          "to": 26
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 28,
+          "to": 31
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 33,
+          "to": 35
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 37,
+          "to": 40
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 42,
+          "to": 45
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 13,
+              "to": 16
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 18,
+              "to": 21
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 23,
+              "to": 26
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 28,
+              "to": 31
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 33,
+              "to": 35
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 6,
+            "to": 6
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 37,
+              "to": 40
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 7,
+            "to": 7
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 42,
+              "to": 45
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "interest-2024",
+      "command": "ledgerlib balance -p 2024 mortgage.journal ^Expenses:Interest",
+      "status": 0,
+      "stdout": ["        2,940.00 USD  Expenses:Interest", ""],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "mortgage.journal",
+          "from": 28,
+          "to": 31
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 37,
+          "to": 40
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 42,
+          "to": 45
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 28,
+              "to": 31
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 37,
+              "to": 40
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 42,
+              "to": 45
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "interest-by-month",
+      "command": "ledgerlib register -M mortgage.journal ^Expenses:Interest",
+      "status": 0,
+      "stdout": [
+        "2023-11-01 - 2023-11-30         Expenses:Interest      1,000.00 USD 1,000.00 USD",
+        "2023-12-01 - 2023-12-31         Expenses:Interest        998.00 USD 1,998.00 USD",
+        "2024-01-01 - 2024-01-31         Expenses:Interest        996.00 USD 2,994.00 USD",
+        "2024-02-01 - 2024-02-29         Expenses:Interest        973.00 USD 3,967.00 USD",
+        "2024-03-01 - 2024-03-31         Expenses:Interest        971.00 USD 4,938.00 USD",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "mortgage.journal",
+          "from": 18,
+          "to": 21
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 23,
+          "to": 26
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 28,
+          "to": 31
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 37,
+          "to": 40
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 42,
+          "to": 45
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 18,
+              "to": 21
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 23,
+              "to": 26
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 28,
+              "to": 31
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 37,
+              "to": 40
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 42,
+              "to": 45
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    },
+    {
+      "id": "equity",
+      "command": "ledgerlib balance mortgage.journal ^Assets:Home ^Liabilities:Mortgage",
+      "status": 0,
+      "stdout": [
+        "      300,000.00 USD  Assets:Home",
+        "     -232,438.00 USD  Liabilities:Mortgage",
+        "--------------------",
+        "       67,562.00 USD",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "mortgage.journal",
+          "from": 13,
+          "to": 16
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 18,
+          "to": 21
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 23,
+          "to": 26
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 28,
+          "to": 31
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 33,
+          "to": 35
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 37,
+          "to": 40
+        },
+        {
+          "file": "mortgage.journal",
+          "from": 42,
+          "to": 45
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 13,
+              "to": 16
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "mortgage.journal",
+              "from": 13,
+              "to": 16
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 18,
+              "to": 21
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 23,
+              "to": 26
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 28,
+              "to": 31
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 33,
+              "to": 35
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 37,
+              "to": 40
+            },
+            {
+              "file": "mortgage.journal",
+              "from": 42,
+              "to": 45
+            }
+          ]
+        }
+      ],
+      "decoration": [3, 4]
+    },
+    {
+      "id": "uneven",
+      "command": "ledgerlib balance repayment.journal",
+      "status": 1,
+      "stdout": [],
+      "stderr": [
+        "repayment.journal:5:1: error: The postings do not add up to zero; they are off by 27.00 USD. Change an amount, or leave one posting without an amount so it takes up the difference. [balancing/unbalanced]",
+        ""
+      ],
+      "lines": [
+        {
+          "file": "repayment.journal",
+          "from": 5,
+          "to": 8
+        }
+      ],
+      "rows": [],
+      "decoration": []
+    }
+  ]
+}

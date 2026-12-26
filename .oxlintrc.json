@@ -1,0 +1,144 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "options": {
+    "reportUnusedDisableDirectives": "error"
+  },
+  "rules": {
+    "curly": ["error", "all"],
+    "eqeqeq": "error",
+    "func-style": [
+      "error",
+      "declaration",
+      {
+        "allowArrowFunctions": true
+      }
+    ],
+    "no-nested-ternary": "error",
+    "no-plusplus": "error",
+    "no-var": "error",
+    "no-warning-comments": "error",
+    "prefer-const": "error",
+    "import/extensions": [
+      "error",
+      "always",
+      {
+        "ignorePackages": true
+      }
+    ],
+    "import/no-cycle": "error",
+    "import/no-named-as-default-member": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "oxc/no-accumulating-spread": "error",
+    "typescript/array-type": [
+      "error",
+      {
+        "default": "array"
+      }
+    ],
+    "typescript/ban-ts-comment": "error",
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/consistent-type-imports": "error",
+    "typescript/explicit-module-boundary-types": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/prefer-for-of": "error",
+    "unicorn/filename-case": [
+      "error",
+      {
+        "case": "kebabCase"
+      }
+    ],
+    "unicorn/no-array-for-each": "error",
+    "unicorn/prefer-set-has": "error",
+    "vitest/consistent-test-it": [
+      "error",
+      {
+        "fn": "it"
+      }
+    ],
+    "vitest/expect-expect": [
+      "error",
+      {
+        "assertFunctionNames": ["expect", "expect*", "assert*"]
+      }
+    ],
+    "vitest/no-conditional-expect": "off",
+    "vitest/no-conditional-tests": "off",
+    "vitest/require-mock-type-parameters": "off",
+    "vitest/require-to-throw-message": "off",
+    "vitest/valid-expect": [
+      "error",
+      {
+        "maxArgs": 2
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/conformance/**", "**/test-support/**"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off"
+      }
+    },
+    {
+      "files": ["packages/*/src/**/*.ts"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "Intl",
+            "message": "Output must not depend on the host's locale, which an engine without Intl lacks; write the text by hand."
+          }
+        ],
+        "no-restricted-properties": [
+          "error",
+          {
+            "object": "globalThis",
+            "property": "Intl",
+            "message": "Output must not depend on the host's locale, which an engine without Intl lacks; write the text by hand."
+          },
+          {
+            "property": "toLocaleString",
+            "message": "Output must not depend on the host's locale, which an engine without Intl lacks; write the text by hand."
+          },
+          {
+            "property": "toLocaleDateString",
+            "message": "Output must not depend on the host's locale, which an engine without Intl lacks; write the text by hand."
+          },
+          {
+            "property": "toLocaleTimeString",
+            "message": "Output must not depend on the host's locale, which an engine without Intl lacks; write the text by hand."
+          },
+          {
+            "property": "localeCompare",
+            "message": "Output must not depend on the host's locale, which an engine without Intl lacks; write the text by hand."
+          },
+          {
+            "property": "toLocaleUpperCase",
+            "message": "Output must not depend on the host's locale, which an engine without Intl lacks; write the text by hand."
+          },
+          {
+            "property": "toLocaleLowerCase",
+            "message": "Output must not depend on the host's locale, which an engine without Intl lacks; write the text by hand."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "no-restricted-globals": "off",
+        "no-restricted-properties": "off"
+      }
+    }
+  ],
+  "env": {
+    "builtin": true
+  }
+}

@@ -1,0 +1,11 @@
+#ledgerlib option prices from ["market"]
+
+; The price journal is read first, so its EUR line is the first line for ACME and wins the tie,
+; and the journal's own line wins over the price journal's in the same commodity.
+P 2024-01-15 ACME 3 USD
+P 2024-01-15 BETA $20.00
+
+2024-01-20 Opening balances
+    Assets:Brokerage                 10 ACME
+    Assets:Other                      5 BETA
+    Equity:Opening

@@ -1,0 +1,41 @@
+; A comment at the top level
+account Assets:Bank:Checking
+account Assets:Brokerage
+    ; booking: fifo
+account Equity:Opening
+account Expenses:Groceries
+
+commodity $
+commodity ACME
+
+P 2024-02-01 ACME $20.00
+P 2024/02/02 09:30:00 ACME $21.00 ; closing quote
+
+2024-01-01 * (101) Opening balance  ; seeded by hand
+    ; source: statement
+    Assets:Bank:Checking    $1,000.00
+    Equity:Opening
+
+2024/01/03 ! Pending purchase
+    Assets:Brokerage    10 ACME {$20.00} [2024-01-03] (first lot)
+    Assets:Bank:Checking    $-200.00
+
+2024-01-04 Dinner
+    Expenses:Groceries    25.00 USD ; note: shared
+    Assets:Bank:Checking
+
+2024-01-05 Fund purchase
+    Assets:Brokerage    5 ACME @ $22.00
+    Assets:Bank:Checking
+
+2024-01-06 Fund purchase
+    Assets:Brokerage    5 ACME @@ $110.00
+    Assets:Bank:Checking
+
+2024-01-07 Fixated
+    Assets:Brokerage    5 ACME {=$22.00} @ =$23.00
+    Assets:Bank:Checking
+
+comment
+Free text in a comment block is kept as written.
+end comment

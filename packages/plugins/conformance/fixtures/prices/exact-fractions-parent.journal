@@ -1,0 +1,9 @@
+; Two accounts whose rounded values sum to 181.90 EUR while their parent's exact total rounds to 181.91 EUR.
+; Ledger would print an adjustment row in a register of this journal, so only the balance is compared.
+P 2024-01-15 EUR $1.10
+
+2024-01-16 Gifts
+    Assets:Bank:Savings:Gift       $100.05
+    Assets:Bank:Savings:Spare      $100.05
+    Assets:Bank:Euro               10.00 EUR
+    Income:Gifts

@@ -1,0 +1,46 @@
+{
+  "name": "ledgerlib-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "typecheck": "pnpm --recursive --parallel typecheck && tsc -p scripts/tsconfig.json && tsc -p docs/site/.vitepress/tsconfig.json",
+    "build": "pnpm --recursive build",
+    "test": "vitest run",
+    "check:text": "node scripts/check-text.ts",
+    "check:surface": "node scripts/public-surface.ts --check",
+    "check:imports": "node scripts/check-imports.ts",
+    "smoke:packed": "node scripts/smoke-packed.ts",
+    "test:conformance": "vitest run --config packages/core/vitest.conformance.config.ts && vitest run --config packages/plugins/vitest.conformance.config.ts && vitest run --config packages/orchestrator/vitest.conformance.config.ts && vitest run --config packages/cli/vitest.conformance.config.ts && vitest run --config packages/bench/vitest.conformance.config.ts",
+    "check": "pnpm lint && pnpm format:check && pnpm check:text && pnpm check:imports && pnpm typecheck && pnpm build && pnpm check:surface && pnpm test",
+    "docs:dev": "pnpm build && vitepress dev docs/site",
+    "docs:build": "pnpm build && vitepress build docs/site",
+    "docs:preview": "vitepress preview docs/site",
+    "use-cases:update": "pnpm build && node docs/site/.vitepress/use-cases/update-snapshots.ts",
+    "examples:update": "pnpm build && node docs/site/.vitepress/examples/update-examples.ts",
+    "bench": "pnpm build && node packages/bench/dist/run.js",
+    "cross-revision": "pnpm build && node packages/bench/dist/cross-revision.js",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@ledgerlib/core": "workspace:*",
+    "@ledgerlib/fs-node": "workspace:*",
+    "@ledgerlib/orchestrator": "workspace:*",
+    "@ledgerlib/plugins": "workspace:*",
+    "@ledgerlib/store": "workspace:*",
+    "@types/node": "^26.6.5",
+    "markdown-it": "^15.0.3",
+    "oxfmt": "^0.72.0",
+    "oxlint": "^1.87.0",
+    "rolldown": "1.2.16",
+    "typescript": "^7.0.2",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.0.4"
+  },
+  "engines": {
+    "node": ">=24.3"
+  },
+  "packageManager": "pnpm@12.11.2"
+}

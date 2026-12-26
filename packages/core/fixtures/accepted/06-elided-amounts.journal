@@ -1,0 +1,11 @@
+2024-05-01 Salary
+    Assets:Bank:Savings           5,000.00 EUR
+    Income:Salary
+
+2024-05-02 Transfer to long-term savings
+    Assets:Bank:Savings          -300.00 EUR
+    Assets:Savings:Long Term
+
+2024-05-03 Phone bill
+    Expenses:Phone                  35.00 EUR
+    Assets:Bank:Savings

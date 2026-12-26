@@ -1,0 +1,8 @@
+commodity SGD
+    format 1,000.00 SGD
+
+account Assets:Bank:Checking
+account Assets:Broker
+account Equity:Opening
+
+P 2024-03-01 EXA 15.00 SGD

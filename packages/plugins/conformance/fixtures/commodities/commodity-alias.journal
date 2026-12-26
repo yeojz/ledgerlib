@@ -1,0 +1,6 @@
+commodity USD
+    alias UNIT
+
+2026-01-05 Grocer
+    Expenses:Food  50 UNIT
+    Assets:Bank:Checking

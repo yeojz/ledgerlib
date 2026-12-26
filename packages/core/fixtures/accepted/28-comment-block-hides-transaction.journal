@@ -1,0 +1,15 @@
+2024-10-01 Groceries
+    Expenses:Food            25.00 SGD
+    Assets:Bank:Checking
+
+comment notes
+2024-10-02 Hidden Shop
+    Expenses:Food            99.00 SGD
+    Assets:Bank:Checking
+  end comment
+comment is not nested here
+end comment trailing text
+
+2024-10-03 Lunch
+    Expenses:Food            12.00 SGD
+    Assets:Bank:Checking

@@ -1,0 +1,51 @@
+{
+  "runs": [
+    {
+      "id": "balance-personal",
+      "command": "ledgerlib balance personal.journal",
+      "status": 0,
+      "stdout": [
+        "        2,750.00 USD  Assets:Bank:Checking",
+        "       -1,000.00 USD  Equity:Opening",
+        "        1,250.00 USD  Expenses",
+        "           50.00 USD    Groceries",
+        "        1,200.00 USD    Rent",
+        "       -3,000.00 USD  Income:Salary",
+        "--------------------",
+        "                   0",
+        ""
+      ],
+      "stderr": [],
+      "lines": []
+    },
+    {
+      "id": "register-personal",
+      "command": "ledgerlib register personal.journal",
+      "status": 0,
+      "stdout": [
+        "2024-01-01 Opening balance      Assets:Bank:Checking   1,000.00 USD 1,000.00 USD",
+        "                                Equity:Opening         -1,000.00 USD            0",
+        "2024-01-05 Employer             Assets:Bank:Checking   3,000.00 USD 3,000.00 USD",
+        "                                Income:Salary          -3,000.00 USD            0",
+        "2024-01-07 Grocery store        Expenses:Groceries        50.00 USD    50.00 USD",
+        "                                Assets:Bank:Checking     -50.00 USD            0",
+        "2024-01-10 Landlord             Expenses:Rent          1,200.00 USD 1,200.00 USD",
+        "                                Assets:Bank:Checking   -1,200.00 USD            0",
+        ""
+      ],
+      "stderr": [],
+      "lines": []
+    },
+    {
+      "id": "balance-unbalanced",
+      "command": "ledgerlib balance unbalanced.journal",
+      "status": 1,
+      "stdout": [],
+      "stderr": [
+        "unbalanced.journal:4:1: error: The postings do not add up to zero; they are off by 5.00 USD. Change an amount, or leave one posting without an amount so it takes up the difference. [balancing/unbalanced]",
+        ""
+      ],
+      "lines": []
+    }
+  ]
+}

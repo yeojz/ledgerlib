@@ -1,0 +1,54 @@
+#ledgerlib rule accounts/undeclared-account error
+
+account Assets:Bank:Checking
+account Liabilities:Card
+account Expenses:Subs:Music
+account Expenses:Subs:Video
+account Expenses:Subs:Storage
+account Expenses:Subs:Domain
+
+~ monthly
+    Expenses:Subs:Music               $10.00
+    Expenses:Subs:Video               $15.00
+    Expenses:Subs:Storage              $3.00
+    Liabilities:Card
+
+~ yearly
+    Expenses:Subs:Domain              $12.00
+    Liabilities:Card
+
+2023-12-03 * Media bundle
+    Expenses:Subs:Music               $10.00
+    Expenses:Subs:Video               $15.00
+    Liabilities:Card
+
+2024-01-03 * Media bundle
+    Expenses:Subs:Music               $10.00
+    Expenses:Subs:Video               $15.00
+    Liabilities:Card
+
+2024-01-15 * Storage service
+    Expenses:Subs:Storage              $3.00
+    Liabilities:Card
+
+2024-01-20 * Domain registrar
+    Expenses:Subs:Domain              $12.00
+    Liabilities:Card
+
+2024-02-03 * Media bundle
+    Expenses:Subs:Music               $10.00
+    Expenses:Subs:Video               $15.00
+    Liabilities:Card
+
+2024-02-15 * Storage service
+    Expenses:Subs:Storage              $3.00
+    Liabilities:Card
+
+2024-03-03 * Media bundle
+    Expenses:Subs:Music               $10.00
+    Expenses:Subs:Video               $18.00
+    Liabilities:Card
+
+2024-03-10 * Card payment
+    Liabilities:Card                 $121.00
+    Assets:Bank:Checking

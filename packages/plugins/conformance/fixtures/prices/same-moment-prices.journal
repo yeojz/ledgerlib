@@ -1,0 +1,16 @@
+; Prices of one commodity at one moment in several commodities: the commodity first written wins,
+; and within it the last line. EUR is written first, on an older date.
+P 2024-01-12 ACME 2 EUR
+P 2024-01-15 ACME 3 USD
+P 2024-01-15 ACME 2.5 EUR
+P 2024-01-15 ACME 5 GBP
+P 2024-01-15 ACME 4 USD
+
+; Here USD is written first and a later GBP line is dated at midnight with a time.
+P 2024-01-15 BETA 3 USD
+P 2024-01-15 00:00:00 BETA 5 GBP
+
+2024-01-20 Opening balances
+    Assets:Brokerage                 12 ACME
+    Assets:Other                      8 BETA
+    Equity:Opening

@@ -1,0 +1,4 @@
+2026-01-05 Broker
+    ; Value: 300 USD
+    Assets:Broker  10 ACME
+    Equity:Opening

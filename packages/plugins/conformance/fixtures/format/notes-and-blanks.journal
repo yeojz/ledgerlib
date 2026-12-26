@@ -1,0 +1,22 @@
+#ledgerlib plugin uses format
+
+; Notes on the transaction and its postings at uneven indents, blanks at line ends and runs of blank lines.
+
+
+
+account Assets:Bank:Checking   
+account Expenses:Food
+
+2024-01-06 Example Cafe   
+        ; Visit: weekly
+  Expenses:Food                    8.00 USD   
+      ; Category: coffee   
+	; :treat:
+  Assets:Bank:Checking
+
+
+
+2024-01-07 Example Market
+    ; Note on the transaction
+    Expenses:Food  40.00 USD  ; on the posting
+    Assets:Bank:Checking

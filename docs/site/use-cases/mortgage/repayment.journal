@@ -1,0 +1,8 @@
+account Assets:Bank:Checking
+account Liabilities:Mortgage
+account Expenses:Interest
+
+2024-04-20 * Mortgage repayment
+    Liabilities:Mortgage           531.00 USD
+    Expenses:Interest            996.00 USD
+    Assets:Bank:Checking        -1,500.00 USD

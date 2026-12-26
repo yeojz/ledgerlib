@@ -1,0 +1,41 @@
+{
+  "name": "@ledgerlib/mcp",
+  "version": "0.0.0",
+  "description": "MCP server for ledger-compatible journals",
+  "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/mcp#readme",
+  "bugs": {
+    "url": "https://github.com/yeojz/ledgerlib/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeojz/ledgerlib.git",
+    "directory": "packages/mcp"
+  },
+  "bin": {
+    "ledgerlib-mcp": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.d.ts.map",
+    "NOTICE"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/bundle-package.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ledgerlib/core": "workspace:*",
+    "@ledgerlib/fs-node": "workspace:*",
+    "@ledgerlib/orchestrator": "workspace:*",
+    "@modelcontextprotocol/server": "^2.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@ledgerlib/store": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24.3"
+  }
+}
