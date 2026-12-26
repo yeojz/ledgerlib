@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { Amount, JournalTables, PostingView } from "@ledgerlib/core";
 import { createHost, journalTablesKey, parse } from "@ledgerlib/core";
 import { describe, expect, it } from "vitest";
@@ -192,7 +192,7 @@ describe(`commodity totals of generated journals (seed ${parameters.seed}, ${par
   it("add up each commodity exactly as a naive sum of the counted amounts does", async () => {
     const reached = new Map<string, number>();
     await fc.assert(
-      fc.asyncProperty(generatedJournals, async ({ readableSource, mixedSource }) => {
+      fc.property(generatedJournals, async ({ readableSource, mixedSource }) => {
         await checkJournal(readableSource, reached);
         await checkJournal(mixedSource, reached);
       }),
@@ -209,7 +209,7 @@ describe(`commodity totals of generated journals (seed ${parameters.seed}, ${par
   it("do the same on transactions of any balance and size", async () => {
     const reached = new Map<string, number>();
     await fc.assert(
-      fc.asyncProperty(measuredJournals, async (source) => {
+      fc.property(measuredJournals, async (source) => {
         await checkJournal(source, reached);
       }),
       parameters,

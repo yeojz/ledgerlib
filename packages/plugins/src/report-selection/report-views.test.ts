@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { createHost, journalTablesKey, parse } from "@ledgerlib/core";
 import type { JournalSet, RunResult } from "@ledgerlib/core";
 import { describe, expect, it } from "vitest";
@@ -464,7 +464,7 @@ describe("the balance and register reports over views and columns", () => {
   it("holds register rows of the focus journal's own tables on generated journals, readable and mixed", async () => {
     let rows = 0;
     await fc.assert(
-      fc.asyncProperty(generatedJournals, async ({ readableSource, mixedSource }) => {
+      fc.property(generatedJournals, async ({ readableSource, mixedSource }) => {
         rows += (await checkedOutcome(single(readableSource), quickArgs)).rows;
         rows += (await checkedOutcome(single(mixedSource), quickArgs)).rows;
       }),
@@ -476,7 +476,7 @@ describe("the balance and register reports over views and columns", () => {
   it("holds register rows of the focus journal's own tables on generated journal sets at shared offsets", async () => {
     let rows = 0;
     await fc.assert(
-      fc.asyncProperty(journalSets, async ({ sources, focus }) => {
+      fc.property(journalSets, async ({ sources, focus }) => {
         rows += (await checkedOutcome(setOf(sources, focus), quickArgs)).rows;
       }),
       generatedParameters,

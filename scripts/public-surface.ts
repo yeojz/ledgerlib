@@ -19,10 +19,10 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import type * as TsAst from "typescript/unstable/ast";
-import type { Node } from "typescript/unstable/ast";
-import type * as TsSync from "typescript/unstable/sync";
-import type { Symbol as TsSymbol } from "typescript/unstable/sync";
+import type * as TsAst from "typescript/ast";
+import type { Node } from "typescript/ast";
+import type * as TsSync from "typescript/sync";
+import type { Symbol as TsSymbol } from "typescript/sync";
 
 const repositoryRoot = resolve(import.meta.dirname, "..");
 
@@ -104,7 +104,7 @@ export type SurfaceSource = {
   readonly entryPoints: Readonly<Record<string, EntryPoint>>;
 };
 
-/** The TypeScript version installed, for the message when its unstable API has changed. */
+/** The TypeScript version installed, for the message when its API has changed. */
 function typescriptVersion(): string {
   const manifest = join(repositoryRoot, "node_modules/typescript/package.json");
   return String(JSON.parse(readFileSync(manifest, "utf8")).version);
@@ -162,15 +162,15 @@ export async function readSurface(
   }
   try {
     // Imported here, so a TypeScript without these entry points reaches the message below.
-    const sync = await import("typescript/unstable/sync");
-    const ast = await import("typescript/unstable/ast");
+    const sync = await import("typescript/sync");
+    const ast = await import("typescript/ast");
     return await readSurfaceWithChecker(source, sync, ast);
   } catch (error) {
     if (error instanceof SurfaceError) {
       throw error;
     }
     throw new Error(
-      `scripts/public-surface.ts reads declarations through typescript/unstable/sync, written against TypeScript 7.0.2; TypeScript ${typescriptVersion()} is installed. If it is newer, its unstable API may have changed: update the script to it.`,
+      `scripts/public-surface.ts reads declarations through typescript/sync, written against TypeScript 7.1.2; TypeScript ${typescriptVersion()} is installed. If it is another version, its API may differ: update the script to it.`,
       { cause: error },
     );
   }
@@ -250,7 +250,7 @@ async function readSurfaceWithChecker(
   );
   const api = new API({ cwd: root });
   try {
-    const snapshot = api.updateSnapshot({ openProjects: [config] });
+    const snapshot = api.createSnapshot({ openProjects: [config] });
     const project = snapshot.getProjects()[0];
     if (project === undefined) {
       throw new Error("TypeScript opened no project for the entry points");

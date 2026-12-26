@@ -5,3 +5,8 @@ allowBuilds:
   esbuild: false
 
 minimumReleaseAge: 4320
+
+# VitePress 1.6.4, its latest stable release, asks for vite ^5.4.14, which has open advisories that
+# are fixed from 6.4.6. Remove this once VitePress 2 is stable.
+overrides:
+  vitepress>vite: ^6.4.6

@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { columnsOf, viewsOf } from "../columns.js";
 import { parse } from "../parser/parser.js";
@@ -48,15 +48,15 @@ describe("posting rows", () => {
     expectRowsReadAsViews(source);
   });
 
-  it("read as the posting views of generated and corrupted journals", () => {
-    fc.assert(
+  it("read as the posting views of generated and corrupted journals", async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ readableSource, mixedSource }) => {
         expectRowsReadAsViews(readableSource);
         expectRowsReadAsViews(mixedSource);
       }),
       parameters,
     );
-    fc.assert(fc.property(corruptedJournals, expectRowsReadAsViews), parameters);
+    await fc.assert(fc.property(corruptedJournals, expectRowsReadAsViews), parameters);
   });
 
   it("make a new view on every call", () => {

@@ -245,9 +245,7 @@ watch(active, (of) => {
               <template v-if="traced.caption.amount === null">
                 You left its amount out; the <code>{{ value.plugin }}</code>
               </template>
-              <template v-else
-                >The <code>{{ value.plugin }}</code></template
-              >
+              <template v-else>The <code>{{ value.plugin }}</code></template>
               plugin wrote {{ value.text ?? "a value" }} in its
               <code>{{ value.column }}</code> column.
             </template>
@@ -309,8 +307,7 @@ watch(active, (of) => {
               <template v-for="(name, index) in traced.caption.plugin.requires" :key="name"
                 ><template v-if="index > 0">{{
                   index === traced.caption.plugin.requires.length - 1 ? " and " : ", "
-                }}</template
-                ><code>{{ name }}</code></template
+                }}</template><code>{{ name }}</code></template
               >.
             </template>
             <template v-else>needs no other plugin.</template>
@@ -541,9 +538,7 @@ watch(active, (of) => {
                         >{{ amount.row }}</span
                       >
                     </td>
-                    <td>
-                      {{ amount.quantity }}<span class="decoded">{{ amount.text }}</span>
-                    </td>
+                    <td>{{ amount.quantity }}<span class="decoded">{{ amount.text }}</span></td>
                     <td>{{ amount.scale }}</td>
                     <td>
                       <span
@@ -798,8 +793,7 @@ watch(active, (of) => {
               :tabindex="stop('plugins', key.plugin(plugin.name), key.plugin(chosenPlugin))"
               :class="mark(key.plugin(plugin.name))"
             >
-              <span class="pill-number">{{ index + 1 }}</span
-              >{{ plugin.name }}
+              <span class="pill-number">{{ index + 1 }}</span>{{ plugin.name }}
             </button>
           </div>
           <div

@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { createHost, parse } from "@ledgerlib/core";
 import type { RunResult } from "@ledgerlib/core";
 import { describe, expect, it } from "vitest";
@@ -225,7 +225,7 @@ describe("the balance fold held for a run", () => {
   it("answers every request in one run as a fresh run answers it", async () => {
     const reached = new Map<string, number>();
     await fc.assert(
-      fc.asyncProperty(journals, requests, async (source, asked) => {
+      fc.property(journals, requests, async (source, asked) => {
         const set = journalSetOf(parse(source));
         const shared = await host.run(set);
         for (const args of asked) {

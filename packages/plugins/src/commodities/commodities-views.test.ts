@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { createHost, journalTablesKey, parse } from "@ledgerlib/core";
 import type { CommodityStyle, JournalSet, RunResult } from "@ledgerlib/core";
 import { columnsOf } from "@ledgerlib/core/columns";
@@ -569,7 +569,7 @@ describe("commodities over views and columns", () => {
   it("keeps declarations as views of their own tables on generated journals, readable and mixed", async () => {
     checkedDeclarations = 0;
     await fc.assert(
-      fc.asyncProperty(generatedJournals, async ({ readableSource, mixedSource }) => {
+      fc.property(generatedJournals, async ({ readableSource, mixedSource }) => {
         await expectOwnOutcome(setOf({ main: readableSource }));
         await expectOwnOutcome(setOf({ personal: mixedSource, household: readableSource }));
       }),
@@ -586,7 +586,7 @@ describe("commodities over views and columns", () => {
       exercised.set(what, (exercised.get(what) ?? 0) + 1);
     };
     await fc.assert(
-      fc.asyncProperty(journalSets, async ({ sources, focus }) => {
+      fc.property(journalSets, async ({ sources, focus }) => {
         const outcome = await expectOwnOutcome(setOf(sources, focus));
         const texts = Object.values(sources);
         if (texts.length > 1 && texts.every((text) => text.length === texts[0]?.length)) {

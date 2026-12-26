@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { parse } from "../parser/parser.js";
 import { readFrontmatter } from "./read-frontmatter.js";
@@ -126,8 +126,8 @@ describe("the frontmatter read from tables", () => {
     );
   });
 
-  it(`reads generated journals with ledgerlib lines on their lines (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`reads generated journals with ledgerlib lines on their lines (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(withLines(generatedJournals.map(({ mixedSource }) => mixedSource)), (source) => {
         expectReadOnItsLines(source);
         expectSameWithCrlf(source);
@@ -136,7 +136,7 @@ describe("the frontmatter read from tables", () => {
     );
   });
 
-  it(`reads corrupted journals with ledgerlib lines on their lines (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(fc.property(withLines(corruptedJournals), expectReadOnItsLines), parameters);
+  it(`reads corrupted journals with ledgerlib lines on their lines (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(fc.property(withLines(corruptedJournals), expectReadOnItsLines), parameters);
   });
 });

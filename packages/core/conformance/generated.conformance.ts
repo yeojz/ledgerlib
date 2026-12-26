@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "../src/parser/parser.js";
 import { generatedJournals, onlyCoreRefuses } from "../test-support/journal-generator.js";
@@ -41,8 +41,8 @@ describe.skipIf(detection.status === "absent")("generated journals agree with le
   it(
     `accepts every journal of readable entries (seed ${parameters.seed}, ${parameters.numRuns} runs)`,
     ledgerSample,
-    () => {
-      fc.assert(
+    async () => {
+      await fc.assert(
         fc.property(generatedJournals, ({ readableSource }) => {
           expect(judgeLedgerRun(runProcess, scratchJournal(readableSource))).toEqual({
             outcome: "accepted",
@@ -56,9 +56,9 @@ describe.skipIf(detection.status === "absent")("generated journals agree with le
   it(
     `reads every entry only the core refuses and the transaction after it (seed ${parameters.seed}, ${parameters.numRuns} runs)`,
     ledgerSample,
-    () => {
+    async () => {
       let checked = 0;
-      fc.assert(
+      await fc.assert(
         fc.property(generatedJournals, ({ entries }) => {
           for (const entry of entries.filter(onlyCoreRefuses)) {
             const { status, stdout, stderr } = runProcess("ledger", [
@@ -80,9 +80,9 @@ describe.skipIf(detection.status === "absent")("generated journals agree with le
   it(
     `refuses every entry ledger refuses on its own, at the line of its first error (seed ${parameters.seed}, ${parameters.numRuns} runs)`,
     ledgerSample,
-    () => {
+    async () => {
       let checked = 0;
-      fc.assert(
+      await fc.assert(
         fc.property(generatedJournals, ({ entries }) => {
           for (const entry of entries.filter((candidate) => candidate.refusedBy === "both")) {
             const { status, stderr } = runProcess("ledger", [

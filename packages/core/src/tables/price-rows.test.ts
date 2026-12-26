@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   NONE,
@@ -187,14 +187,14 @@ describe("price rows", () => {
     }
   });
 
-  it("read generated and corrupted journals as their text says", () => {
-    fc.assert(
+  it("read generated and corrupted journals as their text says", async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ readableSource, mixedSource }) => {
         expectRowsReadAsText(readableSource);
         expectRowsReadAsText(mixedSource);
       }),
       parameters,
     );
-    fc.assert(fc.property(corruptedJournals, expectRowsReadAsText), parameters);
+    await fc.assert(fc.property(corruptedJournals, expectRowsReadAsText), parameters);
   });
 });

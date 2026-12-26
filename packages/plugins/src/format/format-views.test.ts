@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { parse } from "@ledgerlib/core";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { formatJournal } from "./format-journal.js";
 import type { FormatStyle } from "./format-style.js";
@@ -287,8 +287,8 @@ describe("the formatter over rows", () => {
     saved.expect(formatted);
   });
 
-  it(`changes only whitespace in generated journals (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`changes only whitespace in generated journals (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(generatedJournals, anyStyle, ({ readableSource, mixedSource }, style) => {
         for (const source of [readableSource, mixedSource]) {
           for (const variant of variantsOf(source)) {
@@ -301,8 +301,8 @@ describe("the formatter over rows", () => {
     );
   });
 
-  it(`changes only whitespace in corrupted journals (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`changes only whitespace in corrupted journals (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(corruptedJournals, anyStyle, (source, style) => {
         for (const variant of variantsOf(source)) {
           const formatted = moved(variant, style);
@@ -313,8 +313,8 @@ describe("the formatter over rows", () => {
     );
   });
 
-  it(`changes only whitespace in each journal of a set at shared offsets (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`changes only whitespace in each journal of a set at shared offsets (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(journalSets, anyStyle, ({ sources }, style) => {
         const parsed = Object.values(sources).map((source) => parse(source));
         // Formats every journal after all are parsed, so nothing read from one journal can stand in for another.

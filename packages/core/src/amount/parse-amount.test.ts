@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { parse } from "../parser/parser.js";
 import { amountByPosting, amountShapedTexts } from "../../test-support/amount-texts.js";
@@ -82,10 +82,10 @@ function expectAsPosting(text: string): void {
 describe("parseAmount and parseAmountStyle against a posting's amount", () => {
   const parameters = propertyParameters(process.env);
 
-  it(`read amount-shaped texts as a one-posting journal reads them (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
+  it(`read amount-shaped texts as a one-posting journal reads them (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
     let read = 0;
     let runs = 0;
-    fc.assert(
+    await fc.assert(
       fc.property(amountShapedTexts, (text) => {
         expectAsPosting(text);
         runs += 1;
@@ -98,15 +98,15 @@ describe("parseAmount and parseAmountStyle against a posting's amount", () => {
     expect(read / runs).toBeLessThan(0.9);
   });
 
-  it(`read arbitrary text as a one-posting journal reads it (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`read arbitrary text as a one-posting journal reads it (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: "binary", maxLength: 40 }), expectAsPosting),
       parameters,
     );
   });
 
-  it(`read every amount of a generated journal as its view does (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`read every amount of a generated journal as its view does (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(generatedJournals, ({ mixedSource }) => {
         for (const transaction of parse(mixedSource).tables.transactions) {
           for (const posting of transaction.postings) {

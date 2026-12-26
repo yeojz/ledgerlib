@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { corruptedJournals, generatedJournals } from "../../test-support/journal-generator.js";
 import { edgeCases, fixtures, readFixture } from "../../test-support/parity-journals.js";
@@ -277,13 +277,13 @@ describe("the reader and the lexer agree on every include line", () => {
 
   it("in generated and corrupted journals", async () => {
     await fc.assert(
-      fc.asyncProperty(generatedJournals, async (journal) => {
+      fc.property(generatedJournals, async (journal) => {
         await expectReaderAgrees(journal.mixedSource);
       }),
       propertyParameters(process.env),
     );
     await fc.assert(
-      fc.asyncProperty(corruptedJournals, async (source) => {
+      fc.property(corruptedJournals, async (source) => {
         await expectReaderAgrees(source);
       }),
       propertyParameters(process.env),
@@ -292,7 +292,7 @@ describe("the reader and the lexer agree on every include line", () => {
 
   it("in journals with include lines of every shape", async () => {
     await fc.assert(
-      fc.asyncProperty(withIncludeLines, async (source) => {
+      fc.property(withIncludeLines, async (source) => {
         await expectReaderAgrees(source);
       }),
       propertyParameters(process.env),

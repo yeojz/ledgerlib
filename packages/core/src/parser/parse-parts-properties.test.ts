@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { corruptedJournals, generatedJournals } from "../../test-support/journal-generator.js";
 import { edgeCases, fixtures, readFixture } from "../../test-support/parity-journals.js";
@@ -35,14 +35,14 @@ describe("parseParts of one part", () => {
     }
   });
 
-  it("reads generated and corrupted journals as parse does", () => {
-    fc.assert(
+  it("reads generated and corrupted journals as parse does", async () => {
+    await fc.assert(
       fc.property(generatedJournals, (journal) => {
         expectSameAsParse(journal.mixedSource);
       }),
       propertyParameters(process.env),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(corruptedJournals, (source) => {
         expectSameAsParse(source);
       }),
@@ -192,8 +192,8 @@ function expectSplicedJournalHolds(top: Part): void {
 }
 
 describe("a journal spliced from parts", () => {
-  it("tiles, rebuilds each part from its spans, locates every offset and reads every entry as its part alone", () => {
-    fc.assert(
+  it("tiles, rebuilds each part from its spans, locates every offset and reads every entry as its part alone", async () => {
+    await fc.assert(
       fc.property(shapes, (shape) => {
         expectSplicedJournalHolds(treeOf(shape));
       }),

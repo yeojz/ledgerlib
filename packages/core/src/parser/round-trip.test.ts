@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { SpanIssue } from "../diagnostics/diagnostic.js";
 import type { JournalTables } from "../tables/journal-tables.js";
@@ -124,8 +124,8 @@ describe("round-trip of notes ledger accepts", () => {
 describe("round-trip over corrupted generated journals", () => {
   const parameters = propertyParameters(process.env);
 
-  it(`reassembles the source from its entries, without throwing (seed ${parameters.seed}, ${parameters.numRuns} runs)`, () => {
-    fc.assert(
+  it(`reassembles the source from its entries, without throwing (seed ${parameters.seed}, ${parameters.numRuns} runs)`, async () => {
+    await fc.assert(
       fc.property(corruptedJournals, (source) => {
         const { tables, diagnostics } = readChecked(source);
         expectPlainSpans(tables, diagnostics);

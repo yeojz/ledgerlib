@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { createHost, journalTablesKey, parse } from "@ledgerlib/core";
 import type { JournalSet, RunResult } from "@ledgerlib/core";
 import { describe, expect, it } from "vitest";
@@ -582,7 +582,7 @@ describe("prices over views and columns", () => {
       exercised.set(what, (exercised.get(what) ?? 0) + 1);
     };
     await fc.assert(
-      fc.asyncProperty(journalSets, async ({ sources, focus }) => {
+      fc.property(journalSets, async ({ sources, focus }) => {
         const set = setOf(sources, focus);
         const outcome = await outcomeOfSet(set);
         const texts = Object.values(sources);

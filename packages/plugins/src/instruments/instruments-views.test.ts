@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { ParseResult, RunResult } from "@ledgerlib/core";
 import { createHost, parse } from "@ledgerlib/core";
 import { describe, expect, it } from "vitest";
@@ -510,7 +510,7 @@ describe("instruments over views and columns", () => {
   it("reaches placements, diagnostics and term readings on generated declarations and placements", async () => {
     const exercised = { placed: 0, diagnosed: 0, termsRead: 0 };
     await fc.assert(
-      fc.asyncProperty(instrumentsJournals, async (source) => {
+      fc.property(instrumentsJournals, async (source) => {
         const outcome = await outcomeOfSource(source);
         const codes = outcome.diagnostics.map((diagnostic) => diagnostic.code);
         if ((outcome.placements as unknown[]).length > 0) {

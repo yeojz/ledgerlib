@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { Amount } from "../src/amount/amount.js";
 import type { CommodityStyle } from "../src/amount/commodity-style.js";
 import { parse } from "../src/parser/parser.js";

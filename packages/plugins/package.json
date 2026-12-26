@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@ledgerlib/core": "workspace:*",
-    "fast-check": "^4.10.2"
+    "fast-check": "^5.0.1"
   },
   "peerDependencies": {
     "@ledgerlib/core": "workspace:*"
