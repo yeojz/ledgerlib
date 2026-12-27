@@ -160,7 +160,7 @@ describe("the workflows", () => {
       "    types: [opened, synchronize, reopened, ready_for_review]",
     ]);
     expect(triggers["prepare-release.yml"]?.slice(0, 2)).toEqual(["on:", "  workflow_dispatch:"]);
-    expect(triggers["publish-docs.yml"]).toEqual(["on:", "  workflow_dispatch:"]);
+    expect(triggers["publish-docs.yml"]?.slice(0, 2)).toEqual(["on:", "  workflow_dispatch:"]);
     expect(triggers["tag-release.yml"]).toEqual([
       "on:",
       "  pull_request:",
@@ -243,7 +243,7 @@ describe("the workflows", () => {
     expect(holders).toEqual([
       "prepare-release.yml Push the release branch",
       "prepare-release.yml Open the release pull request",
-      "publish-docs.yml Find the latest release",
+      "publish-docs.yml Find the release",
       "publish-packages.yml Create the GitHub Release",
       "tag-release.yml Verify the release was merged onto the commit it was prepared on",
       "tag-release.yml Create the release tag",
@@ -901,10 +901,15 @@ describe("publish-docs", () => {
   const build = job("publish-docs.yml", "build");
   const deploy = job("publish-docs.yml", "deploy");
 
-  it("builds the latest release's tag, whatever ref it is run on", () => {
-    expect(runOf(step(build, "Find the latest release"))).toBe(
+  it("builds the tag of the release it is given, or of the latest, whatever ref it is run on", () => {
+    const input = block(block(workflow("publish-docs.yml"), "on", 0), "release", 6);
+    expect(input).toContain("        type: string");
+    expect(input.filter((line) => /required|default/u.test(line))).toEqual([]);
+    const find = step(build, "Find the release");
+    expect(envOf(find.lines, 8).get("RELEASE")).toBe("${{ inputs.release }}");
+    expect(runOf(find)).toBe(
       [
-        'tag="$(gh release view --json tagName --jq .tagName)"',
+        'tag="$(gh release view --json tagName --jq .tagName -- "$RELEASE")"',
         'echo "tag=$tag" >> "$GITHUB_OUTPUT"',
       ].join("\n"),
     );
