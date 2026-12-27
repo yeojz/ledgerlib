@@ -341,12 +341,12 @@ describe("loadNamedConfig", () => {
     const { io } = createIo({
       "/home/example/books/config.ledgerlib": "#ledgerlib plugin disable format\n",
       "/srv/shared/other.ledgerlib":
-        "#ledgerlib plugin disable format\n#ledgerlib plugin disable instruments\n",
+        "#ledgerlib plugin disable lots\n#ledgerlib plugin disable instruments\n",
     });
     const loaded = await loadNamedConfig("/srv/shared/other.ledgerlib", startDirectory, io);
     expect(loaded.source).toEqual({ kind: "file", path: "/srv/shared/other.ledgerlib" });
     expect(loaded.config.plugins.map((plugin) => plugin.name)).toEqual(
-      allBuiltins.filter((name) => name !== "format" && name !== "instruments"),
+      allBuiltins.filter((name) => name !== "lots" && name !== "instruments"),
     );
   });
 

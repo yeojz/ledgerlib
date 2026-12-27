@@ -91,7 +91,7 @@ The notes under [docs/architecture](./docs/architecture/index.md) explain the pa
 
 ### Compiling an executable with Bun
 
-Bun 1.5 compiles the command-line tool into one executable. By default that executable cannot load code from the disk, so no import line can work in it. Set the constant `LEDGERLIB_BUILD_BUILTINS_ONLY` to `true` in such a build, and the tool refuses each import line with a message that says so, instead of one that says the plugin failed while loading. After `pnpm install`, from the repository's root:
+Bun 1.5 compiles the command-line tool into one executable. By default that executable cannot load code from the disk, so no import line can work in it. Set the constant `LEDGERLIB_BUILD_BUILTINS_ONLY` to `true` in such a build, and the tool refuses each well-formed import line with a message that says so, instead of one that says the plugin failed while loading. After `pnpm install`, from the repository's root:
 
 ```sh
 bun compile --conditions=@ledgerlib/source --tsconfig-override=packages/cli/tsconfig.json \
