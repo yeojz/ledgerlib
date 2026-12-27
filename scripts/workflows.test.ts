@@ -2,8 +2,8 @@
  * The workflows publish the packages, so the properties that keep a release safe are held here:
  * what starts each workflow, where its jobs run and what they may do, that
  * no value reaches a shell but through the environment, that no checkout keeps a token, that the
- * guards tag-release runs refuse what they should, and that only publish-packages may ask for an
- * OIDC token or publish.
+ * guards tag-release runs refuse what they should, that only the jobs that publish to npm and to
+ * GitHub Pages may ask for an OIDC token, and that only publish-packages publishes to npm.
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -130,11 +130,19 @@ function envOf(lines: readonly string[], indent: number): Map<string, string> {
   );
 }
 
+/** The jobs, by their workflow's name and their id, with a line that matches `pattern`. */
+function jobsWith(pattern: RegExp): string[] {
+  return jobs
+    .filter(({ lines }) => lines.some((line) => pattern.test(line)))
+    .map(({ name, id }) => `${name} ${id}`);
+}
+
 describe("the workflows", () => {
-  it("are the four release and CI workflows, so a new one is reviewed here", () => {
+  it("are the five release, docs and CI workflows, so a new one is reviewed here", () => {
     expect(names).toEqual([
       "ci.yml",
       "prepare-release.yml",
+      "publish-docs.yml",
       "publish-packages.yml",
       "tag-release.yml",
     ]);
@@ -152,6 +160,7 @@ describe("the workflows", () => {
       "    types: [opened, synchronize, reopened, ready_for_review]",
     ]);
     expect(triggers["prepare-release.yml"]?.slice(0, 2)).toEqual(["on:", "  workflow_dispatch:"]);
+    expect(triggers["publish-docs.yml"]).toEqual(["on:", "  workflow_dispatch:"]);
     expect(triggers["tag-release.yml"]).toEqual([
       "on:",
       "  pull_request:",
@@ -215,7 +224,7 @@ describe("the workflows", () => {
     const checkouts = allSteps.filter((found) =>
       found.lines.some((line) => line.includes("uses: actions/checkout@")),
     );
-    expect(checkouts).toHaveLength(7);
+    expect(checkouts).toHaveLength(8);
     for (const found of checkouts) {
       expect({
         where: `${found.workflow} ${found.job}`,
@@ -227,13 +236,14 @@ describe("the workflows", () => {
     }
   });
 
-  it("hand the workflow's token only to the steps that push, tag, dispatch or fetch", () => {
+  it("hand the workflow's token only to the steps that push, tag, dispatch, fetch or read a release", () => {
     const holders = allSteps
       .filter((found) => found.lines.some((line) => line.includes("github.token")))
       .map((found) => `${found.workflow} ${found.name}`);
     expect(holders).toEqual([
       "prepare-release.yml Push the release branch",
       "prepare-release.yml Open the release pull request",
+      "publish-docs.yml Find the latest release",
       "publish-packages.yml Create the GitHub Release",
       "tag-release.yml Verify the release was merged onto the commit it was prepared on",
       "tag-release.yml Create the release tag",
@@ -264,13 +274,15 @@ describe("the workflows", () => {
     ).toContain('git fetch --depth=2 origin "+refs/pull/$PR_NUMBER/head"');
   });
 
-  it("let only publish-packages' publish job ask for an OIDC token or publish", () => {
-    const holders = jobs
-      .filter(({ lines }) =>
-        lines.some((line) => /id-token|\b(?:pnpm|npm)\b.*\bpublish\b(?!-)/u.test(line)),
-      )
-      .map(({ name, id }) => `${name} ${id}`);
-    expect(holders).toEqual(["publish-packages.yml publish"]);
+  it("let only the jobs that publish to npm and to GitHub Pages ask for an OIDC token", () => {
+    expect(jobsWith(/id-token/u)).toEqual([
+      "publish-docs.yml deploy",
+      "publish-packages.yml publish",
+    ]);
+    expect(jobsWith(/\b(?:pnpm|npm)\b.*\bpublish\b(?!-)/u)).toEqual([
+      "publish-packages.yml publish",
+    ]);
+    expect(jobsWith(/pages: write/u)).toEqual(["publish-docs.yml deploy"]);
     for (const name of names) {
       expect(block(workflow(name), "permissions", 0).join("\n")).toMatch(
         /^permissions:(?: \{\}|\n {2}contents: read)$/u,
@@ -289,6 +301,8 @@ describe("each job", () => {
       "general",
       ["contents: write", "pull-requests: write"],
     ],
+    ["publish-docs.yml", "build", undefined, undefined],
+    ["publish-docs.yml", "deploy", "github-pages", ["pages: write", "id-token: write"]],
     ["tag-release.yml", "tag-release", undefined, ["contents: write", "actions: write"]],
     ["publish-packages.yml", "dry-run", "general", ["contents: read"]],
     ["publish-packages.yml", "publish", "production", ["contents: read", "id-token: write"]],
@@ -880,6 +894,31 @@ describe("tag-release", () => {
     const publish = step(tag, "Publish the tag").lines.join("\n");
     expect(publish).toContain('workflow_id: "publish-packages.yml",');
     expect(publish).toContain("ref: `refs/tags/v${process.env.VERSION}`,");
+  });
+});
+
+describe("publish-docs", () => {
+  const build = job("publish-docs.yml", "build");
+  const deploy = job("publish-docs.yml", "deploy");
+
+  it("builds the latest release's tag, whatever ref it is run on", () => {
+    expect(runOf(step(build, "Find the latest release"))).toBe(
+      [
+        'tag="$(gh release view --json tagName --jq .tagName)"',
+        'echo "tag=$tag" >> "$GITHUB_OUTPUT"',
+      ].join("\n"),
+    );
+    expect(build).toContain("          ref: refs/tags/${{ steps.release.outputs.tag }}");
+  });
+
+  it("deploys the built site in a job of its own, which runs nothing else", () => {
+    expect(build).toContain("      - run: pnpm docs:build");
+    expect(build).toContain("          path: docs/site/.vitepress/dist");
+    expect(deploy).toContain("    needs: build");
+    expect(steps(deploy)).toHaveLength(1);
+    expect(steps(deploy)[0]?.lines).toEqual([
+      expect.stringMatching(/^ {6}- uses: actions\/deploy-pages@[0-9a-f]{40}$/u),
+    ]);
   });
 });
 
