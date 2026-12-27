@@ -243,7 +243,7 @@ describe("the workflows", () => {
     expect(holders).toEqual([
       "prepare-release.yml Push the release branch",
       "prepare-release.yml Open the release pull request",
-      "publish-docs.yml Find the release",
+      "publish-docs.yml Find the version",
       "publish-packages.yml Create the GitHub Release",
       "tag-release.yml Verify the release was merged onto the commit it was prepared on",
       "tag-release.yml Create the release tag",
@@ -901,19 +901,61 @@ describe("publish-docs", () => {
   const build = job("publish-docs.yml", "build");
   const deploy = job("publish-docs.yml", "deploy");
 
-  it("builds the tag of the release it is given, or of the latest, whatever ref it is run on", () => {
-    const input = block(block(workflow("publish-docs.yml"), "on", 0), "release", 6);
+  const made: string[] = [];
+  afterAll(() => {
+    for (const path of made) {
+      rmSync(path, { recursive: true, force: true });
+    }
+  });
+
+  /** A gh that knows the releases v0.1.0 and v0.2.0, the latest, and refuses any other name. */
+  const fakeGh = [
+    "#!/usr/bin/env bash",
+    '[ "${*:1:7}" = "release view --json tagName --jq .tagName --" ] || exit 2',
+    'case "$8" in',
+    '  "") echo v0.2.0 ;;',
+    '  v0.1.0 | v0.2.0) echo "$8" ;;',
+    '  *) echo "release not found" >&2; exit 1 ;;',
+    "esac",
+    "",
+  ].join("\n");
+
+  it.each([
+    ["", 0, "ref=refs/tags/v0.2.0\n"],
+    ["v0.1.0", 0, "ref=refs/tags/v0.1.0\n"],
+    ["main", 0, "ref=refs/heads/main\n"],
+    ["v9.9.9", 1, ""],
+    ["feat/a", 1, ""],
+    ["refs/heads/main", 1, ""],
+  ])(
+    "builds a release, the latest by default, or main and no other branch, here %j",
+    (version, status, output) => {
+      const root = mkdtempSync(join(tmpdir(), "ledgerlib-docs-"));
+      made.splice(made.length, 0, root);
+      writeFileSync(join(root, "gh"), fakeGh, { mode: 0o755 });
+      writeFileSync(join(root, "output"), "");
+      const ran = spawnSync("bash", ["-e", "-c", runOf(step(build, "Find the version")) ?? ""], {
+        env: {
+          PATH: `${root}:${process.env["PATH"] ?? ""}`,
+          GITHUB_OUTPUT: join(root, "output"),
+          VERSION: version,
+        },
+      });
+      expect({ status: ran.status, output: readFileSync(join(root, "output"), "utf8") }).toEqual({
+        status,
+        output,
+      });
+    },
+  );
+
+  it("reads the version from its input and checks out what the step found", () => {
+    const input = block(block(workflow("publish-docs.yml"), "on", 0), "version", 6);
     expect(input).toContain("        type: string");
-    expect(input.filter((line) => /required|default/u.test(line))).toEqual([]);
-    const find = step(build, "Find the release");
-    expect(envOf(find.lines, 8).get("RELEASE")).toBe("${{ inputs.release }}");
-    expect(runOf(find)).toBe(
-      [
-        'tag="$(gh release view --json tagName --jq .tagName -- "$RELEASE")"',
-        'echo "tag=$tag" >> "$GITHUB_OUTPUT"',
-      ].join("\n"),
+    expect(input.filter((line) => /^\s+(?:required|default):/u.test(line))).toEqual([]);
+    expect(envOf(step(build, "Find the version").lines, 8).get("VERSION")).toBe(
+      "${{ inputs.version }}",
     );
-    expect(build).toContain("          ref: refs/tags/${{ steps.release.outputs.tag }}");
+    expect(build).toContain("          ref: ${{ steps.version.outputs.ref }}");
   });
 
   it("deploys the built site in a job of its own, which runs nothing else", () => {

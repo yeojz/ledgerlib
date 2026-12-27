@@ -1,13 +1,16 @@
 name: publish-docs
 
-# Publishes a release's docs to GitHub Pages: the latest, which describes the version on npm, or an
-# earlier one to put its docs back. Run it by hand from the default branch; the release is an input
-# and not the ref it runs on, because v0.1.0's tag does not hold this workflow.
+# Publishes the docs to GitHub Pages, run by hand from the default branch. The latest release's docs
+# describe the version on npm, and an earlier release's can be put back. main's hold wording fixes
+# made since the release, and may also describe features npm does not have yet.
+#
+# The version is an input and not the ref the workflow runs on, because v0.1.0's tag does not hold
+# this workflow.
 on:
   workflow_dispatch:
     inputs:
-      release:
-        description: "The release to publish, such as v0.1.0; leave it empty for the latest"
+      version:
+        description: "Empty for the latest release, a release such as v0.1.0, or main, which may describe unreleased features"
         type: string
 
 permissions:
@@ -18,18 +21,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # An empty name is the latest release to gh, and one that is no release fails the step.
-      - name: Find the release
-        id: release
+      - name: Find the version
+        id: version
         env:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
-          RELEASE: ${{ inputs.release }}
+          VERSION: ${{ inputs.version }}
         run: |
-          tag="$(gh release view --json tagName --jq .tagName -- "$RELEASE")"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$VERSION" = main ]; then
+            ref=refs/heads/main
+          else
+            tag="$(gh release view --json tagName --jq .tagName -- "$VERSION")"
+            ref="refs/tags/$tag"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/tags/${{ steps.release.outputs.tag }}
+          ref: ${{ steps.version.outputs.ref }}
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
