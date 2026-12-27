@@ -5,11 +5,14 @@ import {
   buildConfig,
   readConfigFile,
   type ConfigFile,
+  type ConfigImport,
   type ConfigRequestIssue,
 } from "@ledgerlib/orchestrator/internal";
 import { findConfigFile } from "./find-config-file.js";
 
 export type ConfigIo = {
+  /** Whether this build runs only the built-in plugins, so every import line is refused before it is looked up. */
+  readonly builtinsOnly: boolean;
   readonly isFile: (path: string) => boolean;
   readonly readFile: (path: string) => string;
   /** Imports the plugin an import line names: a file inside the config file's folder, or an installed package resolved from it. */
@@ -63,6 +66,12 @@ function parentImportIssue(line: number, absolutePath: string): ConfigRequestIss
   );
 }
 
+function builtinsOnlyIssue({ specifier, line }: ConfigImport): ConfigRequestIssue {
+  return invalid(
+    `Line ${line}: This build of ledgerlib runs only the built-in plugins, so it cannot import ${JSON.stringify(specifier)}. Remove this import line, or use ledgerlib installed from npm, which can import plugins.`,
+  );
+}
+
 const linePrefix = /^Line (\d+): /u;
 
 function lineOf(issue: string): number {
@@ -87,11 +96,16 @@ function sortedByLine(issues: readonly ConfigRequestIssue[]): readonly ConfigReq
  * its lines, an import line it may not hold, and every import that cannot be found or resolved,
  * all in one refusal.
  */
-function readFile(origin: FileOrigin, io: Pick<ConfigIo, "readFile" | "checkImport">): ConfigFile {
+function readFile(
+  origin: FileOrigin,
+  io: Pick<ConfigIo, "builtinsOnly" | "readFile" | "checkImport">,
+): ConfigFile {
   const read = readConfigFile(readText(origin, io), isBuiltin);
   const { journals } = read.file;
   const issues = [...(read.ok ? [] : read.issues)];
-  if (origin.mayImport) {
+  if (io.builtinsOnly) {
+    issues.push(...journals.imports.map(builtinsOnlyIssue));
+  } else if (origin.mayImport) {
     for (const { specifier, line } of journals.imports) {
       const issue = io.checkImport(specifier, origin.absolutePath);
       if (issue !== undefined) {
@@ -140,7 +154,7 @@ function namedOrigin(path: string, startDirectory: string): FileOrigin {
 export function loadNamedConfigFile(
   path: string,
   startDirectory: string,
-  io: Pick<ConfigIo, "readFile" | "checkImport">,
+  io: Pick<ConfigIo, "builtinsOnly" | "readFile" | "checkImport">,
 ): ConfigFile {
   return readFile(namedOrigin(path, startDirectory), io);
 }

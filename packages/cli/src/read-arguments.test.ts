@@ -21,6 +21,7 @@ function recordingIo(): { io: CliIo; written: Written } {
   const written: Written = { stdout: "", stderr: "" };
   const io = {
     cwd: refuse("read the working directory"),
+    builtinsOnly: false,
     isFile: refuse("look for a file"),
     readFile: refuse("read a file"),
     readFileBytes: refuse("read a file"),

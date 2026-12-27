@@ -15,7 +15,7 @@ import { createNodeConfigIo, createNodeFolderIo } from "@ledgerlib/fs-node/inter
 import { accountsPlugin, ledgerlib, type Ledgerlib } from "@ledgerlib/plugins";
 import { runCli } from "./main.js";
 
-const { importPlugin, checkImport } = createNodeConfigIo();
+const { builtinsOnly, importPlugin, checkImport } = createNodeConfigIo();
 
 function isFile(path: string): boolean {
   try {
@@ -31,6 +31,7 @@ function runIn(cwd: string, argv: readonly string[]) {
   const exit = runCli(argv, {
     cwd: () => cwd,
     isFile,
+    builtinsOnly,
     importPlugin,
     checkImport,
     ...createNodeFolderIo(),

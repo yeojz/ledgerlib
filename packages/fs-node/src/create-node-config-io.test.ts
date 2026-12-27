@@ -31,6 +31,6 @@ describe("createNodeConfigIo", () => {
   });
 
   it("imports plugins with the shared importer of files and packages", () => {
-    expect(createNodeConfigIo().importPlugin).toBe(importPlugin);
+    expect(createNodeConfigIo()).toMatchObject({ builtinsOnly: false, importPlugin });
   });
 });
