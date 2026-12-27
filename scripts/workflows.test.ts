@@ -7,7 +7,15 @@
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -207,7 +215,7 @@ describe("the workflows", () => {
     const checkouts = allSteps.filter((found) =>
       found.lines.some((line) => line.includes("uses: actions/checkout@")),
     );
-    expect(checkouts).toHaveLength(6);
+    expect(checkouts).toHaveLength(7);
     for (const found of checkouts) {
       expect({
         where: `${found.workflow} ${found.job}`,
@@ -224,6 +232,7 @@ describe("the workflows", () => {
       .filter((found) => found.lines.some((line) => line.includes("github.token")))
       .map((found) => `${found.workflow} ${found.name}`);
     expect(holders).toEqual([
+      "prepare-release.yml Push the release branch",
       "prepare-release.yml Open the release pull request",
       "publish-packages.yml Create the GitHub Release",
       "tag-release.yml Verify the release was merged onto the commit it was prepared on",
@@ -273,9 +282,10 @@ describe("the workflows", () => {
 describe("each job", () => {
   it.each([
     ["ci.yml", "check", "test", undefined],
+    ["prepare-release.yml", "verify", "general", ["contents: read"]],
     [
       "prepare-release.yml",
-      "prepare-release",
+      "open-pull-request",
       "general",
       ["contents: write", "pull-requests: write"],
     ],
@@ -300,7 +310,8 @@ describe("each job", () => {
 });
 
 describe("prepare-release", () => {
-  const prepare = job("prepare-release.yml", "prepare-release");
+  const verify = job("prepare-release.yml", "verify");
+  const open = job("prepare-release.yml", "open-pull-request");
   const made: string[] = [];
   afterAll(() => {
     for (const path of made) {
@@ -308,14 +319,14 @@ describe("prepare-release", () => {
     }
   });
 
-  it("installs without lifecycle scripts, so no developer hook runs in the step that holds the token", () => {
-    expect(runOf(step(prepare, "Install dependencies"))).toBe(
+  it("installs without lifecycle scripts, so no developer hook runs on the release commit", () => {
+    expect(runOf(step(verify, "Install dependencies"))).toBe(
       "pnpm install --frozen-lockfile --ignore-scripts",
     );
   });
 
   it("commits the release with a message the commit-msg hook would pass, since no hook checks it there", () => {
-    const run = runOf(step(prepare, "Open the release pull request")) ?? "";
+    const run = runOf(step(verify, "Commit the release")) ?? "";
     const commit = /^git commit -m "([^"]+)" -m "([^"]+)"$/mu.exec(run);
     expect(commit).not.toBeNull();
     const message = `${commit?.[1] ?? ""}\n\n${commit?.[2] ?? ""}\n`.replaceAll(
@@ -344,45 +355,365 @@ describe("prepare-release", () => {
     ]);
   });
 
-  it("runs the gate and conformance on the release, with ledger 3.4.1 from the pinned snapshot, before it opens the pull request", () => {
-    const order = steps(prepare).map((found) => found.name);
-    expect(order.indexOf("Write the version and the changelog")).toBeLessThan(
-      order.indexOf("Check"),
-    );
-    expect(order.indexOf("Check")).toBeLessThan(order.indexOf("Open the release pull request"));
-    expect(order.indexOf("Conformance")).toBeLessThan(
-      order.indexOf("Open the release pull request"),
-    );
-    expect(runOf(step(prepare, "Conformance"))).toBe("pnpm test:conformance");
-    expect(runOf(step(prepare, "Install ledger 3.4.1"))).toContain("grep -F 'Ledger 3.4.1'");
+  it("commits the release before any dependency runs, tests that commit, then saves it", () => {
+    expect(steps(verify).map((found) => found.name)).toEqual([
+      "Checkout",
+      "Set up Node.js",
+      "Set up pnpm",
+      "Set up Nix",
+      "Install ledger 3.4.1",
+      "Install dependencies",
+      "Write the version and the changelog",
+      "Commit the release",
+      "Check",
+      "Smoke test the packed packages",
+      "Conformance",
+      "Save the tested release",
+      "Upload the tested release",
+    ]);
+    expect(runOf(step(verify, "Check"))).toBe("pnpm check");
+    expect(runOf(step(verify, "Smoke test the packed packages"))).toBe("pnpm smoke:packed");
+    expect(runOf(step(verify, "Conformance"))).toBe("pnpm test:conformance");
+  });
+
+  it("compares with ledger 3.4.1 from the pinned snapshot", () => {
+    expect(runOf(step(verify, "Install ledger 3.4.1"))).toContain("grep -F 'Ledger 3.4.1'");
     expect(envOf(workflow("prepare-release.yml"), 0).get("NIXPKGS")).toBe(
       "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1109744.4fe25e12eb9f/nixexprs.tar.zst?narHash=sha256-4/Yzr1fWTh/zBAR1tR84ZQ1Zhmor8AXwgD4AS7sPn60%3D",
     );
   });
 
-  it("installs the packed packages into a project outside the workspace and runs them, after the gate and before it opens the pull request", () => {
-    const order = steps(prepare).map((found) => found.name);
-    expect(order.indexOf("Check")).toBeGreaterThan(-1);
-    expect(order.indexOf("Check")).toBeLessThan(order.indexOf("Smoke test the packed packages"));
-    expect(order.indexOf("Smoke test the packed packages")).toBeLessThan(
-      order.indexOf("Open the release pull request"),
-    );
-    expect(runOf(step(prepare, "Smoke test the packed packages"))).toBe("pnpm smoke:packed");
+  it("hands the tested release on as an artifact, with its version and commit as job outputs", () => {
+    expect(
+      block(verify, "outputs", 4)
+        .slice(1)
+        .map((line) => line.trim()),
+    ).toEqual([
+      "version: ${{ steps.release.outputs.version }}",
+      "commit: ${{ steps.commit.outputs.commit }}",
+    ]);
+    const upload = step(verify, "Upload the tested release").lines.map((line) => line.trim());
+    expect(upload[1]).toMatch(/^uses: actions\/upload-artifact@[0-9a-f]{40}$/u);
+    expect(upload.slice(2)).toEqual([
+      "with:",
+      "name: release",
+      "path: ${{ runner.temp }}/release.bundle",
+      "if-no-files-found: error",
+      "overwrite: true",
+    ]);
+    const download = step(open, "Download the tested release").lines.map((line) => line.trim());
+    expect(download[1]).toMatch(/^uses: actions\/download-artifact@[0-9a-f]{40}$/u);
+    expect(download.slice(2)).toEqual([
+      "with:",
+      "name: release",
+      "path: ${{ runner.temp }}/release",
+      "digest-mismatch: error",
+    ]);
   });
 
-  it("refuses a release branch an earlier run left before it pushes, and opens the pull request as the bot with the label", () => {
-    const run = runOf(step(prepare, "Open the release pull request")) ?? "";
-    const lines = run.split("\n");
-    const at = (fragment: string) => lines.findIndex((line) => line.includes(fragment));
-    expect(at('node scripts/release.ts check-branch "$VERSION"')).toBeGreaterThan(
-      at("gh auth setup-git"),
+  it("opens the pull request in a job of its own, which only waits for verify and runs no dependency", () => {
+    expect(open).toContain("    needs: verify");
+    expect(steps(open).map((found) => found.name)).toEqual([
+      "Checkout",
+      "Set up Node.js",
+      "Download the tested release",
+      "Take the tested release",
+      "Push the release branch",
+      "Open the release pull request",
+    ]);
+    expect(open.filter((line) => /\b(?:pnpm|npm|npx|corepack|nix)\b/u.test(line))).toEqual([]);
+    const imports = readFileSync(join(import.meta.dirname, "release.ts"), "utf8").matchAll(
+      /\bfrom "([^"]+)"|\bimport\("([^"]+)"\)/gu,
     );
-    expect(at('node scripts/release.ts check-branch "$VERSION"')).toBeLessThan(at("git push"));
-    expect(run).toContain(
-      'git config user.email "41898282+github-actions[bot]@users.noreply.github.com"',
+    const modules = [...imports].map((found) => found[1] ?? found[2] ?? "");
+    expect(modules.length).toBeGreaterThan(0);
+    expect(modules.filter((name) => !name.startsWith("node:"))).toEqual([]);
+  });
+
+  it("holds the pull request's author to the account tag-release does", () => {
+    expect(envOf(workflow("prepare-release.yml"), 0).get("RELEASE_BOT_ID")).toBe(
+      envOf(workflow("tag-release.yml"), 0).get("RELEASE_BOT_ID"),
     );
-    expect(run).toContain('branch="release/packages-v$VERSION"');
-    expect(run).toContain("--label ci-release");
+  });
+});
+
+describe("prepare-release's steps, run as GitHub runs bash against a remote of their own", () => {
+  const bot = "41898282";
+  const branch = "release/packages-v0.1.0";
+  const made: string[] = [];
+  afterAll(() => {
+    for (const path of made) {
+      rmSync(path, { recursive: true, force: true });
+    }
+  });
+
+  /**
+   * A gh that keeps its pull requests in `$GH_PULLS`, a line of number and author's id for each,
+   * and opens none while `$GH_REFUSES` exists, as when Actions may not create pull requests.
+   */
+  const fakeGh = [
+    "#!/usr/bin/env bash",
+    'echo "gh $*" >> "$GH_CALLS"',
+    'case "$1 $2 $3" in',
+    '  "auth setup-git ") exit 0 ;;',
+    '  "api --method GET") cat "$GH_PULLS" ;;',
+    '  "api --method POST") exit 0 ;;',
+    `  "pr create --base") if [ -e "$GH_REFUSES" ]; then exit 1; fi; echo "7 ${bot}" >> "$GH_PULLS" ;;`,
+    "  *) exit 1 ;;",
+    "esac",
+    "",
+  ].join("\n");
+
+  /** A remote with one commit on main, and a runner that has finished verify on it. */
+  function release() {
+    const root = mkdtempSync(join(tmpdir(), "ledgerlib-prepare-"));
+    made.splice(made.length, 0, root);
+    const at = (name: string) => join(root, name);
+    for (const name of ["bin", "home", "source", "temp"]) {
+      mkdirSync(at(name));
+    }
+    writeFileSync(join(at("bin"), "gh"), fakeGh, { mode: 0o755 });
+    writeFileSync(at("pulls"), "");
+    const env = {
+      PATH: `${at("bin")}:${process.env["PATH"] ?? ""}`,
+      HOME: at("home"),
+      GIT_CONFIG_NOSYSTEM: "1",
+      GH_CALLS: at("calls"),
+      GH_PULLS: at("pulls"),
+      GH_REFUSES: at("refuses"),
+      GITHUB_REF_NAME: "main",
+      GITHUB_REPOSITORY: "example/ledgerlib",
+      GITHUB_REPOSITORY_OWNER: "example",
+      RELEASE_BOT_ID: bot,
+      RUNNER_TEMP: at("temp"),
+    };
+    const git = (cwd: string, ...args: readonly string[]): string => {
+      const ran = spawnSync("git", args, { cwd, env, encoding: "utf8" });
+      if (ran.status !== 0) {
+        throw new Error(`git ${args.join(" ")}: ${ran.stderr}`);
+      }
+      return ran.stdout.trim();
+    };
+    const person = ["-c", "user.name=a", "-c", "user.email=a@example.com"];
+
+    const source = at("source");
+    for (const name of ["scripts", "packages/core", "packages/cli"]) {
+      mkdirSync(join(source, name), { recursive: true });
+    }
+    writeFileSync(join(source, "package.json"), '{\n  "type": "module"\n}\n');
+    writeFileSync(
+      join(source, "scripts", "release.ts"),
+      readFileSync(join(import.meta.dirname, "release.ts"), "utf8"),
+    );
+    for (const name of ["core", "cli"]) {
+      writeFileSync(
+        join(source, "packages", name, "package.json"),
+        `{\n  "name": "@example/${name}",\n  "version": "0.0.0"\n}\n`,
+      );
+    }
+    git(source, "init", "-q", "-b", "main");
+    git(source, "add", ".");
+    git(source, ...person, "commit", "-q", "-m", "feat: a");
+    git(root, "clone", "-q", "--bare", source, "origin.git");
+    const origin = at("origin.git");
+
+    /** Runs a step of `id` in `cwd`, giving each name of its env from `values`. */
+    function run(id: string, name: string, cwd: string, values: Readonly<Record<string, string>>) {
+      const found = step(job("prepare-release.yml", id), name);
+      const output = join(at("temp"), "output");
+      writeFileSync(output, "");
+      const own = Object.fromEntries(
+        [...envOf(found.lines, 8).keys()].map((key) => {
+          const value = values[key];
+          if (value === undefined) {
+            throw new Error(`The test gives no value for ${key} in ${name}.`);
+          }
+          return [key, value];
+        }),
+      );
+      const ran = spawnSync("bash", ["-e", "-c", runOf(found) ?? ""], {
+        cwd,
+        env: { ...env, ...own, GITHUB_OUTPUT: output },
+        encoding: "utf8",
+      });
+      return {
+        status: ran.status,
+        text: `${ran.stdout}${ran.stderr}`,
+        output: readFileSync(output, "utf8"),
+      };
+    }
+
+    git(root, "clone", "-q", `file://${origin}`, "verify");
+    const shared = { DEFAULT_BRANCH: "main", GH_TOKEN: "none" };
+    const verifying = (name: string, values: Readonly<Record<string, string>>) =>
+      run("verify", name, at("verify"), values);
+    expect(
+      verifying("Write the version and the changelog", { ...shared, BUMP: "minor" }).output,
+    ).toContain("version=0.1.0\n");
+    const committed = verifying("Commit the release", { VERSION: "0.1.0" });
+    const commit = /^commit=([0-9a-f]{40})$/mu.exec(committed.output)?.[1] ?? "";
+    expect(commit).not.toBe("");
+    const values = { ...shared, VERSION: "0.1.0", COMMIT: commit };
+
+    const base = git(origin, "rev-parse", "main");
+    let tries = 0;
+    /** Runs open-pull-request in a fresh shallow checkout, as each try does, until a step fails. */
+    function openPullRequest(commitTested = commit) {
+      tries += 1;
+      const checkout = `try-${String(tries)}`;
+      git(root, "init", "-q", "-b", "main", checkout);
+      const cwd = at(checkout);
+      git(cwd, "remote", "add", "origin", `file://${origin}`);
+      git(cwd, "fetch", "-q", "--depth=1", "origin", base);
+      git(cwd, "checkout", "-q", "-B", "main", base);
+      for (const name of [
+        "Take the tested release",
+        "Push the release branch",
+        "Open the release pull request",
+      ]) {
+        const ran = run("open-pull-request", name, cwd, { ...values, COMMIT: commitTested });
+        if (ran.status !== 0) {
+          return { failed: name, text: ran.text };
+        }
+      }
+      return { failed: undefined, text: "" };
+    }
+
+    return {
+      base,
+      commit,
+      openPullRequest,
+      /** Saves the tested release and hands its bundle to the next job, as the artifact does. */
+      save: () => {
+        const saved = verifying("Save the tested release", values);
+        if (saved.status === 0) {
+          mkdirSync(join(at("temp"), "release"), { recursive: true });
+          renameSync(
+            join(at("temp"), "release.bundle"),
+            join(at("temp"), "release", "release.bundle"),
+          );
+        }
+        return saved;
+      },
+      write: (path: string, text: string) => {
+        writeFileSync(join(at("verify"), path), text);
+      },
+      git: (...args: readonly string[]) => git(origin, ...args),
+      /** Pushes a new commit on top of `from` to `to` on the remote, as a person would. */
+      pushAnother: (from: string, to: string) => {
+        git(source, "fetch", "-q", origin, from);
+        git(source, "checkout", "-q", "--detach", "FETCH_HEAD");
+        git(source, ...person, "commit", "-q", "--allow-empty", "-m", "fix: b");
+        git(source, "push", "-q", "-f", origin, `HEAD:refs/heads/${to}`);
+      },
+      refusePullRequests: (refused: boolean) => {
+        if (refused) {
+          writeFileSync(at("refuses"), "");
+        } else {
+          rmSync(at("refuses"));
+        }
+      },
+      setPulls: (text: string) => {
+        writeFileSync(at("pulls"), text);
+      },
+      pulls: () => readFileSync(at("pulls"), "utf8"),
+      calls: () => loggedCalls(at("calls")),
+    };
+  }
+
+  it("pushes the commit verify made, on the commit it was prepared on, and opens the pull request", () => {
+    const world = release();
+    expect(world.save().status).toBe(0);
+    expect(world.openPullRequest()).toEqual({ failed: undefined, text: "" });
+    expect(world.git("rev-parse", branch)).toBe(world.commit);
+    expect(world.git("rev-parse", `${branch}^`)).toBe(world.base);
+    expect(world.git("log", "-1", "--format=%an|%ae|%s", branch)).toBe(
+      `github-actions[bot]|${bot}+github-actions[bot]@users.noreply.github.com|chore(release): v0.1.0`,
+    );
+    expect(world.git("diff", "--name-only", world.base, branch).split("\n")).toEqual([
+      "CHANGELOG.md",
+      "packages/cli/package.json",
+      "packages/core/package.json",
+    ]);
+    expect(world.calls().filter((call) => call.startsWith("gh api"))).toEqual([
+      `gh api --method GET repos/example/ledgerlib/pulls -f state=open -f head=example:${branch} -f base=main --jq .[] | "\\(.number) \\(.user.id)"`,
+    ]);
+    expect(world.calls().filter((call) => call.startsWith("gh pr create"))).toEqual([
+      expect.stringMatching(
+        /^gh pr create --base main --head release\/packages-v0\.1\.0 --title chore\(release\): v0\.1\.0 --label ci-release --body-file /u,
+      ),
+    ]);
+  });
+
+  it("goes on in a second try from the branch its first try pushed", () => {
+    const world = release();
+    world.save();
+    world.refusePullRequests(true);
+    expect(world.openPullRequest().failed).toBe("Open the release pull request");
+    expect(world.git("rev-parse", branch)).toBe(world.commit);
+    expect(world.pulls()).toBe("");
+    world.refusePullRequests(false);
+    expect(world.openPullRequest()).toEqual({ failed: undefined, text: "" });
+    expect(world.git("rev-parse", branch)).toBe(world.commit);
+    expect(world.pulls()).toBe(`7 ${bot}\n`);
+  });
+
+  it("keeps a pull request the bot opened already, and puts the label on it", () => {
+    const world = release();
+    world.save();
+    world.setPulls(`5 ${bot}\n`);
+    expect(world.openPullRequest()).toEqual({ failed: undefined, text: "" });
+    const calls = world.calls();
+    expect(calls).toContain(
+      "gh api --method POST repos/example/ledgerlib/issues/5/labels -f labels[]=ci-release --silent",
+    );
+    expect(calls.filter((call) => call.startsWith("gh pr create"))).toEqual([]);
+  });
+
+  it("refuses a pull request a person opened from the branch, which tag-release would not accept", () => {
+    const world = release();
+    world.save();
+    world.setPulls("5 1\n");
+    const ran = world.openPullRequest();
+    expect(ran.failed).toBe("Open the release pull request");
+    expect(ran.text).toContain("::error::Pull request 5 was opened from");
+  });
+
+  it("refuses a branch of the release's name that holds another commit, and leaves it as it is", () => {
+    const world = release();
+    world.save();
+    world.pushAnother("main", branch);
+    const foreign = world.git("rev-parse", branch);
+    const ran = world.openPullRequest();
+    expect(ran.failed).toBe("Push the release branch");
+    expect(ran.text).toContain("which is not this run's release");
+    expect(world.git("rev-parse", branch)).toBe(foreign);
+    expect(world.pulls()).toBe("");
+  });
+
+  it("refuses once the default branch has moved, before it pushes anything", () => {
+    const world = release();
+    world.save();
+    world.pushAnother("main", "main");
+    const ran = world.openPullRequest();
+    expect(ran.failed).toBe("Push the release branch");
+    expect(ran.text).toContain("so tag-release would refuse it");
+    expect(world.git("branch", "--list", branch)).toBe("");
+  });
+
+  it("refuses a saved release that is not the commit that was tested", () => {
+    const world = release();
+    world.save();
+    const ran = world.openPullRequest("a".repeat(40));
+    expect(ran.failed).toBe("Take the tested release");
+    expect(ran.text).toContain("::error::The saved release is");
+    expect(world.git("branch", "--list", branch)).toBe("");
+  });
+
+  it("saves no release whose files the checks changed", () => {
+    const world = release();
+    world.write("CHANGELOG.md", "# Changelog\n");
+    expect(world.save().status).not.toBe(0);
   });
 });
 

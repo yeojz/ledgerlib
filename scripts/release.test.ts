@@ -6,6 +6,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import {
   changelogSection,
+  checkBase,
   checkBranch,
   checkMerged,
   checkSync,
@@ -533,27 +534,77 @@ describe("checkTag", () => {
   });
 });
 
+describe("checkBase", () => {
+  const prepared = "e".repeat(40);
+  const listing = "git ls-remote --heads origin refs/heads/main";
+  const answers = { [`git rev-parse ${head}^`]: { status: 0, stdout: `${prepared}\n` } };
+
+  it("passes while the default branch is at the commit the release was prepared on", () => {
+    const { io } = fakeIo(
+      { ...answers, [listing]: { status: 0, stdout: `${prepared}\trefs/heads/main\n` } },
+      {},
+    );
+    expect(checkBase(io, head, "main")).toBe(0);
+  });
+
+  it("refuses once the default branch has moved, and says how to recover", () => {
+    const { io, said } = fakeIo(
+      { ...answers, [listing]: { status: 0, stdout: `${"f".repeat(40)}\trefs/heads/main\n` } },
+      {},
+    );
+    expect(checkBase(io, head, "main")).toBe(1);
+    expect(said.join("\n")).toMatch(
+      /prepared on e{40}, but main is at f{40} on origin.*Close the release's pull request and delete its branch if this run made them, then run prepare-release again\./u,
+    );
+  });
+
+  it("refuses when the remote has no such branch, or cannot be read", () => {
+    const missing = fakeIo({ ...answers, [listing]: { status: 0, stdout: "" } }, {});
+    expect(checkBase(missing.io, head, "main")).toBe(1);
+    expect(missing.said.join("\n")).toMatch(/main is at no commit on origin/u);
+    const unread = fakeIo(answers, {});
+    expect(checkBase(unread.io, head, "main")).toBe(1);
+    expect(unread.said.join("\n")).toMatch(/could not be found/u);
+  });
+});
+
 describe("checkBranch", () => {
   const listing = "git ls-remote --heads origin refs/heads/release/packages-v0.1.1";
 
   it("passes when the release branch is not on the remote yet", () => {
-    expect(checkBranch(fakeIo({ [listing]: { status: 0, stdout: "" } }, {}).io, "0.1.1")).toBe(0);
+    const { io, said } = fakeIo({ [listing]: { status: 0, stdout: "" } }, {});
+    expect(checkBranch(io, "0.1.1", head)).toBe(0);
+    expect(said).toEqual([]);
   });
 
-  it("refuses a release branch an earlier run left, and says how to recover", () => {
+  it("passes when the branch holds this very release, as an earlier try of the job leaves it", () => {
     const { io, said } = fakeIo(
       { [listing]: { status: 0, stdout: `${head}\trefs/heads/release/packages-v0.1.1\n` } },
       {},
     );
-    expect(checkBranch(io, "0.1.1")).toBe(1);
+    expect(checkBranch(io, "0.1.1", head)).toBe(0);
+    expect(said).toEqual(["release/packages-v0.1.1 is on origin already with this run's release."]);
+  });
+
+  it("refuses a release branch at any other commit, and says how to recover", () => {
+    const { io, said } = fakeIo(
+      {
+        [listing]: {
+          status: 0,
+          stdout: `${"d".repeat(40)}\trefs/heads/release/packages-v0.1.1\n`,
+        },
+      },
+      {},
+    );
+    expect(checkBranch(io, "0.1.1", head)).toBe(1);
     expect(said.join("\n")).toMatch(
-      /release\/packages-v0\.1\.1 is on origin from an earlier run\. Close its pull request if it has one, delete the branch, then run prepare-release again\./u,
+      /release\/packages-v0\.1\.1 is on origin at d{40}, which is not this run's release, c{40}\. Close its pull request if it has one, delete the branch, then choose Re-run failed jobs\./u,
     );
   });
 
   it("refuses when the remote cannot be read", () => {
     const { io, said } = fakeIo({}, {});
-    expect(checkBranch(io, "0.1.1")).toBe(1);
+    expect(checkBranch(io, "0.1.1", head)).toBe(1);
     expect(said.join("\n")).toMatch(/could not be found/u);
   });
 });

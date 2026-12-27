@@ -2,7 +2,10 @@ name: prepare-release
 
 # Opens the release pull request: the next version in every package and the
 # changelog's new section, on release/packages-v<version>, once the gate and the conformance tests
-# pass on that tree. Merging it starts tag-release. Started by hand from the default branch.
+# pass on that commit. Merging it starts tag-release. Started by hand from the default branch.
+#
+# verify makes the release commit and tests it; open-pull-request pushes that very commit and opens
+# the pull request. When only the second fails, "Re-run failed jobs" repeats it without the tests.
 on:
   workflow_dispatch:
     inputs:
@@ -26,22 +29,24 @@ concurrency:
 env:
   # The nixpkgs snapshot the development environment installs ledger 3.4.1 from; apt has 3.3.2.
   NIXPKGS: "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1109744.4fe25e12eb9f/nixexprs.tar.zst?narHash=sha256-4/Yzr1fWTh/zBAR1tR84ZQ1Zhmor8AXwgD4AS7sPn60%3D"
+  # The account id of github-actions[bot], which tag-release holds the pull request's author to.
+  RELEASE_BOT_ID: "41898282"
 
 jobs:
-  prepare-release:
+  verify:
     runs-on: ubuntu-latest
     environment: general
     permissions:
-      contents: write # push the release branch
-      pull-requests: write # open the release pull request
+      contents: read
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      commit: ${{ steps.commit.outputs.commit }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Every tag and commit, to find the last release and the commits since it.
           fetch-depth: 0
-          # The install, the gate and the conformance tests run with no token in .git/config;
-          # only the last step authenticates, to push the branch and open the pull request.
           persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -56,9 +61,8 @@ jobs:
           ledger=$(nix --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths "tarball+$NIXPKGS#ledger")
           echo "$ledger/bin" >> "$GITHUB_PATH"
           "$ledger/bin/ledger" --version | head -n 1 | grep -F 'Ledger 3.4.1'
-      # No lifecycle scripts: the root's prepare script only wires the developer hooks, which
-      # would run the gate again inside the step that holds the token when it pushes. The Check
-      # step is the gate, and a test holds the release commit's message to the commit-msg check.
+      # No lifecycle scripts: the root's prepare script only wires the developer hooks, which would
+      # run on the release commit below. A test holds that commit's message to the commit-msg check.
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Write the version and the changelog
@@ -67,6 +71,19 @@ jobs:
           BUMP: ${{ inputs.bump }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: node scripts/release.ts prepare "$BUMP" "$GITHUB_REF_NAME" "$DEFAULT_BRANCH"
+      # Committed before any dependency's code runs, so the commit the job gives as its output is
+      # the release as written, and everything after this tests that commit.
+      - name: Commit the release
+        id: commit
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "release/packages-v$VERSION"
+          git add CHANGELOG.md packages/*/package.json
+          git commit -m "chore(release): v$VERSION" -m "Release $VERSION, prepared by the prepare-release workflow. CHANGELOG.md lists what changed."
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Check
         run: pnpm check
       # Installs the packed packages with npm into a project outside the workspace, then imports
@@ -75,22 +92,97 @@ jobs:
         run: pnpm smoke:packed
       - name: Conformance
         run: pnpm test:conformance
-      - name: Open the release pull request
+      # Refuses a release whose files the steps above changed, since the commit would then not be
+      # what they tested.
+      - name: Save the tested release
         env:
           VERSION: ${{ steps.release.outputs.version }}
+          COMMIT: ${{ steps.commit.outputs.commit }}
+        run: |
+          git diff --exit-code "$COMMIT"
+          git bundle create "$RUNNER_TEMP/release.bundle" "$COMMIT^..refs/heads/release/packages-v$VERSION"
+      - name: Upload the tested release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release.bundle
+          if-no-files-found: error
+          # A re-run of the whole workflow prepares the release again and replaces the earlier one.
+          overwrite: true
+
+  # Holds the token that writes, so it installs nothing: it runs git, gh and scripts/release.ts,
+  # which imports only Node.js built-ins. Every step can run again after a try that failed part way.
+  open-pull-request:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: general
+    permissions:
+      contents: write # push the release branch
+      pull-requests: write # open the release pull request
+    steps:
+      # The commit the workflow was started on, which the release commit's bundle builds on.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Download the tested release
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+          digest-mismatch: error
+      # The commit's id is a job output, which the artifact's uploader cannot change, so what is
+      # pushed is the commit verify made, with its files, parent, author and date.
+      - name: Take the tested release
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+          COMMIT: ${{ needs.verify.outputs.commit }}
+        run: |
+          git fetch "$RUNNER_TEMP/release/release.bundle" "refs/heads/release/packages-v$VERSION"
+          fetched=$(git rev-parse FETCH_HEAD)
+          if [ "$fetched" != "$COMMIT" ]; then
+            echo "::error::The saved release is $fetched, not $COMMIT, the commit that was tested"
+            exit 1
+          fi
+          git switch --detach "$COMMIT"
+      - name: Push the release branch
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+          COMMIT: ${{ needs.verify.outputs.commit }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          # tag-release refuses a release merged onto another commit than it was prepared on, so one
+          # the default branch has moved past is refused here, before there is anything to merge.
+          node scripts/release.ts check-base "$COMMIT" "$DEFAULT_BRANCH"
+          # The branch an earlier try of this job pushed holds this same commit and is kept. Any
+          # other is refused with what to do.
+          node scripts/release.ts check-branch "$VERSION" "$COMMIT"
+          git push origin "$COMMIT:refs/heads/release/packages-v$VERSION"
+      - name: Open the release pull request
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           GH_TOKEN: ${{ github.token }}
         run: |
           branch="release/packages-v$VERSION"
-          gh auth setup-git
-          # A branch an earlier run pushed, whose pull request did not open, is refused here with
-          # what to do, rather than failing the push.
-          node scripts/release.ts check-branch "$VERSION"
-          node scripts/release.ts notes "$VERSION" > "$RUNNER_TEMP/notes.md"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          git add CHANGELOG.md packages/*/package.json
-          git commit -m "chore(release): v$VERSION" -m "Release $VERSION, prepared by the prepare-release workflow. CHANGELOG.md lists what changed."
-          git push -u origin "$branch"
-          gh pr create --base "$DEFAULT_BRANCH" --head "$branch" --title "chore(release): v$VERSION" --label ci-release --body-file "$RUNNER_TEMP/notes.md"
+          opened=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=$GITHUB_REPOSITORY_OWNER:$branch" -f "base=$DEFAULT_BRANCH" --jq '.[] | "\(.number) \(.user.id)"')
+          if [ -z "$opened" ]; then
+            node scripts/release.ts notes "$VERSION" > "$RUNNER_TEMP/notes.md"
+            gh pr create --base "$DEFAULT_BRANCH" --head "$branch" --title "chore(release): v$VERSION" --label ci-release --body-file "$RUNNER_TEMP/notes.md"
+          else
+            # An earlier try opened it, perhaps without its label. tag-release accepts only one the
+            # bot opened, so a pull request a person opened from the branch is refused.
+            read -r number author <<< "$opened"
+            if [ "$author" != "$RELEASE_BOT_ID" ]; then
+              echo "::error::Pull request $number was opened from $branch by account $author, not $RELEASE_BOT_ID, so tag-release would refuse it. Close it, then choose Re-run failed jobs"
+              exit 1
+            fi
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$number/labels" -f "labels[]=ci-release" --silent
+            echo "Pull request $number is open already"
+          fi
