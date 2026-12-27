@@ -1,0 +1,61 @@
+name: publish-docs
+
+# Publishes the docs to GitHub Pages, run by hand from the default branch. The latest release's docs
+# describe the version on npm, and an earlier release's can be put back. main's hold wording fixes
+# made since the release, and may also describe features npm does not have yet.
+#
+# The version is an input and not the ref the workflow runs on, because v0.1.0's tag does not hold
+# this workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Empty for the latest release, a release such as v0.1.0, or main, which may describe unreleased features"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # An empty name is the latest release to gh, and one that is no release fails the step.
+      - name: Find the version
+        id: version
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$VERSION" = main ]; then
+            ref=refs/heads/main
+          else
+            tag="$(gh release view --json tagName --jq .tagName -- "$VERSION")"
+            ref="refs/tags/$tag"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.version.outputs.ref }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm docs:build
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: docs/site/.vitepress/dist
+
+  # A job of its own, so no dependency runs beside the OIDC token GitHub Pages asks for.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
