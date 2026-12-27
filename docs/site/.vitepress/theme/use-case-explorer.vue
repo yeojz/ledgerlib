@@ -5,6 +5,7 @@ import { movedTo } from "../trace/trace-links.ts";
 import {
   activeRow as activeOf,
   announcement,
+  litLinesOf,
   litOf,
   movedQuestion,
   outputSegments,
@@ -15,7 +16,7 @@ import {
   type RowState,
 } from "../use-cases/explorer.ts";
 import { data } from "../use-cases/use-cases.data.ts";
-import type { ExplorerQuestion, UseCaseData } from "../use-cases/use-case-data.ts";
+import type { ExplorerJournal, ExplorerQuestion, UseCaseData } from "../use-cases/use-case-data.ts";
 
 const { params } = useData();
 
@@ -37,9 +38,29 @@ const chosen = ref(0);
 const announced = ref("");
 const journalBox = ref<HTMLElement | null>(null);
 
-const question = computed(
-  (): ExplorerQuestion | undefined => useCase.value?.questions[chosen.value],
+const reportQuestions = computed(
+  () => useCase.value?.questions.filter((item) => item.section === "Questions") ?? [],
 );
+const troubleshooting = computed(() =>
+  (useCase.value?.questions ?? [])
+    .filter((item) => item.section === "Troubleshooting")
+    .map((item) => ({
+      ...item,
+      journalLines: journalOf(item.file)?.lines ?? [],
+      litLines: litLinesOf(item),
+    })),
+);
+const reportJournals = computed(
+  () =>
+    useCase.value?.journals.filter((journal) =>
+      reportQuestions.value.some((item) => item.file === journal.file),
+    ) ?? [],
+);
+const question = computed(() => reportQuestions.value[chosen.value]);
+
+function journalOf(file: string): ExplorerJournal | undefined {
+  return useCase.value?.journals.find((journal) => journal.file === file);
+}
 // A report row of the output is shown by pointing at it or focusing it, and pinned by choosing it;
 // with none shown, the whole run's lines read are lit.
 const noRow: RowState = { hovered: null, focused: null, pinned: null };
@@ -49,6 +70,16 @@ const activeRow = computed(() => activeOf(rows.value));
 const lit = computed(() =>
   question.value === undefined ? new Set<number>() : litOf(question.value, activeRow.value),
 );
+
+const highlightedLines = computed(() => {
+  const journal = question.value === undefined ? undefined : journalOf(question.value.file);
+  return (
+    journal?.lines.flatMap((text, index) => {
+      const number = index + 1;
+      return lit.value.has(number) ? [{ number, text }] : [];
+    }) ?? []
+  );
+});
 
 // The output's rows take a role, a label and tab stops only once a script runs to work them.
 const mounted = ref(false);
@@ -105,17 +136,29 @@ function onRowFocus(segment: OutputSegment): void {
   announceRow(segment);
 }
 
-function pinRow(segment: OutputSegment, by: "pointer" | "key"): void {
-  if (segment.row !== null) {
-    rows.value = toggledPin(rows.value, segment.row, by);
-    announceRow(segment);
+function pinRow(event: MouseEvent | KeyboardEvent, segment: OutputSegment): void {
+  if (segment.row === null) {
+    return;
   }
+  rows.value = toggledPin(rows.value, segment.row, event.type === "keydown" ? "key" : "pointer");
+  announceRow(segment);
+  const panel =
+    event.currentTarget instanceof HTMLElement ? event.currentTarget.closest(".panel") : null;
+  if (panel === null || rows.value.pinned === null) {
+    return;
+  }
+  void nextTick(() => {
+    const evidence = panel.querySelector(".mobile-evidence");
+    if (evidence?.getClientRects().length) {
+      evidence.scrollIntoView({ block: "nearest" });
+    }
+  });
 }
 
 function onRowKey(event: KeyboardEvent, segment: OutputSegment): void {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
-    pinRow(segment, "key");
+    pinRow(event, segment);
     return;
   }
   const move = rowMove(event.key);
@@ -145,12 +188,12 @@ function panelId(index: number): string {
 function choose(index: number): void {
   chosen.value = index;
   clearRows();
-  const next = useCase.value?.questions[index];
+  const next = reportQuestions.value[index];
   announced.value = next === undefined ? "" : announcement(next);
 }
 
 function onKey(event: KeyboardEvent): void {
-  const count = useCase.value?.questions.length ?? 0;
+  const count = reportQuestions.value.length;
   const next = count === 0 ? undefined : movedQuestion(chosen.value, event.key, count);
   if (next !== undefined) {
     event.preventDefault();
@@ -179,17 +222,22 @@ watch([chosen, activeRow], () => {
       <p class="crumb"><a :href="withBase('/use-cases/')">Use cases</a></p>
       <h1 id="use-case-title">{{ useCase.title }}</h1>
       <p class="summary" v-html="useCase.summaryHtml"></p>
-      <p class="covered" :class="`covered-${useCase.covered.toLowerCase()}`">
-        Covered: {{ useCase.covered }}
-      </p>
+      <section v-if="reportQuestions[0]" class="lead-answer" aria-labelledby="main-question">
+        <h2 id="main-question" v-html="reportQuestions[0].headingHtml"></h2>
+        <p class="caption" v-html="reportQuestions[0].captionHtml"></p>
+      </section>
     </header>
 
     <div class="explorer">
       <div class="explorer-questions">
-        <h2 class="questions-title">The questions</h2>
-        <div class="tabs" role="tablist" aria-label="Questions" @keydown="onKey">
+        <div
+          class="tabs"
+          role="tablist"
+          aria-label="Main report and follow-up questions"
+          @keydown="onKey"
+        >
           <button
-            v-for="(item, index) in useCase.questions"
+            v-for="(item, index) in reportQuestions"
             :id="tabId(index)"
             :key="item.id"
             type="button"
@@ -200,13 +248,13 @@ watch([chosen, activeRow], () => {
             :class="{ 'is-active': index === chosen }"
             @click="choose(index)"
           >
-            <small v-if="item.section === 'Troubleshooting'">Troubleshooting</small>
-            <span v-html="item.headingHtml"></span>
+            <span v-if="index === 0">Main report</span>
+            <span v-else v-html="item.headingHtml"></span>
           </button>
         </div>
 
         <div
-          v-for="(item, index) in useCase.questions"
+          v-for="(item, index) in reportQuestions"
           :id="panelId(index)"
           :key="item.id"
           class="panel"
@@ -215,13 +263,12 @@ watch([chosen, activeRow], () => {
           :aria-labelledby="tabId(index)"
           tabindex="0"
         >
-          <h3 class="panel-title">
-            <small v-if="item.section === 'Troubleshooting'">Troubleshooting</small>
-            <span v-html="item.headingHtml"></span>
-          </h3>
-          <p class="caption" v-html="item.captionHtml"></p>
+          <h3 v-if="index > 0" class="panel-title" v-html="item.headingHtml"></h3>
+          <p v-if="index > 0" class="caption" v-html="item.captionHtml"></p>
+          <p v-if="mounted && item.rows.length > 0" class="report-help">
+            Select a report row to see the journal lines behind it.
+          </p>
           <div class="terminal">
-            <pre class="command"><code>{{ item.command }}</code></pre>
             <pre
               class="output"
               :aria-label="
@@ -243,26 +290,42 @@ watch([chosen, activeRow], () => {
               @mouseenter="rows = { ...rows, hovered: segment.row }"
               @focus="onRowFocus(segment)"
               @blur="rows = { ...rows, focused: null }"
-              @click="pinRow(segment, 'pointer')"
+              @click="pinRow($event, segment)"
               @keydown="onRowKey($event, segment)"
             >{{ segment.text }}</span><span v-else class="output-rest">{{ segment.text }}</span>{{ at + 1 < segmentsOf(item).length ? "\n" : "" }}</template></code></pre>
           </div>
-          <p v-if="item.status !== 0" class="status">
-            The command ends with exit status {{ item.status }}.
+          <div v-if="index === chosen && activeRow !== null" class="mobile-evidence">
+            <p class="evidence-title">Journal lines for this row</p>
+            <div v-if="highlightedLines.length > 0" :key="activeRow" class="source evidence-lines">
+              <div v-for="line in highlightedLines" :key="line.number" class="source-line is-lit">
+                <span class="line-number" aria-hidden="true">{{ line.number }}</span
+                ><span class="line-text">{{ line.text || " " }}</span>
+              </div>
+            </div>
+            <p v-else class="report-help">This row has no matching journal lines.</p>
+          </div>
+          <p class="mobile-journal-link">
+            <a :href="`#use-case-file-${item.file}`">View the full journal</a>
           </p>
+          <details class="run-command">
+            <summary>Command to run</summary>
+            <pre class="command"><code>{{ item.command }}</code></pre>
+          </details>
         </div>
         <p class="visually-hidden" aria-live="polite">{{ announced }}</p>
       </div>
 
       <div ref="journalBox" class="explorer-journal">
         <section
-          v-for="journal in useCase.journals"
+          v-for="journal in reportJournals"
           :key="journal.file"
           class="journal"
           :class="{ 'is-active': journal.file === question?.file }"
           :aria-labelledby="`use-case-file-${journal.file}`"
         >
-          <h2 :id="`use-case-file-${journal.file}`" class="file-name">{{ journal.file }}</h2>
+          <h2 :id="`use-case-file-${journal.file}`" class="journal-title">
+            Journal <code>{{ journal.file }}</code>
+          </h2>
           <p
             v-if="journal.captionHtml !== null"
             class="journal-caption"
@@ -282,6 +345,37 @@ watch([chosen, activeRow], () => {
         </section>
       </div>
     </div>
+
+    <section v-if="troubleshooting.length > 0" class="notes" aria-labelledby="troubleshooting">
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <details v-for="item in troubleshooting" :key="item.id" class="diagnostic">
+        <summary v-html="item.headingHtml"></summary>
+        <div class="diagnostic-body">
+          <p class="caption" v-html="item.captionHtml"></p>
+          <div class="terminal">
+            <pre class="command"><code>{{ item.command }}</code></pre>
+            <pre class="output"><code>{{ item.output.join("\n") }}</code></pre>
+          </div>
+          <p v-if="item.status !== 0" class="status">
+            The command ends with exit status {{ item.status }}.
+          </p>
+          <details class="run-command">
+            <summary>View {{ item.file }}</summary>
+            <div class="source diagnostic-source">
+              <div
+                v-for="(line, index) in item.journalLines"
+                :key="index"
+                class="source-line"
+                :class="{ 'is-lit': item.litLines.has(index + 1) }"
+              >
+                <span class="line-number" aria-hidden="true">{{ index + 1 }}</span
+                ><span class="line-text">{{ line || " " }}</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
 
     <section v-if="useCase.limitsHtml.length > 0" class="notes" aria-labelledby="cannot-answer">
       <h2 id="cannot-answer">What this journal cannot answer</h2>
@@ -315,6 +409,11 @@ watch([chosen, activeRow], () => {
         </table>
       </div>
     </section>
+
+    <p class="try-it">
+      Want to try it with your own accounts?
+      <a :href="withBase('/guide/getting-started')">Write your first journal</a>.
+    </p>
   </article>
 </template>
 
@@ -388,21 +487,21 @@ h1 {
   max-width: 62ch;
 }
 
-.covered {
-  font-size: 13px;
-  font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 999px;
+.lead-answer {
+  display: grid;
+  gap: 6px;
+  max-width: 66ch;
+  margin-top: 8px;
+  padding-left: 16px;
+  border-left: 3px solid var(--vp-c-brand-1);
 }
 
-.covered-fully {
-  background: var(--vp-c-success-soft);
-  color: var(--vp-c-success-1);
-}
-
-.covered-partly {
-  background: var(--vp-c-warning-soft);
-  color: var(--vp-c-warning-1);
+.lead-answer h2 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
 .explorer {
@@ -432,7 +531,6 @@ h1 {
   min-width: 0;
 }
 
-.questions-title,
 .notes h2 {
   margin: 0;
   font-size: 22px;
@@ -477,14 +575,6 @@ h1 {
   outline-offset: 2px;
 }
 
-small {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--vp-c-text-3);
-}
-
 .panel {
   display: grid;
   gap: 14px;
@@ -524,15 +614,32 @@ pre code {
   font-size: inherit;
 }
 
-.command {
-  border-bottom: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-text-1);
-  font-weight: 600;
+.run-command {
+  border-top: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
 }
 
-.command::before {
-  content: "$ ";
-  color: var(--vp-c-text-3);
+.run-command summary {
+  width: fit-content;
+  padding: 8px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.command {
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+
+.report-help,
+.try-it {
+  color: var(--vp-c-text-2);
+}
+
+.report-help {
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .output {
@@ -548,9 +655,35 @@ pre code {
   border-radius: 4px;
 }
 
-.status {
-  font-size: 14px;
-  color: var(--vp-c-text-2);
+.mobile-evidence,
+.mobile-journal-link {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .output {
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  .mobile-evidence {
+    display: grid;
+    gap: 6px;
+  }
+
+  .evidence-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .evidence-lines {
+    max-height: 11rem;
+  }
+
+  .mobile-journal-link {
+    display: block;
+    font-size: 14px;
+  }
 }
 
 .explorer-journal {
@@ -587,11 +720,20 @@ pre code {
   min-width: 0;
 }
 
-.file-name {
+.journal-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
   margin: 0;
-  font-family: var(--vp-font-family-mono);
-  font-size: 14px;
+  font-size: 22px;
   font-weight: 600;
+}
+
+.journal-title code {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 400;
 }
 
 .journal-caption {
@@ -646,6 +788,44 @@ pre code {
 .notes {
   display: grid;
   gap: 16px;
+}
+
+.diagnostic {
+  padding: 12px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+
+.diagnostic > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diagnostic-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 12px;
+  max-width: 80ch;
+}
+
+.diagnostic .terminal {
+  border: 1px solid var(--vp-c-divider);
+}
+
+.diagnostic .command {
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.diagnostic-source {
+  margin-top: 4px;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.status {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
 }
 
 .notes ul {

@@ -1,0 +1,174 @@
+{
+  "runs": [
+    {
+      "id": "who-owes",
+      "command": "ledgerlib balance --flat dinner.journal ^Assets:Owed",
+      "status": 0,
+      "stdout": [
+        "              $24.00  Assets:Owed:Alex",
+        "              $30.00  Assets:Owed:Jo",
+        "--------------------",
+        "              $54.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "dinner.journal",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "file": "dinner.journal",
+          "from": 8,
+          "to": 11
+        },
+        {
+          "file": "dinner.journal",
+          "from": 13,
+          "to": 15
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "dinner.journal",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "file": "dinner.journal",
+              "from": 8,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "dinner.journal",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ],
+      "decoration": [3, 4]
+    },
+    {
+      "id": "my-share",
+      "command": "ledgerlib balance --flat dinner.journal ^Expenses",
+      "status": 0,
+      "stdout": [
+        "              $30.00  Expenses:Dinner",
+        "               $6.00  Expenses:Taxi",
+        "--------------------",
+        "              $36.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "dinner.journal",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "file": "dinner.journal",
+          "from": 8,
+          "to": 11
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "dinner.journal",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "dinner.journal",
+              "from": 8,
+              "to": 11
+            }
+          ]
+        }
+      ],
+      "decoration": [3, 4]
+    },
+    {
+      "id": "sam",
+      "command": "ledgerlib register dinner.journal Owed:Sam",
+      "status": 0,
+      "stdout": [
+        "2024-06-08 Dinner               Assets:Owed:Sam              $30.00       $30.00",
+        "2024-06-09 Sam pays their share Assets:Owed:Sam             $-30.00            0",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "dinner.journal",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "file": "dinner.journal",
+          "from": 13,
+          "to": 15
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "dinner.journal",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "dinner.journal",
+              "from": 13,
+              "to": 15
+            }
+          ]
+        }
+      ],
+      "decoration": []
+    }
+  ]
+}

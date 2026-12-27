@@ -1,6 +1,6 @@
 ---
 title: A mortgage and its repayments
-summary: Borrowing for a home, each repayment split into principal and interest, what is still owed and the interest paid in a year.
+summary: See how much you still owe after each payment and what an extra repayment did to your mortgage balance.
 covered: Fully
 ---
 
@@ -16,44 +16,28 @@ The loan is a negative balance on `Liabilities:Mortgage`, and each repayment bri
 
 ## Questions
 
-### What is still owed
+### How much do I still owe?
 
-How much of the mortgage is left? The [balance](../commands/balance.md) of the mortgage account is what you owe, negative because it is a liability.
+**You still owe 232,438 USD.** The report shows it with a minus sign because the mortgage is a liability.
 
 ```ledgerlib-run owed
 ledgerlib balance mortgage.journal ^Liabilities:Mortgage
 ```
 
-### Each repayment and the balance after it
+### What did the extra payment change?
 
-How has the debt come down? The [register](../commands/register.md)'s running total is the balance after each repayment, and the extra repayment in February goes to principal alone.
+**The extra 5,000 USD February payment cut what you owed from 238,494 USD to 233,494 USD.** The entire payment went towards the amount borrowed.
 
 ```ledgerlib-run repayments
 ledgerlib register mortgage.journal ^Liabilities:Mortgage
 ```
 
-### The interest paid in a year
+### How much interest did I pay in 2024?
 
-How much interest did 2024 cost? `-p 2024` limits the balance to the year's [period](../features/periods.md), leaving out the repayments of 2023.
+**You paid 2,940 USD in interest on the 2024 repayments recorded here.** The report adds the interest portion of each recorded payment that year.
 
 ```ledgerlib-run interest-2024
 ledgerlib balance -p 2024 mortgage.journal ^Expenses:Interest
-```
-
-### The interest month by month
-
-How does the interest change from month to month? `-M` gives a row for each month, and the interest steps down after the extra repayment, as less is owed.
-
-```ledgerlib-run interest-by-month
-ledgerlib register -M mortgage.journal ^Expenses:Interest
-```
-
-### What you own of the home
-
-How much of the home is yours? The home, at what you paid for it, less the mortgage is your share of it.
-
-```ledgerlib-run equity
-ledgerlib balance mortgage.journal ^Assets:Home ^Liabilities:Mortgage
 ```
 
 ## Troubleshooting

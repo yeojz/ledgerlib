@@ -26,6 +26,7 @@ const folders = readdirSync(useCasesDirectory).filter((name) =>
  * settled. A change to the count is a change to what a reader sees, so it is written here.
  */
 const expectedFallbacks: Readonly<Record<string, number>> = {
+  "dinner-with-friends": 0,
   "everyday-ledger": 0,
   investments: 0,
   "monthly-budget": 0,
@@ -95,6 +96,14 @@ describe.each(pages)("%s", (slug) => {
   it("gives the explorer a question for every run block, from its source, journals and snapshot", () => {
     const data = buildUseCaseData(readUseCaseInput(useCasesDirectory, slug));
     expect(data.questions.map((question) => question.id)).toEqual(runs.map((run) => run.id));
+  });
+
+  it("opens with a short answer and offers just two follow-up reports", () => {
+    const data = buildUseCaseData(readUseCaseInput(useCasesDirectory, slug));
+    const reports = data.questions.filter((question) => question.section === "Questions");
+    expect(reports).toHaveLength(3);
+    expect(reports[0]?.status).toBe(0);
+    expect(reports[0]?.captionHtml).toMatch(/^<strong>[^<]+<\/strong>/);
   });
 
   it("says Covered Fully exactly when ledgerlib answers every question it asks", () => {

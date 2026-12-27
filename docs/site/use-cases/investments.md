@@ -1,6 +1,6 @@
 ---
 title: Investments and lots
-summary: Shares bought in lots at different prices, a sale that closes some of them, the cost basis, the market value and the realised gain.
+summary: You bought shares at different prices and sold some of them. See what you made on the sale and what your remaining shares are worth.
 covered: Fully
 ---
 
@@ -16,44 +16,28 @@ Each purchase opens a lot with its [lot price](../features/lot-prices.md) and da
 
 ## Questions
 
-### What you hold
+### How much did I make on the sale?
 
-How many shares are left? Without a valuation flag the [balance](../commands/balance.md) counts each commodity in its own units, so the sale's 15 shares of `ACME` leave 5.
-
-```ledgerlib-run holdings
-ledgerlib balance brokerage.journal ^Assets:Brokerage
-```
-
-### What the shares cost
-
-What is the cost basis of what is left? `-B` shows each posting at what it cost, from its lot price, so the 5 `ACME` from the second lot and the 20 `BOLT` count at what was paid for them.
-
-```ledgerlib-run cost-basis
-ledgerlib balance -B brokerage.journal ^Assets:Brokerage
-```
-
-### What the shares are worth
-
-What are the shares worth at the end of June? `-V` values each commodity at its latest [price](../features/prices.md) on or before `--now`, here the `P` lines of 28 June, `200.00 USD` above their cost.
-
-```ledgerlib-run market-value
-ledgerlib balance -V --now 2024-06-30 brokerage.journal ^Assets:Brokerage
-```
-
-### The realised gain
-
-How much did the sale make? The gain posted to `Income:Gains` is negative, as income is, and `350.00 USD` is the `300.00 USD` on the first lot and the `50.00 USD` on the second.
+**You made a realised gain of 350 USD.** The report shows the gain with a minus sign because the journal records it as income.
 
 ```ledgerlib-run realised-gain
 ledgerlib balance brokerage.journal ^Income:Gains
 ```
 
-### Every purchase and sale
+### What did my remaining shares cost?
 
-What went in and out of the account? The [register](../commands/register.md) shows each lot on its own row, and its running total counts each commodity apart.
+**The shares you still hold cost 1,600 USD.** The report adds what you paid for the remaining five ACME shares and all 20 BOLT shares.
 
-```ledgerlib-run history
-ledgerlib register brokerage.journal ^Assets:Brokerage
+```ledgerlib-run cost-basis
+ledgerlib balance -B brokerage.journal ^Assets:Brokerage
+```
+
+### What are my shares worth now?
+
+**They were worth 1,800 USD at the end of June**, 200 USD more than you paid for them. The report uses the latest prices recorded by that date.
+
+```ledgerlib-run market-value
+ledgerlib balance -V --now 2024-06-30 brokerage.journal ^Assets:Brokerage
 ```
 
 ## Troubleshooting

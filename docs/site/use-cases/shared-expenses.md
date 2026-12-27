@@ -1,6 +1,6 @@
 ---
 title: Shared expenses with flatmates
-summary: Bills split between flatmates, what each one owes you and what you owe them, and settling up.
+summary: Keep track of rent, groceries and bills when different flatmates pay, and see who's settled up.
 covered: Fully
 ---
 
@@ -16,36 +16,28 @@ You share a flat with two flatmates, named by their rooms, and split each bill t
 
 ## Questions
 
-### Who owes what
+### Who still owes me?
 
-Who still owes you, and whom do you owe? The [balance](../commands/balance.md) of both groups nets them: room 3 owes you `$540.00` less the `$20.00` you owe it, and room 2 is left out because it settled.
+**Room 3 owes you $520.** They owe you $540 for rent and groceries, and you owe them $20 for your share of the internet bill.
 
 ```ledgerlib-run who-owes
 ledgerlib balance shared.journal ^Assets:Receivable ^Liabilities:Payable
 ```
 
-### One flatmate's account
+### Has Room 2 settled up?
 
-What passed between you and room 2? An account pattern matches anywhere in the name, so `Room2` picks out both its accounts, and the [register](../commands/register.md)'s running total returns to `0` when it settles.
+**Yes.** They paid you $510 after deducting the $30 you owed them for power, clearing what you owed each other.
 
 ```ledgerlib-run room-2
 ledgerlib register shared.journal Room2
 ```
 
-### Your own share of the bills
+### What did the flat cost me?
 
-What did the flat cost you? Only your share of each bill is posted to an [account](../features/accounts.md) under `Expenses`, so its balance is what you spent, whoever paid the bill.
+**Your share of the month's bills was $590.** That includes your share of each bill regardless of who paid it.
 
 ```ledgerlib-run my-share
 ledgerlib balance shared.journal ^Expenses
-```
-
-### How a settlement is written
-
-How did room 2 settle up? A word starting with `@` is a payee pattern, and [print](../commands/print.md) shows the one transfer that clears both of its accounts.
-
-```ledgerlib-run settlement
-ledgerlib print shared.journal @settles
 ```
 
 ## Troubleshooting

@@ -1,0 +1,15 @@
+2024-06-08 Dinner
+    Expenses:Dinner              $30.00
+    Assets:Owed:Alex             $30.00
+    Assets:Owed:Jo               $30.00
+    Assets:Owed:Sam              $30.00
+    Assets:Bank:Checking       -$120.00
+
+2024-06-08 Taxi home
+    ; Alex paid $24 for four people.
+    Expenses:Taxi                 $6.00
+    Assets:Owed:Alex             -$6.00
+
+2024-06-09 Sam pays their share
+    Assets:Bank:Checking         $30.00
+    Assets:Owed:Sam             -$30.00

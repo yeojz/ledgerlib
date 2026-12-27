@@ -1,198 +1,237 @@
 <script setup lang="ts">
 import { withBase } from "vitepress";
 import { data } from "../use-cases/use-cases.data.ts";
+
+const featured = data.find((useCase) => useCase.slug === "everyday-ledger");
+const firstQuestion = featured?.questions[0];
+const groups = [
+  { title: "Personal", slugs: ["dinner-with-friends", "travel-currencies", "investments"] },
+  { title: "Household", slugs: ["shared-expenses", "subscriptions", "monthly-budget", "mortgage"] },
+].map(({ title, slugs }) => ({
+  title,
+  cases: slugs.flatMap((slug) => data.filter((useCase) => useCase.slug === slug)),
+}));
 </script>
 
 <template>
-  <section class="gallery" aria-labelledby="gallery-title">
-    <div class="gallery-head">
-      <h1 id="gallery-title">Use cases</h1>
+  <main class="gallery">
+    <header class="gallery-head">
+      <h1>Keeping accounts in everyday life</h1>
       <p>
-        Each use case is one way of keeping accounts with ledgerlib: an invented journal, the
-        questions you would ask of it, and the commands that answer them. Pick one to go through its
-        questions and see which lines of the journal each answer reads.
-      </p>
-      <p class="covered-note">
-        Covered says <b>Fully</b> when ledgerlib answers every question the use case asks, and
-        <b>Partly</b> when it answers only some. Each use case ends with what its journal cannot
+        See who still owes you, where last month's money went, or which bill cost more than
+        expected. Each example starts with a question and shows the report and journal behind the
         answer.
       </p>
-    </div>
+    </header>
 
-    <ul class="cards">
-      <li v-for="useCase in data" :key="useCase.slug">
-        <a class="card" :href="withBase(`/use-cases/${useCase.slug}`)">
-          <span class="card-title">{{ useCase.title }}</span>
-          <span class="card-summary" v-html="useCase.summaryHtml"></span>
-          <span class="card-meta">
-            <span class="commands">
-              <code v-for="command in useCase.commands" :key="command">{{ command }}</code>
-            </span>
-            <span class="covered" :class="`covered-${useCase.covered.toLowerCase()}`"
-              >Covered: {{ useCase.covered }}</span
-            >
-          </span>
-          <span v-if="useCase.cannotAnswerHtml !== null" class="card-limit"
-            ><b>Cannot answer:</b> <span v-html="useCase.cannotAnswerHtml"></span
-          ></span>
+    <section v-if="featured && firstQuestion" class="featured" aria-labelledby="featured-title">
+      <div class="featured-story">
+        <h2 id="featured-title">See where your money went</h2>
+        <p>
+          Follow a household's rent and groceries from journal entries to a spending report, then
+          see what's left on the card.
+        </p>
+        <a class="featured-link" :href="withBase(`/use-cases/${featured.slug}`)">
+          Explore the everyday ledger <span aria-hidden="true">→</span>
         </a>
-      </li>
-    </ul>
-  </section>
+      </div>
+      <div class="featured-answer">
+        <h3>{{ firstQuestion.heading }}</h3>
+        <p v-html="firstQuestion.captionHtml"></p>
+      </div>
+    </section>
+
+    <section v-for="group in groups" :key="group.title" class="case-group">
+      <h2>{{ group.title }}</h2>
+      <ul class="cards">
+        <li v-for="useCase in group.cases" :key="useCase.slug">
+          <a class="card" :href="withBase(`/use-cases/${useCase.slug}`)">
+            <span class="card-title">{{ useCase.title }}</span>
+            <span class="card-summary" v-html="useCase.summaryHtml"></span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <p class="start">
+      Ready to record something of your own?
+      <a :href="withBase('/guide/getting-started')">Write your first journal</a>.
+    </p>
+  </main>
 </template>
 
 <style scoped>
 .gallery {
-  padding: clamp(32px, 6vw, 72px) 24px 72px;
-  color: var(--vp-c-text-1);
-}
-
-.gallery > * {
-  max-width: 1152px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media (min-width: 640px) {
-  .gallery {
-    padding-left: 48px;
-    padding-right: 48px;
-  }
-}
-
-@media (min-width: 960px) {
-  .gallery {
-    padding-left: 64px;
-    padding-right: 64px;
-  }
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 88px) clamp(24px, 6vw, 80px) 72px;
 }
 
 .gallery-head {
   display: grid;
-  gap: 12px;
-  margin-bottom: 40px;
+  gap: 16px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
 h1 {
-  margin: 0;
-  font-size: clamp(32px, 4.4vw, 48px);
-  line-height: 1.1;
+  max-width: 18ch;
+  font-size: clamp(38px, 6.4vw, 72px);
+  line-height: 1.02;
   font-weight: 650;
-  letter-spacing: -0.024em;
+  letter-spacing: -0.044em;
 }
 
 .gallery-head p {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.6;
+  max-width: 58ch;
   color: var(--vp-c-text-2);
-  max-width: 62ch;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.6;
 }
 
-.gallery-head .covered-note {
-  font-size: 15px;
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  background: var(--vp-c-bg-soft);
 }
 
-.gallery-head b {
-  color: var(--vp-c-text-1);
+.featured-story {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.featured-story h2 {
+  font-size: clamp(26px, 3.6vw, 42px);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.featured-story p,
+.featured-answer p {
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+.featured-link {
+  margin-top: 4px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text);
   font-weight: 600;
+}
+
+.featured-link:hover {
+  background: var(--vp-button-brand-hover-bg);
+}
+
+.featured-answer {
+  display: grid;
+  gap: 8px;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 12px;
+  background: var(--vp-c-bg);
+  box-shadow: var(--ll-shadow);
+}
+
+.featured-answer h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.featured-answer :deep(strong) {
+  color: var(--vp-c-text-1);
+}
+
+.case-group {
+  display: grid;
+  gap: 16px;
+}
+
+.case-group h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: 20px;
-  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .card {
   display: grid;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
   align-content: start;
   height: 100%;
-  padding: 22px 24px;
+  padding: 18px 20px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  background: var(--vp-c-bg-soft);
+  border-radius: 12px;
   color: inherit;
-  text-decoration: none;
-  transition: border-color 140ms ease;
 }
 
-.card:hover,
-.card:focus-visible {
+.card:hover {
   border-color: var(--vp-c-brand-1);
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
+  background: var(--vp-c-bg-soft);
 }
 
 .card-title {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.015em;
+}
+
+.card-arrow {
+  grid-area: 1 / 2;
+  color: var(--vp-c-brand-1);
 }
 
 .card-summary {
+  grid-column: 1;
   color: var(--vp-c-text-2);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.card-limit {
-  padding-top: 10px;
+.start {
+  padding-top: 18px;
   border-top: 1px solid var(--vp-c-divider);
-  font-size: 14px;
-  line-height: 1.55;
   color: var(--vp-c-text-2);
 }
 
-.card-limit b {
-  color: var(--vp-c-text-1);
-  font-weight: 600;
+.start a {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.commands {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.gallery a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
 }
 
-code {
-  font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--vp-c-default-soft);
-  color: var(--vp-c-text-1);
-}
-
-.covered {
-  font-size: 13px;
-  font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 999px;
-}
-
-.covered-fully {
-  background: var(--vp-c-success-soft);
-  color: var(--vp-c-success-1);
-}
-
-.covered-partly {
-  background: var(--vp-c-warning-soft);
-  color: var(--vp-c-warning-1);
+@media (max-width: 640px) {
+  .featured,
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

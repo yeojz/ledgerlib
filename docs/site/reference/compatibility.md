@@ -144,7 +144,7 @@ See [Journal syntax](../guide/journal-syntax.md#differences-from-ledger), [Every
 | ---------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------- |
 | A line that opens with `=`, such as `= /Food/`, and its postings | Adds its postings to each later transaction with a matching posting | Refuses it as `syntax/unexpected-text` |
 
-See [Journal syntax](../guide/journal-syntax.md#differences-from-ledger), [Monthly budget with envelopes](../use-cases/monthly-budget.md#differences-from-ledger) and [Shared expenses with flatmates](../use-cases/shared-expenses.md#differences-from-ledger).
+See [Split dinner with friends](../use-cases/dinner-with-friends.md#differences-from-ledger), [Journal syntax](../guide/journal-syntax.md#differences-from-ledger), [Monthly budget with envelopes](../use-cases/monthly-budget.md#differences-from-ledger) and [Shared expenses with flatmates](../use-cases/shared-expenses.md#differences-from-ledger).
 
 ### Other metadata forms {#other-metadata-forms}
 
@@ -821,7 +821,7 @@ See [Filters and sorting](../features/filters.md#differences-from-ledger).
 | ---------------------------------------------------------- | -------------------------- |
 | Prints dates as `%y-%b-%d` by default, such as `24-Jan-05` | Always prints `YYYY-MM-DD` |
 
-See [register](../commands/register.md#differences-from-ledger), [Everyday ledger](../use-cases/everyday-ledger.md#differences-from-ledger), [Monthly budget with envelopes](../use-cases/monthly-budget.md#differences-from-ledger), [Subscriptions and recurring bills](../use-cases/subscriptions.md#differences-from-ledger), [Shared expenses with flatmates](../use-cases/shared-expenses.md#differences-from-ledger), [Travel in other currencies](../use-cases/travel-currencies.md#differences-from-ledger), [A mortgage and its repayments](../use-cases/mortgage.md#differences-from-ledger) and [Investments and lots](../use-cases/investments.md#differences-from-ledger).
+See [Split dinner with friends](../use-cases/dinner-with-friends.md#differences-from-ledger), [register](../commands/register.md#differences-from-ledger), [Everyday ledger](../use-cases/everyday-ledger.md#differences-from-ledger), [Monthly budget with envelopes](../use-cases/monthly-budget.md#differences-from-ledger), [Subscriptions and recurring bills](../use-cases/subscriptions.md#differences-from-ledger), [Shared expenses with flatmates](../use-cases/shared-expenses.md#differences-from-ledger), [Travel in other currencies](../use-cases/travel-currencies.md#differences-from-ledger), [A mortgage and its repayments](../use-cases/mortgage.md#differences-from-ledger) and [Investments and lots](../use-cases/investments.md#differences-from-ledger).
 
 ### Repeated or backward dates {#repeated-or-backward-dates}
 
