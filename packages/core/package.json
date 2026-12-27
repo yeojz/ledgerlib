@@ -1,6 +1,6 @@
 {
   "name": "@ledgerlib/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Lossless parser into rows and columns, and plugin host, for ledger-compatible journals",
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/core#readme",
   "bugs": {

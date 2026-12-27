@@ -1,6 +1,6 @@
 {
   "name": "@ledgerlib/store",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The journal store contract for ledgerlib: its types, refusals, include path grammar, version token, memory store and contract cases",
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/store#readme",
   "bugs": {
