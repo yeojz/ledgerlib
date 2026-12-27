@@ -1,6 +1,6 @@
 {
   "name": "@ledgerlib/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Command-line tools for ledger-compatible journals",
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/cli#readme",
   "bugs": {

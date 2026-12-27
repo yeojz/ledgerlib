@@ -1,6 +1,6 @@
 {
   "name": "@ledgerlib/orchestrator",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Runs ledgerlib journal sets from a journal store and a config, and answers in one JSON response",
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/orchestrator#readme",
   "bugs": {

@@ -1,6 +1,6 @@
 {
   "name": "@ledgerlib/fs-node",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Node.js file store, config file search and package importer for ledgerlib",
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/fs-node#readme",
   "bugs": {

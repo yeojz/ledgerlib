@@ -1,6 +1,6 @@
 {
   "name": "@ledgerlib/plugins",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The built-in plugins for ledgerlib: commodities, accounts, balancing, journal-references, budget, tags, prices, uuid, balance, register, lots, instruments, format and print",
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/plugins#readme",
   "bugs": {
