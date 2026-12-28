@@ -470,7 +470,7 @@ export function toolIssues(fromInstall: readonly string[], fromBuild: readonly s
  */
 function checkCli(installed: Installed): string[] {
   const modules = join(installed.project, "node_modules");
-  const ways: ReadonlyMap<string, readonly [string, ...string[]]> = new Map([
+  const ways = new Map<string, readonly [string, ...string[]]>([
     ["the ledgerlib command", [installedBin(installed, "ledgerlib")]],
     ["@ledgerlib/cli", [process.execPath, join(modules, "@ledgerlib", "cli", "dist", "bin.js")]],
     ["the ledgerlib package", [process.execPath, join(modules, "ledgerlib", "bin.js")]],
