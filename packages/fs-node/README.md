@@ -1,6 +1,6 @@
 # @ledgerlib/fs-node
 
-The Node.js file store of [ledgerlib](https://github.com/yeojz/ledgerlib), a TypeScript toolkit for plain-text accounting journals written in a documented subset of ledger's journal syntax. `createFileStore` keeps journals as files in a folder on disk, follows their include lines there, and writes a file only at the version it read. It is the store the MCP server writes through.
+The Node.js file store of [ledgerlib](https://github.com/yeojz/ledgerlib), a double-entry, plain-text accounting system in TypeScript, based on a documented subset of [ledger-cli](https://ledger-cli.org)'s journal syntax, with extensions of its own. `createFileStore` keeps journals as files in a folder on disk, follows their include lines there, and writes a file only at the version it read. It is the store the MCP server writes through.
 
 It is a library, for Node.js 24.3 or later only. The other library packages run anywhere JavaScript runs; this one holds what needs a disk.
 

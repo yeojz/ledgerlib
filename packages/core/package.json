@@ -1,7 +1,16 @@
 {
   "name": "@ledgerlib/core",
   "version": "0.1.0",
-  "description": "Lossless parser into rows and columns, and plugin host, for ledger-compatible journals",
+  "description": "Lossless parser into rows and columns, and plugin host, of ledgerlib, a double-entry, plain-text accounting system in TypeScript, based on a subset of ledger-cli's journal syntax",
+  "keywords": [
+    "accounting",
+    "bookkeeping",
+    "double-entry",
+    "journal",
+    "ledger-cli",
+    "parser",
+    "plain-text-accounting"
+  ],
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/core#readme",
   "bugs": {
     "url": "https://github.com/yeojz/ledgerlib/issues"

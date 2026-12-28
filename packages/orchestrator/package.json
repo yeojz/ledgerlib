@@ -1,7 +1,16 @@
 {
   "name": "@ledgerlib/orchestrator",
   "version": "0.1.0",
-  "description": "Runs ledgerlib journal sets from a journal store and a config, and answers in one JSON response",
+  "description": "Runs journals from a journal store and a config, and answers in one JSON response, for ledgerlib, a double-entry, plain-text accounting system in TypeScript, based on a subset of ledger-cli's journal syntax",
+  "keywords": [
+    "accounting",
+    "bookkeeping",
+    "double-entry",
+    "journal",
+    "ledger-cli",
+    "plain-text-accounting",
+    "reports"
+  ],
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/orchestrator#readme",
   "bugs": {
     "url": "https://github.com/yeojz/ledgerlib/issues"

@@ -1,6 +1,6 @@
 # @ledgerlib/orchestrator
 
-The orchestrator of [ledgerlib](https://github.com/yeojz/ledgerlib), a TypeScript toolkit for plain-text accounting journals written in a documented subset of ledger's journal syntax. It reads journals from a journal store, runs the core and the plugins over them, and answers every request with one response: whether it worked, the report as text and as rows, the diagnostics, and the files it read. The command-line tool and the MCP server are built on it, and a program of your own calls it the same way.
+The orchestrator of [ledgerlib](https://github.com/yeojz/ledgerlib), a double-entry, plain-text accounting system in TypeScript, based on a documented subset of [ledger-cli](https://ledger-cli.org)'s journal syntax, with extensions of its own. It reads journals from a journal store, runs the core and the plugins over them, and answers every request with one response: whether it worked, the report as text and as rows, the diagnostics, and the files it read. The command-line tool and the MCP server are built on it, and a program of your own calls it the same way.
 
 It is a library. It imports no Node.js built-in, so it runs in Node.js, a browser or an edge function.
 

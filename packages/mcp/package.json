@@ -1,7 +1,18 @@
 {
   "name": "@ledgerlib/mcp",
   "version": "0.1.0",
-  "description": "MCP server for ledger-compatible journals",
+  "description": "MCP server of ledgerlib, a double-entry, plain-text accounting system in TypeScript, based on a subset of ledger-cli's journal syntax",
+  "keywords": [
+    "accounting",
+    "bookkeeping",
+    "double-entry",
+    "ledger-cli",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "personal-finance",
+    "plain-text-accounting"
+  ],
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/mcp#readme",
   "bugs": {
     "url": "https://github.com/yeojz/ledgerlib/issues"
