@@ -1,6 +1,6 @@
 {
   "name": "@ledgerlib/plugins",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The built-in plugins (commodities, accounts, balancing, journal-references, budget, tags, prices, uuid, balance, register, lots, instruments, format and print) of ledgerlib, a double-entry, plain-text accounting system in TypeScript, based on a subset of ledger-cli's journal syntax",
   "keywords": [
     "accounting",

@@ -1,6 +1,6 @@
 {
   "name": "@ledgerlib/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server of ledgerlib, a double-entry, plain-text accounting system in TypeScript, based on a subset of ledger-cli's journal syntax",
   "keywords": [
     "accounting",
