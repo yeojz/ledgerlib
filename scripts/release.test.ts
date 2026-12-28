@@ -621,7 +621,7 @@ describe("publishedManifestPaths", () => {
       )
       .toSorted();
     expect(publishedManifestPaths(root).toSorted()).toEqual(expected);
-    expect(expected).toHaveLength(7);
+    expect(expected).toHaveLength(8);
     expect(expected).toContain("packages/store/package.json");
     expect(expected).not.toContain("packages/bench/package.json");
   });
@@ -720,6 +720,45 @@ describe("publishOrder", () => {
         "@ledgerlib/core ./ledgerlib-core-1.2.0.tgz",
         "@ledgerlib/adapters ./ledgerlib-adapters-1.2.0.tgz",
         "@ledgerlib/cli ./ledgerlib-cli-1.2.0.tgz",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  // If publishing the plain name fails, every other package is on the registry by then.
+  it("publishes the plain name ledgerlib last, after the tool it runs and every other package", () => {
+    const { io, printed } = tarballWorld({
+      "./ledgerlib-1.2.0.tgz": {
+        name: "ledgerlib",
+        version: "1.2.0",
+        dependencies: { "@ledgerlib/cli": "1.2.0" },
+      },
+      "./ledgerlib-cli-1.2.0.tgz": {
+        name: "@ledgerlib/cli",
+        version: "1.2.0",
+        dependencies: { "@ledgerlib/core": "1.2.0" },
+      },
+      "./ledgerlib-core-1.2.0.tgz": { name: "@ledgerlib/core", version: "1.2.0" },
+      "./ledgerlib-mcp-1.2.0.tgz": {
+        name: "@ledgerlib/mcp",
+        version: "1.2.0",
+        dependencies: { "@ledgerlib/core": "1.2.0" },
+      },
+    });
+    expect(
+      publishOrder(io, "1.2.0", [
+        "./ledgerlib-1.2.0.tgz",
+        "./ledgerlib-cli-1.2.0.tgz",
+        "./ledgerlib-core-1.2.0.tgz",
+        "./ledgerlib-mcp-1.2.0.tgz",
+      ]),
+    ).toBe(0);
+    expect(printed.join("")).toBe(
+      [
+        "@ledgerlib/core ./ledgerlib-core-1.2.0.tgz",
+        "@ledgerlib/cli ./ledgerlib-cli-1.2.0.tgz",
+        "@ledgerlib/mcp ./ledgerlib-mcp-1.2.0.tgz",
+        "ledgerlib ./ledgerlib-1.2.0.tgz",
         "",
       ].join("\n"),
     );

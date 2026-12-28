@@ -283,6 +283,12 @@ importers:
         specifier: workspace:*
         version: link:../core
 
+  packages/ledgerlib:
+    dependencies:
+      '@ledgerlib/cli':
+        specifier: workspace:*
+        version: link:../cli
+
   packages/mcp:
     dependencies:
       '@ledgerlib/core':

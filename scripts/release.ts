@@ -1,5 +1,5 @@
 /*
- * The release workflows' steps: one version for all seven packages, raised by the Conventional
+ * The release workflows' steps: one version for every published package, raised by the Conventional
  * Commits squash-merged since the last tag or as the person releasing asks, with a changelog
  * written from the same commits. Each step is one command the workflows run:
  *

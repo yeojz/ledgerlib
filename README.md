@@ -11,6 +11,7 @@ Status: pre-alpha.
 | Package                                                        | Kind    | What it is                                                                                          | Runs on                |
 | -------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------- | ---------------------- |
 | [`@ledgerlib/cli`](./packages/cli/README.md)                   | program | The `ledgerlib` command-line tool: checks a journal, prints reports and tidies a file               | Node.js 24.3 or later  |
+| [`ledgerlib`](./packages/ledgerlib/README.md)                  | program | The plain npm name, so that `npx ledgerlib` runs the command-line tool                              | Node.js 24.3 or later  |
 | [`@ledgerlib/mcp`](./packages/mcp/README.md)                   | program | The `ledgerlib-mcp` server, which lets an MCP client read reports and write to journals in a folder | Node.js 24.3 or later  |
 | [`@ledgerlib/core`](./packages/core/README.md)                 | library | The parser into tables, and the plugin host                                                         | any JavaScript runtime |
 | [`@ledgerlib/plugins`](./packages/plugins/README.md)           | library | The built-in plugins, from balancing to every report                                                | any JavaScript runtime |
