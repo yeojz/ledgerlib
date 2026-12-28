@@ -8,7 +8,8 @@
 // the release publishes the files this test installed. It installs the tarballs with npm into a
 // new folder under the system's temporary folder,
 // and there imports every entry the manifests export, type-checks a strict TypeScript project
-// against them, runs `ledgerlib balance` through the installed bin and lists the installed
+// against them, runs `ledgerlib balance` through the installed bin, through @ledgerlib/cli and
+// through the package with the plain name ledgerlib, and lists the installed
 // `ledgerlib-mcp` server's tools over stdio. The bin's output and the tool names are compared with
 // the workspace's own build, so the artifacts are held to what the tests ran. It also refuses a
 // declaration map in a package, and any source map whose sources are neither embedded nor packed.
@@ -366,7 +367,8 @@ function givenTarballs(root: string, folder: string): Map<string, string> {
 function pack(root: string, destination: string): Map<string, string> {
   const tarballs = new Map<string, string>();
   for (const [label, path] of publishedPackages(root)) {
-    if (!existsSync(join(path, "dist"))) {
+    const { files } = readManifest(path);
+    if (Array.isArray(files) && files.includes("dist") && !existsSync(join(path, "dist"))) {
       throw new SmokeFailure(`${label} has no dist folder. Run pnpm build first.`);
     }
     const packed: unknown = JSON.parse(
@@ -462,17 +464,32 @@ export function toolIssues(fromInstall: readonly string[], fromBuild: readonly s
       ];
 }
 
+/**
+ * Runs the installed tool each way a person can reach it. Two packages provide the command, and npm
+ * links it to one of them, so each package's own file is run too.
+ */
 function checkCli(installed: Installed): string[] {
+  const modules = join(installed.project, "node_modules");
+  const ways = new Map<string, readonly [string, ...string[]]>([
+    ["the ledgerlib command", [installedBin(installed, "ledgerlib")]],
+    ["@ledgerlib/cli", [process.execPath, join(modules, "@ledgerlib", "cli", "dist", "bin.js")]],
+    ["the ledgerlib package", [process.execPath, join(modules, "ledgerlib", "bin.js")]],
+  ]);
   return [["--version"], ["balance", "household.journal"]].flatMap((args) => {
-    const fromInstall = run(installedBin(installed, "ledgerlib"), args, installed.journals);
     const fromBuild = run(
       process.execPath,
       [workspaceBin(installed, "cli"), ...args],
       installed.journals,
     );
-    const issues = cliIssues(args, fromInstall, fromBuild);
+    const issues = [...ways].flatMap(([way, [command, ...before]]) =>
+      cliIssues(args, run(command, [...before, ...args], installed.journals), fromBuild).map(
+        (issue) => `Through ${way}: ${issue}`,
+      ),
+    );
     if (issues.length === 0 && args[0] === "balance") {
-      say(`The installed ledgerlib balance printed:\n${fromInstall.trimEnd()}`);
+      say(
+        `The installed ledgerlib balance printed, through ${[...ways.keys()].join(", ")}:\n${fromBuild.trimEnd()}`,
+      );
     }
     return issues;
   });

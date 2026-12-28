@@ -90,6 +90,7 @@ The core, the plugins, the orchestrator and the store import no Node.js built-in
 | `store`        | any JavaScript runtime | the journal store's types and refusals, the include path grammar, the version token, the memory store and the store contract     |
 | `fs-node`      | Node.js                | the file store, include resolution on a disk, finding and loading the config file, importing plugins from files and packages     |
 | `cli`          | Node.js                | the `ledgerlib` binary, its store, argument reading and response rendering                                                       |
+| `ledgerlib`    | Node.js                | the plain npm name: a `ledgerlib` binary that runs `cli`'s, for `npx ledgerlib`                                                  |
 | `mcp`          | Node.js                | the `ledgerlib-mcp` binary, the tools and resources, the worker thread and its deadline                                          |
 | `bench`        | Node.js                | benchmarks; not part of any surface                                                                                              |
 
@@ -112,4 +113,5 @@ Which package imports which, and what for:
 | `cli`          | `plugins`                                  | `formatJournal`, `assignUuids`; word splitting from its internal entry                                                |
 | `mcp`          | `orchestrator`                             | `createOrchestrator`, the response; request issues, request helpers and the config's settings from its internal entry |
 | `mcp`          | `fs-node`                                  | `createFileStore`; loading the config, from its internal entry                                                        |
+| `ledgerlib`    | `cli`                                      | its built binary, `dist/bin.js`                                                                                       |
 | `bench`        | `orchestrator`, `core`, `plugins`, `store` | measuring them, as a development dependency                                                                           |

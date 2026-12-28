@@ -1,0 +1,39 @@
+{
+  "name": "ledgerlib",
+  "version": "0.1.0",
+  "description": "Runs the command-line tool of ledgerlib, a double-entry, plain-text accounting system in TypeScript, based on a subset of ledger-cli's journal syntax",
+  "keywords": [
+    "accounting",
+    "bookkeeping",
+    "cli",
+    "command-line",
+    "double-entry",
+    "ledger-cli",
+    "personal-finance",
+    "plain-text-accounting"
+  ],
+  "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/ledgerlib#readme",
+  "bugs": {
+    "url": "https://github.com/yeojz/ledgerlib/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeojz/ledgerlib.git",
+    "directory": "packages/ledgerlib"
+  },
+  "bin": {
+    "ledgerlib": "./bin.js"
+  },
+  "files": [
+    "bin.js",
+    "NOTICE"
+  ],
+  "type": "module",
+  "dependencies": {
+    "@ledgerlib/cli": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24.3"
+  }
+}

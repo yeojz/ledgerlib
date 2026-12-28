@@ -1,12 +1,14 @@
 /*
- * The published packages' manifests: one version for all seven, every dependency on another of them
- * exact, and one copy of the core in an install. A library takes the core as a peer, so it uses the
- * copy the program or project installed; a program supplies that copy as a dependency of its own.
+ * The published packages' manifests: one version for all of them, every dependency on another of
+ * them exact, and one copy of the core in an install. A library takes the core as a peer, so it uses
+ * the copy the program or project installed; a program supplies that copy as a dependency of its own.
  * The store holds nothing the core's identity matters to, so it names no package of ours, and the
  * packages that use it take it as a dependency. Each names the repository and the folder it is
  * built from, which npm's provenance check matches against the repository the publish runs in. Each
  * says on npm that ledgerlib is a double-entry, plain-text accounting system, based on a subset of
  * ledger-cli's journal syntax.
+ * The package with the plain name ledgerlib only runs the command-line tool, so it needs that one
+ * package at its own version: npx fetches a new tool only when the version it runs has changed.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,6 +29,7 @@ type Manifest = {
   readonly homepage?: unknown;
   readonly bugs?: unknown;
   readonly files?: readonly string[];
+  readonly bin?: Readonly<Record<string, string>>;
 };
 
 const packagesFolder = join(import.meta.dirname, "..", "packages");
@@ -48,7 +51,8 @@ const libraries = ["@ledgerlib/plugins", "@ledgerlib/orchestrator", "@ledgerlib/
 const programs = ["@ledgerlib/cli", "@ledgerlib/mcp"];
 const store = "@ledgerlib/store";
 const storeUsers = ["@ledgerlib/orchestrator", "@ledgerlib/fs-node", "@ledgerlib/cli"];
-const nodeOnly = ["@ledgerlib/cli", "@ledgerlib/mcp", "@ledgerlib/fs-node"];
+const plainName = "ledgerlib";
+const nodeOnly = ["@ledgerlib/cli", "@ledgerlib/mcp", "@ledgerlib/fs-node", plainName];
 const runtimeNeutral = [core, store, "@ledgerlib/plugins", "@ledgerlib/orchestrator"];
 
 function manifestOf(name: string): Manifest {
@@ -60,9 +64,9 @@ function manifestOf(name: string): Manifest {
 }
 
 describe("the published packages", () => {
-  it("are the core, the store, the libraries and the programs", () => {
+  it("are the core, the store, the libraries, the programs and the plain name", () => {
     expect(published.map((manifest) => manifest.name).toSorted()).toEqual(
-      [core, store, ...libraries, ...programs].toSorted(),
+      [core, store, ...libraries, ...programs, plainName].toSorted(),
     );
   });
 
@@ -100,12 +104,24 @@ describe("the published packages", () => {
 
   // tsc writes a declaration map beside each declaration for go-to-definition in the workspace; it
   // points at a source file the tarball does not hold, so only the declarations are published.
-  it.each(published.map((manifest) => [manifest.name, manifest] as const))(
+  it.each(
+    published
+      .filter((manifest) => manifest.name !== plainName)
+      .map((manifest) => [manifest.name, manifest] as const),
+  )(
     "%s publishes its dist folder without the declaration maps, and its NOTICE",
     (_name, manifest) => {
       expect(manifest.files).toEqual(["dist", "!dist/**/*.d.ts.map", "NOTICE"]);
     },
   );
+
+  it("give the plain name one file, which runs the command-line tool, and nothing else to install", () => {
+    const manifest = manifestOf(plainName);
+    expect(manifest.files).toEqual(["bin.js", "NOTICE"]);
+    expect(manifest.bin).toEqual({ ledgerlib: "./bin.js" });
+    expect(manifest.dependencies).toEqual({ "@ledgerlib/cli": "workspace:*" });
+    expect(manifestOf("@ledgerlib/cli").bin).toEqual({ ledgerlib: "./dist/bin.js" });
+  });
 
   it.each(published.map((manifest) => [manifest.name, manifest] as const))(
     "%s can be found on npm as plain-text accounting for ledger-cli journals",

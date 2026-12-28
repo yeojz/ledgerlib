@@ -10,6 +10,8 @@ With Node.js 24.3 or later, run this in your terminal:
 npm install --global @ledgerlib/cli
 ```
 
+To try it without installing it, put `npx` in front of each command on this page, as in `npx ledgerlib --help`.
+
 ## 2. Write your first journal
 
 Open a plain-text editor and save the following as `personal.journal`.
