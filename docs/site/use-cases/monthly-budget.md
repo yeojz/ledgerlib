@@ -1,6 +1,6 @@
 ---
 title: Monthly budget with envelopes
-summary: A monthly plan for each category, the spending set beside it, and an envelope account holding each category's money.
+summary: Compare your spending with your plan and see how much is left for food, rent and fun.
 covered: Fully
 ---
 
@@ -16,33 +16,25 @@ The plan is a periodic transaction starting with `~ monthly`, which every report
 
 ## Questions
 
-### Spending against the plan
+### Did I stay within budget in February?
 
-How did the two months keep to the plan? Without a period, `budget` covers January and February, from the first transaction to the last, so each monthly budget counts twice.
-
-```ledgerlib-run against-plan
-ledgerlib budget budget.journal ^Expenses
-```
-
-### One month against the plan
-
-How did February go? `-p` limits the report to that month: food ran over by `$70.00`, and nothing was spent on fun.
+**Food went $70 over budget.** The budgeted accounts came in $30 under plan, with a separate $50 gift purchase outside the budget.
 
 ```ledgerlib-run february
 ledgerlib budget -p 2024-02 budget.journal ^Expenses
 ```
 
-### What is left in each envelope
+### How much can I still spend?
 
-How much is still to spend in each category? The balance of the envelopes is that money, and the rent envelope is left out because it is empty.
+**You have $30 left for food and $90 for fun.** The rent envelope is empty, so it drops out of the report.
 
 ```ledgerlib-run envelopes
 ledgerlib balance budget.journal ^Assets:Envelopes
 ```
 
-### One envelope's history
+### How did I cover the food overspend?
 
-What went in and out of the food envelope? Its running total went below zero on 24 February, and the move from the fun envelope brought it back.
+**You moved $70 from fun to food.** The food envelope went below zero after a grocery trip and came back to $30 after the transfer.
 
 ```ledgerlib-run food-envelope
 ledgerlib register budget.journal Envelopes:Food

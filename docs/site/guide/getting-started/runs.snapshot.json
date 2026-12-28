@@ -1,36 +1,15 @@
 {
   "runs": [
     {
-      "id": "balance-personal",
-      "command": "ledgerlib balance personal.journal",
+      "id": "spending",
+      "command": "ledgerlib balance personal.journal \"^Expenses\"",
       "status": 0,
       "stdout": [
-        "        2,750.00 USD  Assets:Bank:Checking",
-        "       -1,000.00 USD  Equity:Opening",
-        "        1,250.00 USD  Expenses",
+        "           75.00 USD  Expenses",
         "           50.00 USD    Groceries",
-        "        1,200.00 USD    Rent",
-        "       -3,000.00 USD  Income:Salary",
+        "           25.00 USD    Transport",
         "--------------------",
-        "                   0",
-        ""
-      ],
-      "stderr": [],
-      "lines": []
-    },
-    {
-      "id": "register-personal",
-      "command": "ledgerlib register personal.journal",
-      "status": 0,
-      "stdout": [
-        "2024-01-01 Opening balance      Assets:Bank:Checking   1,000.00 USD 1,000.00 USD",
-        "                                Equity:Opening         -1,000.00 USD            0",
-        "2024-01-05 Employer             Assets:Bank:Checking   3,000.00 USD 3,000.00 USD",
-        "                                Income:Salary          -3,000.00 USD            0",
-        "2024-01-07 Grocery store        Expenses:Groceries        50.00 USD    50.00 USD",
-        "                                Assets:Bank:Checking     -50.00 USD            0",
-        "2024-01-10 Landlord             Expenses:Rent          1,200.00 USD 1,200.00 USD",
-        "                                Assets:Bank:Checking   -1,200.00 USD            0",
+        "           75.00 USD",
         ""
       ],
       "stderr": [],

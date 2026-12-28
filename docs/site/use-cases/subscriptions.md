@@ -1,6 +1,6 @@
 ---
 title: Subscriptions and recurring bills
-summary: What each recurring charge should cost, and which charges ran each month, were missed or rose.
+summary: Check which subscriptions charged this month and spot a missed payment or a price increase.
 covered: Fully
 ---
 
@@ -16,52 +16,28 @@ Each service has an account under `Expenses:Subs`, and `~ monthly` and `~ yearly
 
 ## Questions
 
-### Which charges ran each month
+### Which bills changed in March?
 
-Which services charged in each month? `register -M` adds up each account's charges by month, with a running total across them.
-
-```ledgerlib-run by-month
-ledgerlib register -M subscriptions.journal ^Expenses:Subs
-```
-
-### One month against what it should cost
-
-How did March's charges compare with the plan? Storage shows `0` against `$3.00`, video ran to 120% of its budget, and `--flat` names each service in full.
+**No storage charge was recorded, and video cost $18 against a plan of $15.** The report shows actual, planned, difference and percentage of plan, in that order.
 
 ```ledgerlib-run march
 ledgerlib budget -p 2024-03 --flat subscriptions.journal ^Expenses
 ```
 
-### The quarter against what it should cost
+### When did video get more expensive?
 
-How did the first three months of 2024 add up? `-p` leaves out December's bundle charge, and ledger without a period budgets every month up to today; with one, the two agree.
-
-```ledgerlib-run quarter
-ledgerlib budget -p "from 2024-01 to 2024-04" subscriptions.journal ^Expenses
-```
-
-### One service's history
-
-What did video cost? An account pattern matches anywhere in the name, so `Video` picks out the video postings of each bundle charge.
+**Video went from $15 to $18 in March.** Its history shows the same $15 charge in each of the three months before that.
 
 ```ledgerlib-run video
 ledgerlib register subscriptions.journal Video
 ```
 
-### The year's total
+### How much did I spend this quarter?
 
-What did the subscriptions cost in 2024? `-p 2024` limits the balance to the year, leaving out December 2023's bundle charge.
+**You spent $96 on subscriptions from January through March.** The $3 increase for video was offset by the missing $3 storage charge.
 
-```ledgerlib-run year
-ledgerlib balance -p 2024 subscriptions.journal ^Expenses
-```
-
-### Charges from one payee
-
-What does the media bundle cost? Its charges post to two accounts, so join the account pattern and the payee pattern `@Bundle` with `and`.
-
-```ledgerlib-run payee
-ledgerlib balance subscriptions.journal ^Expenses and @Bundle
+```ledgerlib-run quarter
+ledgerlib budget -p "from 2024-01 to 2024-04" subscriptions.journal ^Expenses
 ```
 
 ## Troubleshooting

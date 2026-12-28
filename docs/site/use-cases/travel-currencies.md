@@ -1,6 +1,6 @@
 ---
 title: Travel in other currencies
-summary: A trip paid in euros and yen, with cash bought abroad, card charges and its cost in your home currency.
+summary: You pay for a trip in euros and yen, using cash and a card. Work out what it cost in dollars.
 covered: Fully
 ---
 
@@ -16,44 +16,28 @@ Your home currency is `USD`, and each card charge abroad and the euros bought at
 
 ## Questions
 
-### What the trip cost in each currency
+### What did the trip cost in dollars?
 
-What did the trip cost, as it was paid? Without a valuation flag the [balance](../commands/balance.md) keeps each currency apart, so euros and yen are added up separately.
-
-```ledgerlib-run as-paid
-ledgerlib balance trip.journal ^Expenses:Trip
-```
-
-### The trip in your home currency
-
-What did the trip cost in dollars? `-X USD` gives each amount its [value](../features/valuation.md) at the latest price on or before `--now`, here the end of May.
-
-```ledgerlib-run home-currency
-ledgerlib balance -X USD --now 2024-05-31 trip.journal ^Expenses:Trip
-```
-
-### Each purchase at the price of its day
-
-What did each purchase cost in dollars on the day? The [register](../commands/register.md) values each row at its own date, so the total is `12.00 USD` below the balance above, which used the end of May's dearer euro and cheaper yen.
+**The trip cost 546 USD at purchase-date rates.** The running total adds each purchase at the price in effect on its date.
 
 ```ledgerlib-run each-day
 ledgerlib register -X USD --now 2024-05-31 trip.journal ^Expenses:Trip
 ```
 
-### What the card billed
+### What will show up on my card?
 
-What will the card statement show? Each charge on the card is in dollars, because the `@@` cost on each foreign purchase is what the card billed.
+**The card was charged 491 USD.** The journal records what the card billed for the hotel, rail pass and noodle bar.
 
 ```ledgerlib-run card
 ledgerlib register trip.journal Liabilities:Card
 ```
 
-### Cash left over and what it is worth
+### What if I use the month-end rates?
 
-What do you have left after the trip? The `150.00 EUR` of cash left is worth `180.00 USD` at the end of May's price, against the `165.00 USD` it cost at the counter.
+**The same purchases come to 558 USD at the end of May.** That report values all the spending at one date, using the latest prices on or before it.
 
-```ledgerlib-run left-over
-ledgerlib balance -X USD --now 2024-05-31 trip.journal ^Assets ^Liabilities
+```ledgerlib-run home-currency
+ledgerlib balance -X USD --now 2024-05-31 trip.journal ^Expenses:Trip
 ```
 
 ## Troubleshooting

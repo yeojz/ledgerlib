@@ -300,42 +300,6 @@
       "decoration": [6, 7]
     },
     {
-      "id": "settlement",
-      "command": "ledgerlib print shared.journal @settles",
-      "status": 0,
-      "stdout": [
-        "2024-03-31 * Room 2 settles up",
-        "    Assets:Bank:Checking             $510.00",
-        "    Liabilities:Payable:Room2         $30.00",
-        "    Assets:Receivable:Room2",
-        ""
-      ],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "shared.journal",
-          "from": 41,
-          "to": 44
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 4
-          },
-          "lines": [
-            {
-              "file": "shared.journal",
-              "from": 41,
-              "to": 44
-            }
-          ]
-        }
-      ],
-      "decoration": []
-    },
-    {
       "id": "virtual",
       "command": "ledgerlib balance virtual.journal",
       "status": 1,

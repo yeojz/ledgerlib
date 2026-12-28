@@ -1,209 +1,6 @@
 {
   "runs": [
     {
-      "id": "by-month",
-      "command": "ledgerlib register -M subscriptions.journal ^Expenses:Subs",
-      "status": 0,
-      "stdout": [
-        "2023-12-01 - 2023-12-31         Expenses:Subs:Music          $10.00       $10.00",
-        "                                Expenses:Subs:Video          $15.00       $25.00",
-        "2024-01-01 - 2024-01-31         Expenses:Subs:Domain         $12.00       $37.00",
-        "                                Expenses:Subs:Music          $10.00       $47.00",
-        "                                Expenses:Subs:Storage         $3.00       $50.00",
-        "                                Expenses:Subs:Video          $15.00       $65.00",
-        "2024-02-01 - 2024-02-29         Expenses:Subs:Music          $10.00       $75.00",
-        "                                Expenses:Subs:Storage         $3.00       $78.00",
-        "                                Expenses:Subs:Video          $15.00       $93.00",
-        "2024-03-01 - 2024-03-31         Expenses:Subs:Music          $10.00      $103.00",
-        "                                Expenses:Subs:Video          $18.00      $121.00",
-        ""
-      ],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "subscriptions.journal",
-          "from": 20,
-          "to": 23
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 25,
-          "to": 28
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 30,
-          "to": 32
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 34,
-          "to": 36
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 38,
-          "to": 41
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 43,
-          "to": 45
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 47,
-          "to": 50
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 1
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 20,
-              "to": 23
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 2,
-            "to": 2
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 20,
-              "to": 23
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 3,
-            "to": 3
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 34,
-              "to": 36
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 4,
-            "to": 4
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 5,
-            "to": 5
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 30,
-              "to": 32
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 6,
-            "to": 6
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 7,
-            "to": 7
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 8,
-            "to": 8
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 43,
-              "to": 45
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 9,
-            "to": 9
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 10,
-            "to": 10
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 11,
-            "to": 11
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        }
-      ],
-      "decoration": []
-    },
-    {
       "id": "march",
       "command": "ledgerlib budget -p 2024-03 --flat subscriptions.journal ^Expenses",
       "status": 0,
@@ -285,6 +82,96 @@
         }
       ],
       "decoration": [4, 5]
+    },
+    {
+      "id": "video",
+      "command": "ledgerlib register subscriptions.journal Video",
+      "status": 0,
+      "stdout": [
+        "2023-12-03 Media bundle         Expenses:Subs:Video          $15.00       $15.00",
+        "2024-01-03 Media bundle         Expenses:Subs:Video          $15.00       $30.00",
+        "2024-02-03 Media bundle         Expenses:Subs:Video          $15.00       $45.00",
+        "2024-03-03 Media bundle         Expenses:Subs:Video          $18.00       $63.00",
+        ""
+      ],
+      "stderr": [],
+      "lines": [
+        {
+          "file": "subscriptions.journal",
+          "from": 20,
+          "to": 23
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 25,
+          "to": 28
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 38,
+          "to": 41
+        },
+        {
+          "file": "subscriptions.journal",
+          "from": 47,
+          "to": 50
+        }
+      ],
+      "rows": [
+        {
+          "output": {
+            "from": 1,
+            "to": 1
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 20,
+              "to": 23
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 25,
+              "to": 28
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 38,
+              "to": 41
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "subscriptions.journal",
+              "from": 47,
+              "to": 50
+            }
+          ]
+        }
+      ],
+      "decoration": []
     },
     {
       "id": "quarter",
@@ -491,385 +378,6 @@
         }
       ],
       "decoration": [6, 7]
-    },
-    {
-      "id": "video",
-      "command": "ledgerlib register subscriptions.journal Video",
-      "status": 0,
-      "stdout": [
-        "2023-12-03 Media bundle         Expenses:Subs:Video          $15.00       $15.00",
-        "2024-01-03 Media bundle         Expenses:Subs:Video          $15.00       $30.00",
-        "2024-02-03 Media bundle         Expenses:Subs:Video          $15.00       $45.00",
-        "2024-03-03 Media bundle         Expenses:Subs:Video          $18.00       $63.00",
-        ""
-      ],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "subscriptions.journal",
-          "from": 20,
-          "to": 23
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 25,
-          "to": 28
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 38,
-          "to": 41
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 47,
-          "to": 50
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 1
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 20,
-              "to": 23
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 2,
-            "to": 2
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 3,
-            "to": 3
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 4,
-            "to": 4
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        }
-      ],
-      "decoration": []
-    },
-    {
-      "id": "year",
-      "command": "ledgerlib balance -p 2024 subscriptions.journal ^Expenses",
-      "status": 0,
-      "stdout": [
-        "              $96.00  Expenses:Subs",
-        "              $12.00    Domain",
-        "              $30.00    Music",
-        "               $6.00    Storage",
-        "              $48.00    Video",
-        "--------------------",
-        "              $96.00",
-        ""
-      ],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "subscriptions.journal",
-          "from": 25,
-          "to": 28
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 30,
-          "to": 32
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 34,
-          "to": 36
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 38,
-          "to": 41
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 43,
-          "to": 45
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 47,
-          "to": 50
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 1
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 30,
-              "to": 32
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 34,
-              "to": 36
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 43,
-              "to": 45
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 2,
-            "to": 2
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 34,
-              "to": 36
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 3,
-            "to": 3
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 4,
-            "to": 4
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 30,
-              "to": 32
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 43,
-              "to": 45
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 5,
-            "to": 5
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        }
-      ],
-      "decoration": [6, 7]
-    },
-    {
-      "id": "payee",
-      "command": "ledgerlib balance subscriptions.journal ^Expenses and @Bundle",
-      "status": 0,
-      "stdout": [
-        "             $103.00  Expenses:Subs",
-        "              $40.00    Music",
-        "              $63.00    Video",
-        "--------------------",
-        "             $103.00",
-        ""
-      ],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "subscriptions.journal",
-          "from": 20,
-          "to": 23
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 25,
-          "to": 28
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 38,
-          "to": 41
-        },
-        {
-          "file": "subscriptions.journal",
-          "from": 47,
-          "to": 50
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 1
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 20,
-              "to": 23
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 2,
-            "to": 2
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 20,
-              "to": 23
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 3,
-            "to": 3
-          },
-          "lines": [
-            {
-              "file": "subscriptions.journal",
-              "from": 20,
-              "to": 23
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 25,
-              "to": 28
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 38,
-              "to": 41
-            },
-            {
-              "file": "subscriptions.journal",
-              "from": 47,
-              "to": 50
-            }
-          ]
-        }
-      ],
-      "decoration": [4, 5]
     },
     {
       "id": "side-by-side",

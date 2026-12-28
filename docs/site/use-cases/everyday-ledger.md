@@ -1,6 +1,6 @@
 ---
 title: Everyday ledger
-summary: A household's bank accounts, card and spending in one journal, with every account declared.
+summary: See where the money went this month and what is left on your credit card.
 covered: Fully
 ---
 
@@ -16,52 +16,28 @@ Every account is declared at the top, and a rule refuses any account that is not
 
 ## Questions
 
-### The whole journal at a glance
+### Where did my money go in February?
 
-What does each top-level account hold? `--depth 1` folds every account into its top-level name, and the total is `0` because every transaction balanced.
-
-```ledgerlib-run glance
-ledgerlib balance --depth 1 accounts.journal
-```
-
-### What you have and what you owe
-
-What is the owner worth? The `^` anchors each pattern at the start of the name, so only `Assets` and `Liabilities` count.
-
-```ledgerlib-run have-and-owe
-ledgerlib balance accounts.journal ^Assets ^Liabilities
-```
-
-### Where the money went in one month
-
-Where did February's money go? `-p` limits the report to that month.
+**You spent 1,290 USD**, with 1,200 USD for rent and 90 USD for groceries. Paying off January's card charges and moving money to savings leave February's spending unchanged.
 
 ```ledgerlib-run one-month
 ledgerlib balance -p 2024-02 accounts.journal ^Expenses
 ```
 
-### Spending month by month
+### What is left on my card?
 
-How does spending add up over the months? `-M` gives a block for each month, with a running total across them.
-
-```ledgerlib-run by-month
-ledgerlib register -M accounts.journal ^Expenses
-```
-
-### What happened on the card
-
-What went through the card? The running total returns to `0` when the card is paid in full.
+**You owe 90 USD.** Your February payment cleared the January charges, and the next grocery trip put 90 USD back on the card.
 
 ```ledgerlib-run card
 ledgerlib register accounts.journal Liabilities:Card
 ```
 
-### The transactions with one payee
+### How much do I have after debts?
 
-What did the owner buy at the grocery store? A word starting with `@` is a payee pattern, and `print` shows the matching transactions as journal text.
+**You have 9,340 USD after subtracting what you owe.** The report adds checking and savings, then takes off the card balance.
 
-```ledgerlib-run payee
-ledgerlib print accounts.journal @Grocery
+```ledgerlib-run have-and-owe
+ledgerlib balance accounts.journal ^Assets ^Liabilities
 ```
 
 ## Troubleshooting

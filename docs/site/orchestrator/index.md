@@ -12,18 +12,7 @@ npm install @ledgerlib/orchestrator @ledgerlib/store @ledgerlib/core
 
 `@ledgerlib/core` is a peer dependency. The file store is in `@ledgerlib/fs-node`; install it as well for a program that reads journals from disk.
 
-### From a clone
-
-To use the packages from a clone of the repository instead, clone it and build it, as [getting started](../guide/getting-started.md) does:
-
-```sh
-git clone https://github.com/yeojz/ledgerlib.git
-cd ledgerlib
-pnpm install
-pnpm build
-```
-
-A program inside the clone then imports the built packages by name, as the examples on these pages do. Node runs a TypeScript file such as these examples directly, with `node first.ts`.
+To use the packages from a clone, follow [Build from source](../developers/index.md#build-from-source). Within the clone, import the built packages by name and run the TypeScript examples directly with Node, for example `node first.ts`.
 
 A program imports only the public entries: `@ledgerlib/core`, `@ledgerlib/plugins`, `@ledgerlib/orchestrator`, `@ledgerlib/store` and its `contract`, and `@ledgerlib/fs-node`. What a version promises covers only those. The orchestrator, the plugins and fs-node also each have an internal entry, such as `@ledgerlib/orchestrator/internal`, for what the packages share with each other; a program should not use it, and it may change in any release. The core's `columns` entry is documented for plugins, and its layout may change in any release too. The command-line tool and the MCP server are programs and export nothing.
 

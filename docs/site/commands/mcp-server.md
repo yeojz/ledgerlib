@@ -34,7 +34,7 @@ Install the server from npm, which puts `ledgerlib-mcp` on your `PATH`:
 npm install --global @ledgerlib/mcp
 ```
 
-From a clone of the repository, built as [Getting started](../guide/getting-started.md) describes, the build writes the server to `packages/mcp/dist/bin.js`, and `node` runs it in place of `ledgerlib-mcp`:
+After [building from source](../developers/index.md#build-from-source), run the server with Node.
 
 ```sh
 node packages/mcp/dist/bin.js <folder> [--config <path>]

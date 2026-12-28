@@ -1,4 +1,4 @@
-import { defineConfig } from "vitepress";
+import { defineConfig, type DefaultTheme } from "vitepress";
 import { pageLinks } from "./page-links.ts";
 import { useCaseReload } from "./use-cases/dev-reload.ts";
 import { useCaseBlocks } from "./use-cases/render.ts";
@@ -20,6 +20,128 @@ const plugins = [
   "uuid",
   "format",
   "print",
+];
+
+const developerReference = [
+  { text: "Writing a plugin", link: "/reference/writing-a-plugin" },
+  { text: "Composing plugins", link: "/reference/composing-plugins" },
+  { text: "Importing plugins", link: "/reference/importing-plugins" },
+  { text: "The tables", link: "/reference/tables" },
+  { text: "The response", link: "/reference/response" },
+];
+
+const developerPaths = [
+  "/developers/",
+  "/orchestrator/",
+  "/plugins/",
+  ...developerReference.map(({ link }) => link),
+];
+
+const journalSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: "Getting started",
+    items: [
+      { text: "Your first journal", link: "/guide/getting-started" },
+      { text: "Journal syntax", link: "/guide/journal-syntax" },
+    ],
+  },
+  {
+    text: "Writing journals and running reports",
+    collapsed: true,
+    items: [
+      { text: "Basic features", link: "/features/" },
+      { text: "Transactions", link: "/features/transactions" },
+      { text: "Balancing", link: "/features/balancing" },
+      { text: "Accounts", link: "/features/accounts" },
+      { text: "Commodities and amounts", link: "/features/commodities" },
+      { text: "Prices", link: "/features/prices" },
+      { text: "Valuation", link: "/features/valuation" },
+      { text: "Periods", link: "/features/periods" },
+      { text: "Filters and sorting", link: "/features/filters" },
+      { text: "Costs", link: "/features/costs" },
+      { text: "Lot prices", link: "/features/lot-prices" },
+      { text: "Mistakes in a journal", link: "/features/mistakes" },
+      { text: "Include lines", link: "/features/include" },
+      { text: "Periodic transactions", link: "/features/periodic-transactions" },
+    ],
+  },
+  {
+    text: "ledgerlib extensions",
+    collapsed: true,
+    items: [
+      { text: "Overview", link: "/extensions/" },
+      { text: "Journal sets", link: "/extensions/journal-sets" },
+      { text: "Journal references", link: "/extensions/journal-references" },
+      { text: "Frontmatter", link: "/extensions/frontmatter" },
+      { text: "Rule severities", link: "/extensions/rule-severities" },
+      { text: "Plugin options", link: "/extensions/plugin-options" },
+      { text: "Lot booking", link: "/extensions/booking" },
+      { text: "Dated instruments", link: "/extensions/instruments" },
+    ],
+  },
+  {
+    text: "Reference",
+    collapsed: true,
+    items: [
+      { text: "Overview", link: "/reference/" },
+      { text: "Diagnostics", link: "/reference/diagnostics" },
+      { text: "Config", link: "/reference/configuration" },
+      { text: "Compatibility with ledger", link: "/reference/compatibility" },
+    ],
+  },
+];
+
+const developerSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: "Developers",
+    items: [{ text: "Overview", link: "/developers/" }],
+  },
+  {
+    text: "Using ledgerlib in TypeScript",
+    items: [
+      { text: "First TypeScript example", link: "/orchestrator/" },
+      { text: "Reading", link: "/orchestrator/reading" },
+      { text: "Writing", link: "/orchestrator/writing" },
+      { text: "Journal stores", link: "/orchestrator/stores" },
+      { text: "In a browser", link: "/orchestrator/browser" },
+    ],
+  },
+  { text: "Developer reference", items: developerReference },
+  {
+    text: "Built-in plugins",
+    collapsed: true,
+    items: [
+      { text: "Overview", link: "/plugins/" },
+      ...plugins.map((name) => ({ text: name, link: `/plugins/${name}` })),
+    ],
+  },
+];
+
+const commandSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: "Commands",
+    items: [
+      { text: "Overview", link: "/commands/" },
+      { text: "format", link: "/commands/format" },
+      { text: "balance", link: "/commands/balance" },
+      { text: "register", link: "/commands/register" },
+      { text: "budget", link: "/commands/budget" },
+      { text: "lots", link: "/commands/lots" },
+      { text: "instruments", link: "/commands/instruments" },
+      { text: "transactions", link: "/commands/transactions" },
+      { text: "print", link: "/commands/print" },
+      { text: "uuid", link: "/commands/uuid" },
+      { text: "plugins", link: "/commands/plugins" },
+      {
+        text: "MCP server",
+        link: "/commands/mcp-server",
+        items: [
+          { text: "Reading reports", link: "/commands/mcp-server/reading" },
+          { text: "Writing to a journal", link: "/commands/mcp-server/writing" },
+        ],
+      },
+    ],
+  },
 ];
 
 export default defineConfig({
@@ -61,107 +183,21 @@ export default defineConfig({
       {
         text: "Getting started",
         link: "/guide/getting-started",
-        activeMatch: "^/(guide|features|extensions|orchestrator|plugins|reference)/",
+        activeMatch: "^/(guide|features|extensions)/",
       },
       { text: "Use cases", link: "/use-cases/" },
-      { text: "Commands", link: "/commands/", activeMatch: "^/commands/" },
+      { text: "CLI / MCP", link: "/commands/", activeMatch: "^/commands/" },
+      {
+        text: "Developers",
+        link: "/developers/",
+        activeMatch: `^(?:${developerPaths.join("|")})`,
+      },
       { text: "Source", link: "https://github.com/yeojz/ledgerlib" },
     ],
-    sidebar: [
-      {
-        text: "Getting started",
-        items: [
-          { text: "Getting started", link: "/guide/getting-started" },
-          { text: "Journal syntax", link: "/guide/journal-syntax" },
-        ],
-      },
-      {
-        text: "Basic features",
-        items: [
-          { text: "Overview", link: "/features/" },
-          { text: "Transactions", link: "/features/transactions" },
-          { text: "Balancing", link: "/features/balancing" },
-          { text: "Accounts", link: "/features/accounts" },
-          { text: "Commodities and amounts", link: "/features/commodities" },
-          { text: "Prices", link: "/features/prices" },
-          { text: "Valuation", link: "/features/valuation" },
-          { text: "Periods", link: "/features/periods" },
-          { text: "Filters and sorting", link: "/features/filters" },
-          { text: "Costs", link: "/features/costs" },
-          { text: "Lot prices", link: "/features/lot-prices" },
-          { text: "Mistakes in a journal", link: "/features/mistakes" },
-          { text: "Include lines", link: "/features/include" },
-          { text: "Periodic transactions", link: "/features/periodic-transactions" },
-        ],
-      },
-      {
-        text: "ledgerlib extensions",
-        items: [
-          { text: "Overview", link: "/extensions/" },
-          { text: "Journal sets", link: "/extensions/journal-sets" },
-          { text: "Journal references", link: "/extensions/journal-references" },
-          { text: "Frontmatter", link: "/extensions/frontmatter" },
-          { text: "Rule severities", link: "/extensions/rule-severities" },
-          { text: "Plugin options", link: "/extensions/plugin-options" },
-          { text: "Lot booking", link: "/extensions/booking" },
-          { text: "Dated instruments", link: "/extensions/instruments" },
-        ],
-      },
-      {
-        text: "In a program",
-        items: [
-          { text: "Overview", link: "/orchestrator/" },
-          { text: "Reading", link: "/orchestrator/reading" },
-          { text: "Writing", link: "/orchestrator/writing" },
-          { text: "Journal stores", link: "/orchestrator/stores" },
-          { text: "In a browser", link: "/orchestrator/browser" },
-        ],
-      },
-      {
-        text: "Plugins",
-        items: [
-          { text: "Overview", link: "/plugins/" },
-          ...plugins.map((name) => ({ text: name, link: `/plugins/${name}` })),
-        ],
-      },
-      {
-        text: "Reference",
-        items: [
-          { text: "Overview", link: "/reference/" },
-          { text: "Diagnostics", link: "/reference/diagnostics" },
-          { text: "Config", link: "/reference/configuration" },
-          { text: "Composing plugins", link: "/reference/composing-plugins" },
-          { text: "Importing plugins", link: "/reference/importing-plugins" },
-          { text: "Writing a plugin", link: "/reference/writing-a-plugin" },
-          { text: "The tables", link: "/reference/tables" },
-          { text: "The response", link: "/reference/response" },
-          { text: "Compatibility with ledger", link: "/reference/compatibility" },
-        ],
-      },
-      {
-        text: "Commands",
-        items: [
-          { text: "Overview", link: "/commands/" },
-          { text: "format", link: "/commands/format" },
-          { text: "balance", link: "/commands/balance" },
-          { text: "register", link: "/commands/register" },
-          { text: "budget", link: "/commands/budget" },
-          { text: "lots", link: "/commands/lots" },
-          { text: "instruments", link: "/commands/instruments" },
-          { text: "transactions", link: "/commands/transactions" },
-          { text: "print", link: "/commands/print" },
-          { text: "uuid", link: "/commands/uuid" },
-          { text: "plugins", link: "/commands/plugins" },
-          {
-            text: "MCP server",
-            link: "/commands/mcp-server",
-            items: [
-              { text: "Reading reports", link: "/commands/mcp-server/reading" },
-              { text: "Writing to a journal", link: "/commands/mcp-server/writing" },
-            ],
-          },
-        ],
-      },
-    ],
+    sidebar: {
+      "/": journalSidebar,
+      "/commands/": commandSidebar,
+      ...Object.fromEntries(developerPaths.map((path) => [path, developerSidebar])),
+    },
   },
 });

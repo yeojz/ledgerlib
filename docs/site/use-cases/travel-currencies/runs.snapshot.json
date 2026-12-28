@@ -1,281 +1,6 @@
 {
   "runs": [
     {
-      "id": "as-paid",
-      "command": "ledgerlib balance trip.journal ^Expenses:Trip",
-      "status": 0,
-      "stdout": [
-        "          350.00 EUR",
-        "          23,000 JPY  Expenses:Trip",
-        "           30.00 EUR",
-        "           3,000 JPY    Food",
-        "          300.00 EUR    Lodging",
-        "           20.00 EUR    Museums",
-        "          20,000 JPY    Transport",
-        "--------------------",
-        "          350.00 EUR",
-        "          23,000 JPY",
-        ""
-      ],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "trip.journal",
-          "from": 27,
-          "to": 29
-        },
-        {
-          "file": "trip.journal",
-          "from": 31,
-          "to": 33
-        },
-        {
-          "file": "trip.journal",
-          "from": 35,
-          "to": 37
-        },
-        {
-          "file": "trip.journal",
-          "from": 39,
-          "to": 41
-        },
-        {
-          "file": "trip.journal",
-          "from": 43,
-          "to": 45
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 2
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 27,
-              "to": 29
-            },
-            {
-              "file": "trip.journal",
-              "from": 31,
-              "to": 33
-            },
-            {
-              "file": "trip.journal",
-              "from": 35,
-              "to": 37
-            },
-            {
-              "file": "trip.journal",
-              "from": 39,
-              "to": 41
-            },
-            {
-              "file": "trip.journal",
-              "from": 43,
-              "to": 45
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 3,
-            "to": 4
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 31,
-              "to": 33
-            },
-            {
-              "file": "trip.journal",
-              "from": 43,
-              "to": 45
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 5,
-            "to": 5
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 27,
-              "to": 29
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 6,
-            "to": 6
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 35,
-              "to": 37
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 7,
-            "to": 7
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 39,
-              "to": 41
-            }
-          ]
-        }
-      ],
-      "decoration": [8, 9, 10]
-    },
-    {
-      "id": "home-currency",
-      "command": "ledgerlib balance -X USD --now 2024-05-31 trip.journal ^Expenses:Trip",
-      "status": 0,
-      "stdout": [
-        "          558.00 USD  Expenses:Trip",
-        "           54.00 USD    Food",
-        "          360.00 USD    Lodging",
-        "           24.00 USD    Museums",
-        "          120.00 USD    Transport",
-        "--------------------",
-        "          558.00 USD",
-        ""
-      ],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "trip.journal",
-          "from": 27,
-          "to": 29
-        },
-        {
-          "file": "trip.journal",
-          "from": 31,
-          "to": 33
-        },
-        {
-          "file": "trip.journal",
-          "from": 35,
-          "to": 37
-        },
-        {
-          "file": "trip.journal",
-          "from": 39,
-          "to": 41
-        },
-        {
-          "file": "trip.journal",
-          "from": 43,
-          "to": 45
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 1
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 27,
-              "to": 29
-            },
-            {
-              "file": "trip.journal",
-              "from": 31,
-              "to": 33
-            },
-            {
-              "file": "trip.journal",
-              "from": 35,
-              "to": 37
-            },
-            {
-              "file": "trip.journal",
-              "from": 39,
-              "to": 41
-            },
-            {
-              "file": "trip.journal",
-              "from": 43,
-              "to": 45
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 2,
-            "to": 2
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 31,
-              "to": 33
-            },
-            {
-              "file": "trip.journal",
-              "from": 43,
-              "to": 45
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 3,
-            "to": 3
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 27,
-              "to": 29
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 4,
-            "to": 4
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 35,
-              "to": 37
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 5,
-            "to": 5
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 39,
-              "to": 41
-            }
-          ]
-        }
-      ],
-      "decoration": [6, 7]
-    },
-    {
       "id": "each-day",
       "command": "ledgerlib register -X USD --now 2024-05-31 trip.journal ^Expenses:Trip",
       "status": 0,
@@ -456,30 +181,21 @@
       "decoration": []
     },
     {
-      "id": "left-over",
-      "command": "ledgerlib balance -X USD --now 2024-05-31 trip.journal ^Assets ^Liabilities",
+      "id": "home-currency",
+      "command": "ledgerlib balance -X USD --now 2024-05-31 trip.journal ^Expenses:Trip",
       "status": 0,
       "stdout": [
-        "        2,960.00 USD  Assets",
-        "        2,780.00 USD    Bank:Checking",
-        "          180.00 USD    Cash:EUR",
-        "         -491.00 USD  Liabilities:Card",
+        "          558.00 USD  Expenses:Trip",
+        "           54.00 USD    Food",
+        "          360.00 USD    Lodging",
+        "           24.00 USD    Museums",
+        "          120.00 USD    Transport",
         "--------------------",
-        "        2,469.00 USD",
+        "          558.00 USD",
         ""
       ],
       "stderr": [],
       "lines": [
-        {
-          "file": "trip.journal",
-          "from": 19,
-          "to": 21
-        },
-        {
-          "file": "trip.journal",
-          "from": 23,
-          "to": 25
-        },
         {
           "file": "trip.journal",
           "from": 27,
@@ -515,77 +231,18 @@
           "lines": [
             {
               "file": "trip.journal",
-              "from": 19,
-              "to": 21
-            },
-            {
-              "file": "trip.journal",
-              "from": 23,
-              "to": 25
-            },
-            {
-              "file": "trip.journal",
-              "from": 31,
-              "to": 33
-            },
-            {
-              "file": "trip.journal",
-              "from": 35,
-              "to": 37
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 2,
-            "to": 2
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 19,
-              "to": 21
-            },
-            {
-              "file": "trip.journal",
-              "from": 23,
-              "to": 25
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 3,
-            "to": 3
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
-              "from": 23,
-              "to": 25
-            },
-            {
-              "file": "trip.journal",
-              "from": 31,
-              "to": 33
-            },
-            {
-              "file": "trip.journal",
-              "from": 35,
-              "to": 37
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 4,
-            "to": 4
-          },
-          "lines": [
-            {
-              "file": "trip.journal",
               "from": 27,
               "to": 29
+            },
+            {
+              "file": "trip.journal",
+              "from": 31,
+              "to": 33
+            },
+            {
+              "file": "trip.journal",
+              "from": 35,
+              "to": 37
             },
             {
               "file": "trip.journal",
@@ -598,9 +255,66 @@
               "to": 45
             }
           ]
+        },
+        {
+          "output": {
+            "from": 2,
+            "to": 2
+          },
+          "lines": [
+            {
+              "file": "trip.journal",
+              "from": 31,
+              "to": 33
+            },
+            {
+              "file": "trip.journal",
+              "from": 43,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 3,
+            "to": 3
+          },
+          "lines": [
+            {
+              "file": "trip.journal",
+              "from": 27,
+              "to": 29
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 4,
+            "to": 4
+          },
+          "lines": [
+            {
+              "file": "trip.journal",
+              "from": 35,
+              "to": 37
+            }
+          ]
+        },
+        {
+          "output": {
+            "from": 5,
+            "to": 5
+          },
+          "lines": [
+            {
+              "file": "trip.journal",
+              "from": 39,
+              "to": 41
+            }
+          ]
         }
       ],
-      "decoration": [5, 6]
+      "decoration": [6, 7]
     },
     {
       "id": "no-cost",

@@ -199,9 +199,8 @@ watch(active, (of) => {
     <div class="trace-head">
       <h2 id="trace-title">Follow one journal through ledgerlib</h2>
       <p>
-        A journal is a plain text file of dated transactions. Here are
-        {{ data.lines.length }} lines of an invented household one, and what ledgerlib makes of
-        them. Point at any piece, tap it, or tab to it, and see where it goes.
+        Start with a household journal and its balance report. Select a line in the journal or a row
+        in the report to see how they connect.
       </p>
     </div>
 
@@ -866,8 +865,8 @@ watch(active, (of) => {
         >
           <h3 class="stage-title">Answered as a report</h3>
           <p>
-            The orchestrator is the one set of functions every client calls. It answers with rows,
-            each amount exact, and the text rendered from them.
+            The terminal and the TypeScript library use the same report, with exact amounts in each
+            row.
           </p>
           <div class="segments" role="tablist" aria-label="Report" @keydown="onReportKey">
             <button

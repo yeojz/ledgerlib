@@ -87,10 +87,10 @@ ledgerlib balance personal.journal
 
 | Page                                                                | What it covers                                                               |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [Getting started](./docs/site/guide/getting-started.md)             | This journal, its first reports and what a mistake in it looks like          |
+| [Getting started](./docs/site/guide/getting-started.md)             | Write a first journal and run a spending report                              |
 | [Use cases](./docs/site/use-cases/index.md)                         | Ways to keep accounts, from journal to reports                               |
 | [Commands](./docs/site/commands/index.md)                           | Each command, the MCP server, and what they answer                           |
-| [The orchestrator](./docs/site/orchestrator/index.md)               | Calling ledgerlib from a program of your own                                 |
+| [Developers](./docs/site/developers/index.md)                       | Use ledgerlib from TypeScript, write a plugin or build from source           |
 | [Writing a plugin](./docs/site/reference/writing-a-plugin.md)       | A column, rule, report or option of your own                                 |
 | [Compatibility with ledger](./docs/site/reference/compatibility.md) | What matches ledger and what differs                                         |
 | [CONTRIBUTING.md](./CONTRIBUTING.md)                                | Where behaviour comes from, the workflow, the toolchain and the architecture |

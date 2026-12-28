@@ -1,27 +1,12 @@
 {
   "runs": [
     {
-      "id": "holdings",
-      "command": "ledgerlib balance brokerage.journal ^Assets:Brokerage",
+      "id": "realised-gain",
+      "command": "ledgerlib balance brokerage.journal ^Income:Gains",
       "status": 0,
-      "stdout": ["              5 ACME", "             20 BOLT  Assets:Brokerage", ""],
+      "stdout": ["         USD -350.00  Income:Gains", ""],
       "stderr": [],
       "lines": [
-        {
-          "file": "brokerage.journal",
-          "from": 16,
-          "to": 18
-        },
-        {
-          "file": "brokerage.journal",
-          "from": 20,
-          "to": 22
-        },
-        {
-          "file": "brokerage.journal",
-          "from": 24,
-          "to": 26
-        },
         {
           "file": "brokerage.journal",
           "from": 31,
@@ -32,24 +17,9 @@
         {
           "output": {
             "from": 1,
-            "to": 2
+            "to": 1
           },
           "lines": [
-            {
-              "file": "brokerage.journal",
-              "from": 16,
-              "to": 18
-            },
-            {
-              "file": "brokerage.journal",
-              "from": 20,
-              "to": 22
-            },
-            {
-              "file": "brokerage.journal",
-              "from": 24,
-              "to": 26
-            },
             {
               "file": "brokerage.journal",
               "from": 31,
@@ -170,143 +140,6 @@
               "from": 24,
               "to": 26
             },
-            {
-              "file": "brokerage.journal",
-              "from": 31,
-              "to": 35
-            }
-          ]
-        }
-      ],
-      "decoration": []
-    },
-    {
-      "id": "realised-gain",
-      "command": "ledgerlib balance brokerage.journal ^Income:Gains",
-      "status": 0,
-      "stdout": ["         USD -350.00  Income:Gains", ""],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "brokerage.journal",
-          "from": 31,
-          "to": 35
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 1
-          },
-          "lines": [
-            {
-              "file": "brokerage.journal",
-              "from": 31,
-              "to": 35
-            }
-          ]
-        }
-      ],
-      "decoration": []
-    },
-    {
-      "id": "history",
-      "command": "ledgerlib register brokerage.journal ^Assets:Brokerage",
-      "status": 0,
-      "stdout": [
-        "2024-01-10 Buy ACME             Assets:Brokerage            10 ACME      10 ACME",
-        "2024-02-12 Buy ACME             Assets:Brokerage            10 ACME      20 ACME",
-        "2024-03-05 Buy BOLT             Assets:Brokerage            20 BOLT      20 ACME",
-        "                                                                         20 BOLT",
-        "2024-04-15 Sell ACME            Assets:Brokerage           -10 ACME      10 ACME",
-        "                                                                         20 BOLT",
-        "                                Assets:Brokerage            -5 ACME       5 ACME",
-        "                                                                         20 BOLT",
-        ""
-      ],
-      "stderr": [],
-      "lines": [
-        {
-          "file": "brokerage.journal",
-          "from": 16,
-          "to": 18
-        },
-        {
-          "file": "brokerage.journal",
-          "from": 20,
-          "to": 22
-        },
-        {
-          "file": "brokerage.journal",
-          "from": 24,
-          "to": 26
-        },
-        {
-          "file": "brokerage.journal",
-          "from": 31,
-          "to": 35
-        }
-      ],
-      "rows": [
-        {
-          "output": {
-            "from": 1,
-            "to": 1
-          },
-          "lines": [
-            {
-              "file": "brokerage.journal",
-              "from": 16,
-              "to": 18
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 2,
-            "to": 2
-          },
-          "lines": [
-            {
-              "file": "brokerage.journal",
-              "from": 20,
-              "to": 22
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 3,
-            "to": 4
-          },
-          "lines": [
-            {
-              "file": "brokerage.journal",
-              "from": 24,
-              "to": 26
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 5,
-            "to": 6
-          },
-          "lines": [
-            {
-              "file": "brokerage.journal",
-              "from": 31,
-              "to": 35
-            }
-          ]
-        },
-        {
-          "output": {
-            "from": 7,
-            "to": 8
-          },
-          "lines": [
             {
               "file": "brokerage.journal",
               "from": 31,
