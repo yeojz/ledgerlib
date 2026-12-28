@@ -4,7 +4,9 @@
  * copy the program or project installed; a program supplies that copy as a dependency of its own.
  * The store holds nothing the core's identity matters to, so it names no package of ours, and the
  * packages that use it take it as a dependency. Each names the repository and the folder it is
- * built from, which npm's provenance check matches against the repository the publish runs in.
+ * built from, which npm's provenance check matches against the repository the publish runs in. Each
+ * says on npm that ledgerlib is a double-entry, plain-text accounting system, based on a subset of
+ * ledger-cli's journal syntax.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,6 +15,8 @@ import { describe, expect, it } from "vitest";
 type Manifest = {
   readonly name: string;
   readonly version: string;
+  readonly description?: string;
+  readonly keywords?: readonly string[];
   readonly private?: boolean;
   readonly dependencies?: Readonly<Record<string, string>>;
   readonly peerDependencies?: Readonly<Record<string, string>>;
@@ -34,6 +38,8 @@ const folders: ReadonlyMap<Manifest, string> = new Map(
 );
 const published = [...folders.keys()].filter((manifest) => manifest.private !== true);
 const repository = "https://github.com/yeojz/ledgerlib";
+const identity =
+  "a double-entry, plain-text accounting system in TypeScript, based on a documented subset of [ledger-cli](https://ledger-cli.org)'s journal syntax, with extensions of its own.";
 const workspace = JSON.parse(
   readFileSync(join(import.meta.dirname, "..", "package.json"), "utf8"),
 ) as Manifest;
@@ -98,6 +104,30 @@ describe("the published packages", () => {
     "%s publishes its dist folder without the declaration maps, and its NOTICE",
     (_name, manifest) => {
       expect(manifest.files).toEqual(["dist", "!dist/**/*.d.ts.map", "NOTICE"]);
+    },
+  );
+
+  it.each(published.map((manifest) => [manifest.name, manifest] as const))(
+    "%s can be found on npm as plain-text accounting for ledger-cli journals",
+    (_name, manifest) => {
+      expect(manifest.description).toContain(
+        "ledgerlib, a double-entry, plain-text accounting system in TypeScript, based on a subset of ledger-cli's journal syntax",
+      );
+      expect(manifest.keywords).toEqual(
+        expect.arrayContaining(["accounting", "ledger-cli", "plain-text-accounting"]),
+      );
+      expect(manifest.keywords).toEqual([...new Set(manifest.keywords)].toSorted());
+    },
+  );
+
+  it.each(published.map((manifest) => [manifest.name, manifest] as const))(
+    "%s says in its README what ledgerlib is, in the words the repository's README opens with",
+    (_name, manifest) => {
+      const folder = join(packagesFolder, folders.get(manifest) ?? "");
+      expect(readFileSync(join(folder, "README.md"), "utf8")).toContain(`, ${identity} `);
+      expect(readFileSync(join(import.meta.dirname, "..", "README.md"), "utf8")).toContain(
+        `\nledgerlib is ${identity} `,
+      );
     },
   );
 

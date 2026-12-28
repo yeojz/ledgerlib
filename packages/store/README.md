@@ -1,6 +1,6 @@
 # @ledgerlib/store
 
-The journal store contract of [ledgerlib](https://github.com/yeojz/ledgerlib), a TypeScript toolkit for plain-text accounting journals written in a documented subset of ledger's journal syntax. A journal store is where the orchestrator reads and writes journals by address. This package holds what every store shares: the store types, `JournalStoreError` and its codes, the include path grammar, the version token, a memory store, and the cases every store must pass.
+The journal store contract of [ledgerlib](https://github.com/yeojz/ledgerlib), a double-entry, plain-text accounting system in TypeScript, based on a documented subset of [ledger-cli](https://ledger-cli.org)'s journal syntax, with extensions of its own. A journal store is where the orchestrator reads and writes journals by address. This package holds what every store shares: the store types, `JournalStoreError` and its codes, the include path grammar, the version token, a memory store, and the cases every store must pass.
 
 It is a library. It imports no other package, not even the core, so a store written for another host depends on it alone, and it runs in Node.js, a browser or an edge function.
 

@@ -1,6 +1,6 @@
 # @ledgerlib/core
 
-The core of [ledgerlib](https://github.com/yeojz/ledgerlib), a TypeScript toolkit for plain-text accounting journals written in a documented subset of ledger's journal syntax. It reads a journal into tables of rows and columns, reports syntax errors, and hosts the plugins that give those tables meaning. It computes nothing from the journal itself: balancing, prices, lots and every report are plugins, in [`@ledgerlib/plugins`](https://github.com/yeojz/ledgerlib/tree/main/packages/plugins).
+The core of [ledgerlib](https://github.com/yeojz/ledgerlib), a double-entry, plain-text accounting system in TypeScript, based on a documented subset of [ledger-cli](https://ledger-cli.org)'s journal syntax, with extensions of its own. It reads a journal into tables of rows and columns, reports syntax errors, and hosts the plugins that give those tables meaning. It computes nothing from the journal itself: balancing, prices, lots and every report are plugins, in [`@ledgerlib/plugins`](https://github.com/yeojz/ledgerlib/tree/main/packages/plugins).
 
 It is a library. It imports no Node.js built-in, so it runs in Node.js, a browser or an edge function.
 

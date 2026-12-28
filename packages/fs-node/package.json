@@ -1,7 +1,17 @@
 {
   "name": "@ledgerlib/fs-node",
   "version": "0.1.0",
-  "description": "Node.js file store, config file search and package importer for ledgerlib",
+  "description": "Node.js file store, config file search and package importer of ledgerlib, a double-entry, plain-text accounting system in TypeScript, based on a subset of ledger-cli's journal syntax",
+  "keywords": [
+    "accounting",
+    "bookkeeping",
+    "double-entry",
+    "file-store",
+    "journal",
+    "ledger-cli",
+    "nodejs",
+    "plain-text-accounting"
+  ],
   "homepage": "https://github.com/yeojz/ledgerlib/tree/main/packages/fs-node#readme",
   "bugs": {
     "url": "https://github.com/yeojz/ledgerlib/issues"

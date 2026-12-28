@@ -1,6 +1,6 @@
 # @ledgerlib/mcp
 
-The `ledgerlib-mcp` server, from [ledgerlib](https://github.com/yeojz/ledgerlib), a TypeScript toolkit for plain-text accounting journals written in a documented subset of ledger's journal syntax. Through the Model Context Protocol (MCP), it lets an AI assistant, or any other MCP client, check the journals in a folder, read the same reports the command-line tool prints, and add to a journal: append or replace a transaction, declare an account or a commodity, and give transactions uuids. A write that would leave an error in the journal is refused, and a write never overwrites a change it has not read.
+The `ledgerlib-mcp` server, from [ledgerlib](https://github.com/yeojz/ledgerlib), a double-entry, plain-text accounting system in TypeScript, based on a documented subset of [ledger-cli](https://ledger-cli.org)'s journal syntax, with extensions of its own. Through the Model Context Protocol (MCP), it lets an AI assistant, or any other MCP client, check the journals in a folder, read the same reports the command-line tool prints, and add to a journal: append or replace a transaction, declare an account or a commodity, and give transactions uuids. A write that would leave an error in the journal is refused, and a write never overwrites a change it has not read.
 
 It is a program, not a library: it exports nothing to import. It needs Node.js 24.3 or later.
 

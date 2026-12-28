@@ -1,6 +1,6 @@
 # @ledgerlib/cli
 
-The `ledgerlib` command-line tool, from [ledgerlib](https://github.com/yeojz/ledgerlib), a TypeScript toolkit for plain-text accounting journals written in a documented subset of ledger's journal syntax. It checks a journal, prints reports such as `balance`, `register` and `budget`, and tidies a file with `format`. Every journal it accepts stays valid ledger input.
+The `ledgerlib` command-line tool, from [ledgerlib](https://github.com/yeojz/ledgerlib), a double-entry, plain-text accounting system in TypeScript, based on a documented subset of [ledger-cli](https://ledger-cli.org)'s journal syntax, with extensions of its own. It checks a journal, prints reports such as `balance`, `register` and `budget`, and tidies a file with `format`. Every journal it accepts stays valid ledger input.
 
 It is a program, not a library: it exports nothing to import. It needs Node.js 24.3 or later.
 

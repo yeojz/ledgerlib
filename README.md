@@ -2,7 +2,7 @@
 
 # ledgerlib
 
-ledgerlib is a TypeScript toolkit for plain-text accounting. It reads journals written in a documented subset of ledger's journal syntax: a core parser reads a journal into tables, and plugins balance its transactions, value its commodities, book its lots and answer reports such as balance and register. Every journal ledgerlib accepts stays valid ledger input. A command-line tool and an MCP server are built on its libraries, and the packages table shows where each runs.
+ledgerlib is a double-entry, plain-text accounting system in TypeScript, based on a documented subset of [ledger-cli](https://ledger-cli.org)'s journal syntax, with extensions of its own. A core parser reads a journal into tables, and plugins balance its transactions, value its commodities, book its lots and answer reports such as balance and register. Every journal ledgerlib accepts stays valid ledger input. A command-line tool and an MCP server are built on its libraries, and the packages table shows where each runs.
 
 Status: pre-alpha.
 
