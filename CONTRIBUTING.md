@@ -95,7 +95,7 @@ Bun 1.5 compiles the command-line tool into one executable. By default that exec
 
 ```sh
 bun compile --conditions=@ledgerlib/source --tsconfig-override=packages/cli/tsconfig.json \
-  --define LEDGERLIB_BUILD_VERSION='"0.1.0"' \
+  --define LEDGERLIB_BUILD_VERSION="$(node -p 'JSON.stringify(require("./packages/cli/package.json").version)')" \
   --define LEDGERLIB_BUILD_COMMIT="\"$(git rev-parse HEAD)\"" \
   --define LEDGERLIB_BUILD_BUILTINS_ONLY=true \
   packages/cli/src/bin.ts --outfile dist/ledgerlib
