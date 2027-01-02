@@ -8,6 +8,7 @@ import {
 } from "@ledgerlib/core";
 import type { AmountFields } from "../report-rows/amount-fields.js";
 import { tagsOfComment } from "../tags/tags.js";
+import { trimWhitespace } from "../tags/tags-of-comment.js";
 import { hasControlCharacter } from "../tags/control-characters.js";
 import { isUuidTag } from "./uuid-comments.js";
 
@@ -129,10 +130,10 @@ function listed(kinds: ReadonlySet<BeyondField>): readonly BeyondField[] {
   return beyondOrder.filter((kind) => kinds.has(kind));
 }
 
-// A write takes no such text. The whole comment is judged, not the tag read from it, because ledger
+// A write takes no control character. The whole comment is judged, not the tag read from it, because ledger
 // reads no tag, or another key, where a vertical tab or form feed stands beside the key.
 function isWritableComment({ text }: CommentView): boolean {
-  return !hasControlCharacter(text.trimEnd()) && text.isWellFormed();
+  return !hasControlCharacter(trimWhitespace(text)) && text.isWellFormed();
 }
 
 type CommentFields = { readonly note?: string; readonly tags?: readonly TagFields[] };

@@ -639,6 +639,12 @@ describe("a write whose amount would be longer than ledger reads", () => {
       'The number of the cost of "Expenses:Shopping" would be 256 characters long',
     ],
     [
+      "a unit cost's number",
+      withCost({ unit: { quantity: `1.${"0".repeat(253)}`, commodity: "USD" } }),
+      withCost({ unit: { quantity: `1.${"0".repeat(254)}`, commodity: "USD" } }),
+      'The number of the cost of "Expenses:Shopping" would be 256 characters long',
+    ],
+    [
       "a cost's number once its group marks are written",
       withCost({ total: sgd(`1000.${"0".repeat(249)}`) }),
       withCost({ total: sgd(`1000.${"0".repeat(250)}`) }),

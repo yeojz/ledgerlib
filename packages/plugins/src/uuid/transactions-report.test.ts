@@ -167,6 +167,16 @@ describe("transactions report", () => {
     ["a tag whose value holds a DEL", `    ; item: a\u007fb\n${plain}`, ["tags"]],
     ["a tag with a vertical tab before its value", `    ; item:\u000bkettle\n${plain}`, ["tags"]],
     ["a tag with a form feed before its key", `    ; \fitem: kettle\n${plain}`, ["tags"]],
+    [
+      "a tag with a vertical tab before a no-break space",
+      `    ; item:\u000b\u00a0\n${plain}`,
+      ["tags"],
+    ],
+    [
+      "a tag whose value holds a vertical tab before a no-break space",
+      `    ; item: kettle\u000b\u00a0\n${plain}`,
+      ["tags"],
+    ],
     ["a tag whose value holds a lone surrogate", `    ; item: a\ud800\n${plain}`, ["tags"]],
   ])("lists %s among what a replace loses", async (_name, body, lost) => {
     const [row] = await rows(`2024-01-05 Example\n${body}`);
@@ -199,6 +209,12 @@ describe("transactions report", () => {
       expect(row?.lostOnReplace).toEqual([]);
     },
   );
+
+  it("gives a tag as a field when a vertical tab only ends its comment, which ledger trims", async () => {
+    const [row] = await rows(`2024-01-05 Example\n    ; item: kettle \u000b\n${plain}`);
+    expect(row?.tags).toEqual([{ key: "item", value: "kettle" }]);
+    expect(row?.lostOnReplace).toEqual([]);
+  });
 
   it("refuses an argument", async () => {
     await expect(report("", ["Expenses"])).rejects.toThrow(ReportArgsError);

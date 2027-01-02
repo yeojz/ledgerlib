@@ -44,7 +44,8 @@ function indexOfWhitespace(text: string, from: number): number {
   return index;
 }
 
-function trimWhitespace(text: string): string {
+/** The text without the ASCII whitespace at its ends, which is all ledger trims. */
+export function trimWhitespace(text: string): string {
   let start = 0;
   let end = text.length;
   while (start < end && isWhitespace(text.charCodeAt(start))) {

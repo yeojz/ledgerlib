@@ -41,6 +41,12 @@ describe("checkLineLengths", () => {
     });
   });
 
+  it("asks for a shorter request when the write's own first line is too long", () => {
+    expect(checkLineLengths(appended("", `${"a".repeat(4096)}\n`))).toMatchObject({
+      failure: expect.stringContaining("Shorten what the line holds."),
+    });
+  });
+
   it("counts what the text already holds on the edit's first and last line", () => {
     const inserted = "b".repeat(1000);
     const edit = { start: 2000, end: 2000, inserted };
@@ -74,5 +80,14 @@ describe("checkLineLengths", () => {
         edit: { start: 0, end: 0, inserted: "new\n" },
       }).ok,
     ).toBe(true);
+  });
+
+  it("measures every line the text did not hold when the change is not one edit", () => {
+    const long = "a".repeat(5000);
+    const before = `first\n${long}\nlast\n`;
+    const changed = (line: string) =>
+      checkLineLengths({ before, text: `first\n${line}\n${long}\nlast\n`, edit: undefined });
+    expect(changed("b".repeat(4095)).ok).toBe(true);
+    expect(changed("b".repeat(4096)).ok).toBe(false);
   });
 });
