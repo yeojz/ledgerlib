@@ -100,6 +100,60 @@ describe("checkTransactionReadsBack", () => {
   });
 });
 
+describe("checkTransactionReadsBack with costs and tags", () => {
+  const given: TransactionFields = {
+    ...fields,
+    tags: [
+      { key: "item", value: "pears" },
+      { key: "item", value: "plums" },
+    ],
+    postings: [
+      {
+        account: "Expenses:Food",
+        amount: { quantity: "25.00", commodity: "USD" },
+        cost: { total: { quantity: "34.00", commodity: "SGD" } },
+        note: "fruit",
+        tags: [{ key: "stall", value: "7" }],
+      },
+      { account: "Assets:Bank:Checking" },
+    ],
+  };
+  const text = [
+    "2024-01-03 * (42) Example Grocer  ; weekly shop",
+    `    ; UUID: ${uuid}`,
+    "    ; item: pears",
+    "    ; item: plums",
+    "    Expenses:Food  25.00 USD @@ 34.00 SGD  ; fruit",
+    "    ; stall: 7",
+    "    Assets:Bank:Checking",
+  ].join("\n");
+
+  it("accepts the transaction the fields describe", () => {
+    expect(issue(text, given)).toBeUndefined();
+  });
+
+  it.each([
+    ["another cost", "34.00 SGD", "35.00 SGD", 'cost of "Expenses:Food"'],
+    ["the other kind of cost", "@@", "@", 'cost of "Expenses:Food"'],
+    ["a fixated cost", "@@ 34.00", "@@ =34.00", 'cost of "Expenses:Food"'],
+    ["no cost", " @@ 34.00 SGD", "", 'cost of "Expenses:Food"'],
+    ["another tag value", "item: plums", "item: figs", 'tag "item"'],
+    ["a tag read as a typed one", "item: plums", "item:: plums", 'tag "item"'],
+    ["a tag too few", "\n    ; item: plums", "", "note"],
+    ["a tag too many", "; item: plums", "; item: plums\n    ; item: figs", "note"],
+    ["another posting tag", "stall: 7", "stall: 8", 'tag "stall" of "Expenses:Food"'],
+    ["a posting tag too few", "\n    ; stall: 7", "", 'note of "Expenses:Food"'],
+  ])("names the field for %s", (_name, from, to, named) => {
+    expect(refusedField(text.replace(from, to), given)).toBe(named);
+  });
+
+  it("refuses a cost the fields do not give", () => {
+    expect(refusedField(written.replace("25.00 USD", "25.00 USD @@ 34.00 SGD"))).toBe(
+      'cost of "Expenses:Food"',
+    );
+  });
+});
+
 describe("checkDeclarationName", () => {
   it("accepts a name that reads back as given", () => {
     expect(checkDeclarationName({ keyword: "account", name: "Assets:Bank:Checking" }).ok).toBe(

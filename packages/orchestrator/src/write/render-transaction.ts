@@ -4,7 +4,7 @@ import { amountGapOf, lineIndentOf } from "@ledgerlib/plugins/internal";
 import { amountOf } from "./amount-of.js";
 import { failed, succeeded, type Outcome } from "../outcome.js";
 import { checkTransactionReadsBack } from "./check-transaction-reads-back.js";
-import type { AmountFields, PostingFields, TransactionFields } from "../types.js";
+import type { AmountFields, PostingFields, TagFields, TransactionFields } from "../types.js";
 
 /** The uuid and the comment that writes it: `UUID: <uuid>` for a new transaction, or a replaced transaction's own comment as written, which may be a typed tag. */
 export type UuidLine = {
@@ -55,6 +55,33 @@ function renderHeader({ date, status, code, payee, note }: TransactionFields): s
   return note === undefined ? header : `${header}  ; ${note}`;
 }
 
+function renderTags({
+  tags = [],
+  layout,
+}: {
+  tags: readonly TagFields[] | undefined;
+  layout: FormatStyle;
+}): readonly string[] {
+  return tags.map(({ key, value }) => `${lineIndentOf(layout)}; ${key}: ${value}`);
+}
+
+function renderCost({
+  cost,
+  styles,
+  decimalMark,
+}: {
+  cost: PostingFields["cost"];
+  styles: ReadonlyMap<string, CommodityStyle>;
+  decimalMark: DecimalMark;
+}): string {
+  const price = cost?.unit ?? cost?.total;
+  if (cost === undefined || price === undefined) {
+    return "";
+  }
+  const marker = cost.unit === undefined ? "@@" : "@";
+  return ` ${marker} ${renderAmount({ fields: price, styles, decimalMark })}`;
+}
+
 // The posting is laid out as the format plugin lays out every posting, so a written transaction is already formatted.
 function renderPosting({
   posting,
@@ -66,13 +93,17 @@ function renderPosting({
   styles: ReadonlyMap<string, CommodityStyle>;
   layout: FormatStyle;
   decimalMark: DecimalMark;
-}): string {
+}): readonly string[] {
   let line = `${lineIndentOf(layout)}${posting.account}`;
   if (posting.amount !== undefined) {
     const amount = renderAmount({ fields: posting.amount, styles, decimalMark });
     line += `${amountGapOf(layout, line, amount)}${amount}`;
+    line += renderCost({ cost: posting.cost, styles, decimalMark });
   }
-  return posting.note === undefined ? line : `${line}  ; ${posting.note}`;
+  return [
+    posting.note === undefined ? line : `${line}  ; ${posting.note}`,
+    ...renderTags({ tags: posting.tags, layout }),
+  ];
 }
 
 function renderTransaction({
@@ -86,7 +117,10 @@ function renderTransaction({
   return [
     renderHeader(fields),
     `${lineIndentOf(layout)}; ${identity.body}`,
-    ...fields.postings.map((posting) => renderPosting({ posting, styles, layout, decimalMark })),
+    ...renderTags({ tags: fields.tags, layout }),
+    ...fields.postings.flatMap((posting) =>
+      renderPosting({ posting, styles, layout, decimalMark }),
+    ),
   ].join(lineEnding);
 }
 
@@ -109,11 +143,15 @@ function readsBack(rendering: TransactionRendering): Outcome<string, string> {
 
 const aloneUuid = "00000000-0000-4000-8000-000000000000";
 
-function postingAlone({ amount }: PostingFields, position: number): PostingFields {
-  return { account: `Assets:Account${position + 1}`, ...(amount !== undefined && { amount }) };
+function postingAlone({ amount, cost }: PostingFields, position: number): PostingFields {
+  return {
+    account: `Assets:Account${position + 1}`,
+    ...(amount !== undefined && { amount }),
+    ...(cost !== undefined && { cost }),
+  };
 }
 
-// The postings' amounts under a header, accounts and a uuid that hold no ledger syntax, and no notes.
+// The postings' amounts and costs under a header, accounts and a uuid that hold no ledger syntax, with no notes or tags.
 function amountsAlone(rendering: TransactionRendering): TransactionRendering {
   const [first, second, ...rest] = rendering.fields.postings;
   return {

@@ -2,7 +2,7 @@ import { parseCalendarDate, type JournalTables } from "@ledgerlib/core";
 import { columnsOf, viewsOf } from "@ledgerlib/core/columns";
 import type { TransactionRow } from "@ledgerlib/plugins";
 import { isUuidTag, tagsOfComment, transactionRowOf } from "@ledgerlib/plugins/internal";
-import type { AmountFields, TransactionFields } from "../types.js";
+import type { AmountFields, CostFields, TagFields, TransactionFields } from "../types.js";
 
 /**
  * The row of the transaction whose last uuid tag holds `uuid`, read straight from the tables so that no plugin need be
@@ -54,11 +54,27 @@ function sameAmount(given: AmountFields | undefined, read: AmountFields | undefi
   return given.commodity === read.commodity && sameQuantity(given.quantity, read.quantity);
 }
 
+function sameCost(given: CostFields | undefined, read: CostFields | undefined): boolean {
+  return sameAmount(given?.unit, read?.unit) && sameAmount(given?.total, read?.total);
+}
+
+// Tags are compared in order, since ledger reads the last of those sharing a key.
+function sameTags(given: readonly TagFields[] = [], read: readonly TagFields[] = []): boolean {
+  return (
+    given.length === read.length &&
+    given.every(({ key, value }, position) => {
+      const tag = read[position];
+      return key === tag?.key && value === tag.value;
+    })
+  );
+}
+
 /**
  * Whether a transaction already in the journal is the one a write's fields describe: the same date,
- * status, code, payee and note, and the same postings in order, each with its account, amount and
- * note, quantities compared as numbers. A transaction holding more than its fields can say, such as
- * a cost or a tag, is never the same.
+ * status, code, payee, note and tags, and the same postings in order, each with its account, amount,
+ * cost, note and tags, quantities compared as numbers and tags in order. A cost per unit is never the
+ * same as one in total. A transaction holding more than its fields can say, such as a lot annotation
+ * or a tag with no value, is never the same.
  */
 export function isSameTransaction({
   fields,
@@ -80,6 +96,7 @@ export function isSameTransaction({
     fields.code === row.code &&
     fields.payee === row.payee &&
     fields.note === row.note &&
+    sameTags(fields.tags, row.tags) &&
     fields.postings.length === row.postings.length &&
     fields.postings.every((posting, position) => {
       const read = row.postings[position];
@@ -87,7 +104,9 @@ export function isSameTransaction({
         read !== undefined &&
         posting.account === read.account &&
         sameAmount(posting.amount, read.amount) &&
-        posting.note === read.note
+        sameCost(posting.cost, read.cost) &&
+        posting.note === read.note &&
+        sameTags(posting.tags, read.tags)
       );
     })
   );

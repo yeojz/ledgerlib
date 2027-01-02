@@ -214,7 +214,9 @@ function filterFields(args: FilterArguments): ReportFilterRequest {
 type PostingArguments = {
   readonly account: string;
   readonly amount?: PostingFields["amount"] | undefined;
+  readonly cost?: PostingFields["cost"] | undefined;
   readonly note?: string | undefined;
+  readonly tags?: PostingFields["tags"] | undefined;
 };
 
 const amountSchema = z.strictObject({
@@ -222,12 +224,43 @@ const amountSchema = z.strictObject({
   commodity: z.string().describe('The commodity of the quantity, such as "USD".'),
 });
 
+// A union's own message says only that the input is invalid, so this one says what a cost looks like.
+const costSchema = z.union(
+  [
+    z.strictObject({ unit: amountSchema.describe("The price of one unit, written @.") }),
+    z.strictObject({ total: amountSchema.describe("The price of the whole amount, written @@.") }),
+  ],
+  {
+    error:
+      'Give the cost as one of unit or total, with its quantity and commodity as text, such as { "total": { "quantity": "18.90", "commodity": "SGD" } }.',
+  },
+);
+
+const tagsSchema = z.array(
+  z.strictObject({
+    key: z
+      .string()
+      .describe(
+        'One word, such as "item", with no colon at either end. Not uuid or payee, which have fields of their own.',
+      ),
+    value: z.string().describe("The text after the key, on one line."),
+  }),
+);
+
 const postingSchema = z.strictObject({
   account: z.string().describe("The account the posting changes, such as Assets:Bank:Checking."),
   amount: amountSchema
     .optional()
     .describe("Leave out on at most one posting to let it take the balancing amount."),
+  cost: costSchema
+    .optional()
+    .describe(
+      "What was paid for the amount, in another commodity: unit for the price of one, or total for the whole amount, never negative. Only beside an amount.",
+    ),
   note: z.string().optional().describe("A note for this posting."),
+  tags: tagsSchema
+    .optional()
+    .describe("Tags for this posting, written in the order given. A key may repeat."),
 });
 
 function hasTwoPostings(
@@ -248,6 +281,9 @@ const transactionSchema = z
       .describe("Leave out for an unmarked transaction."),
     code: z.string().optional().describe("A code such as a cheque number."),
     note: z.string().optional().describe("A note for the whole transaction."),
+    tags: tagsSchema
+      .optional()
+      .describe("Tags for the whole transaction, written in the order given. A key may repeat."),
     postings: z
       .array(postingSchema, { error: postingsHelp })
       .min(2, { error: postingsHelp, abort: true })
@@ -344,6 +380,7 @@ type TransactionArguments = {
   readonly status?: "cleared" | "pending" | undefined;
   readonly code?: string | undefined;
   readonly note?: string | undefined;
+  readonly tags?: TransactionFields["tags"] | undefined;
   readonly postings: readonly [PostingArguments, PostingArguments, ...PostingArguments[]];
 };
 
@@ -424,7 +461,9 @@ function postingFields(posting: PostingArguments): PostingFields {
     ...(posting.amount === undefined
       ? {}
       : { amount: { quantity: posting.amount.quantity, commodity: posting.amount.commodity } }),
+    ...(posting.cost === undefined ? {} : { cost: posting.cost }),
     ...(posting.note === undefined ? {} : { note: posting.note }),
+    ...(posting.tags === undefined ? {} : { tags: posting.tags }),
   };
 }
 
@@ -436,6 +475,7 @@ function transactionFields(args: TransactionArguments): TransactionFields {
     ...(args.status === undefined ? {} : { status: args.status }),
     ...(args.code === undefined ? {} : { code: args.code }),
     ...(args.note === undefined ? {} : { note: args.note }),
+    ...(args.tags === undefined ? {} : { tags: args.tags }),
     postings: [postingFields(first), postingFields(second), ...rest.map(postingFields)],
   };
 }
@@ -743,7 +783,7 @@ export function createMcpServer(
   server.registerTool(
     "transactions",
     {
-      description: `List the focus journal's transactions as rows of kind "transaction", each with its uuid (null when it has none), its line, its part's address and include chain in a journal with parts, and the fields a write takes: date, status, code, payee, note and postings, each amount exactly as written. beyondFields lists what a transaction holds that the fields cannot, such as a cost or a tag, which replace_transaction would discard. The output lists them as text, one line each. Use it to find the uuid replace_transaction takes, and to find where a transaction is from the uuid a lots, instruments or register row names; run assign_uuids first if transactions have no uuid. ${pageWording}`,
+      description: `List the focus journal's transactions as rows of kind "transaction", each with its uuid (null when it has none), its line, its part's address and include chain in a journal with parts, and the fields a write takes: date, status, code, payee, note, tags and postings, each amount and cost exactly as written. beyondFields lists what a transaction holds that the fields cannot, such as a lot annotation or a tag with no value, which replace_transaction would discard. The output lists them as text, one line each. Use it to find the uuid replace_transaction takes, and to find where a transaction is from the uuid a lots, instruments or register row names; run assign_uuids first if transactions have no uuid. ${pageWording}`,
       inputSchema: z.strictObject({ ...journalsInput, ...pageInput }),
       outputSchema: responseSchema,
       annotations: readAnnotations,
@@ -855,7 +895,7 @@ export function createMcpServer(
   server.registerTool(
     "replace_transaction",
     {
-      description: `Replace the one transaction of the focus journal that has the given uuid, keeping that uuid; in a journal with parts it writes the part that holds it. The fields it already has, already laid out as this server writes them, write nothing. ${writeHelp} Find the uuid with the transactions tool, whose rows list what a transaction holds beyond its fields, which a replace discards; run assign_uuids first if the transaction has none.`,
+      description: `Replace the one transaction of the focus journal that has the given uuid, keeping that uuid; in a journal with parts it writes the part that holds it. The fields it already has, already laid out as this server writes them, write nothing. Send every field the transaction should keep, as the transactions tool gives them. A cost or tag left out is removed. ${writeHelp} Find the uuid with the transactions tool, whose rows list what a transaction holds beyond its fields, which a replace discards; run assign_uuids first if the transaction has none.`,
       inputSchema: z.strictObject({
         ...journalsInput,
         uuid: z.string().describe("The uuid of the transaction to replace."),

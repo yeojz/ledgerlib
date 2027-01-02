@@ -6,7 +6,7 @@ export {
   type IncludeLimitsGiven,
 } from "./include/include-rules.js";
 export type { RequestIssue, RequestIssueCode, RequestIssueKind } from "./issues.js";
-export type { AmountFields, FractionFields } from "@ledgerlib/plugins";
+export type { AmountFields, CostFields, FractionFields, TagFields } from "@ledgerlib/plugins";
 export type {
   Orchestrator,
   OrchestratorDependencies,

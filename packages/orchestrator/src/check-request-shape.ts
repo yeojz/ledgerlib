@@ -53,7 +53,7 @@ const typeMessages: Readonly<Record<FieldType, (field: string) => string>> = {
   decimalMark: () =>
     'The decimalMark must be "." or ",", the mark journals that declare none are read with.',
   transaction: () =>
-    "The transaction must have a date, a payee and a list of postings, each with an account, and with its amount, when given, as a quantity and a commodity, all as text.",
+    "The transaction must have a date, a payee and a list of postings, each with an account, and with its amount, when given, as a quantity and a commodity, all as text. A cost, when given, is an object whose unit or total is an amount, and tags, when given, are a list, each with a key and a value as text.",
 };
 
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
@@ -86,12 +86,31 @@ function isAmount(value: unknown): boolean {
   );
 }
 
+function isCost(value: unknown): boolean {
+  return (
+    value === undefined || (isRecord(value) && isAmount(value["unit"]) && isAmount(value["total"]))
+  );
+}
+
+function isTags(value: unknown): boolean {
+  return (
+    value === undefined ||
+    (Array.isArray(value) &&
+      value.every(
+        (tag) =>
+          isRecord(tag) && typeof tag["key"] === "string" && typeof tag["value"] === "string",
+      ))
+  );
+}
+
 function isPosting(value: unknown): boolean {
   return (
     isRecord(value) &&
     typeof value["account"] === "string" &&
     isAmount(value["amount"]) &&
-    isOptional(value, "note", "string")
+    isCost(value["cost"]) &&
+    isOptional(value, "note", "string") &&
+    isTags(value["tags"])
   );
 }
 
@@ -106,6 +125,7 @@ function isTransaction(value: unknown): boolean {
     isOptional(value, "status", "string") &&
     isOptional(value, "code", "string") &&
     isOptional(value, "note", "string") &&
+    isTags(value["tags"]) &&
     Array.isArray(postings) &&
     postings.every(isPosting)
   );

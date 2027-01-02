@@ -183,7 +183,11 @@ describe("what a write takes back, under a cap of 0", () => {
     const answer = await orchestratorWith(0).transactions({ journals: journalsOf(written) });
     expect(requestIssuesOf(answer.diagnostics)).toEqual([]);
     expect(answer.rows?.[0]?.["postings"]).toEqual([
-      { account: "Assets:Brokerage", amount: { commodity: "ACME", quantity: "10" } },
+      {
+        account: "Assets:Brokerage",
+        amount: { commodity: "ACME", quantity: "10" },
+        cost: { unit: { commodity: "USD", quantity: "1.2345678" } },
+      },
       { account: "Assets:Bank:Checking", amount: { commodity: "USD", quantity: "-12.345678" } },
     ]);
     expect(JSON.stringify(answer.rows)).not.toContain("fraction");

@@ -98,26 +98,71 @@ describe("transactions report", () => {
     expect(row?.beyondFields).toEqual(["tags"]);
   });
 
+  it("gives a cost by its kind, and tags with values in the order written", async () => {
+    const [row] = await rows(
+      [
+        "2024-01-05 Example Broker  ; item: kettle",
+        "    ; order: 7",
+        "    ; first buy",
+        "    ; item: mug",
+        "    Assets:Broker  10 ACME @ 2.00 USD  ; lot: a",
+        "    Assets:Broker  5 ACME @@ 11.00 USD",
+        "    Assets:Bank:Checking",
+        "",
+      ].join("\n"),
+    );
+    expect(row).toMatchObject({
+      note: "first buy",
+      tags: [
+        { key: "item", value: "kettle" },
+        { key: "order", value: "7" },
+        { key: "item", value: "mug" },
+      ],
+      postings: [
+        {
+          account: "Assets:Broker",
+          cost: { unit: { commodity: "USD", quantity: "2.00" } },
+          tags: [{ key: "lot", value: "a" }],
+        },
+        { account: "Assets:Broker", cost: { total: { commodity: "USD", quantity: "11.00" } } },
+        { account: "Assets:Bank:Checking" },
+      ],
+      beyondFields: [],
+    });
+    expect(row?.postings[2]).toEqual({ account: "Assets:Bank:Checking" });
+  });
+
+  const plain = "    Expenses:Food  10 USD\n    Assets:Bank:Checking\n";
+
   it.each([
-    ["a cost", "    Assets:Broker  10 ACME @ 2.00 USD\n    Assets:Bank:Checking\n", ["cost"]],
+    [
+      "a fixated cost",
+      "    Assets:Broker  10 ACME @ =2.00 USD\n    Assets:Bank:Checking\n",
+      ["cost"],
+    ],
     [
       "a lot annotation",
       "    Assets:Broker  -5 ACME {2.00 USD}\n    Assets:Bank:Checking\n",
       ["lot"],
     ],
+    ["a tag with no value", `    ; :kitchen:\n${plain}`, ["tags"]],
+    ["a typed tag", `    ; Project:: "kitchen"\n${plain}`, ["tags"]],
     [
-      "a tag",
-      "    ; Project: kitchen\n    Expenses:Food  10 USD\n    Assets:Bank:Checking\n",
+      "a payee tag, which ledger reads as the payee",
+      `    ; Payee: Example Cafe\n${plain}`,
       ["tags"],
     ],
     [
-      "two notes",
-      "    ; first note\n    ; second note\n    Expenses:Food  10 USD\n    Assets:Bank:Checking\n",
-      ["comments"],
+      "a uuid tag on a posting",
+      "    Expenses:Food  10 USD\n    ; uuid: meal-1\n    Assets:Bank:Checking\n",
+      ["tags"],
     ],
+    ["two notes", `    ; first note\n    ; second note\n${plain}`, ["comments"]],
   ])("lists %s among what the fields cannot hold", async (_name, body, beyond) => {
     const [row] = await rows(`2024-01-05 Example\n${body}`);
     expect(row?.beyondFields).toEqual(beyond);
+    expect(row).not.toHaveProperty("tags");
+    expect(row?.postings[0]).not.toHaveProperty("cost");
   });
 
   it("refuses an argument", async () => {

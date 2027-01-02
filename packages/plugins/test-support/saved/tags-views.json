@@ -259,7 +259,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -344,7 +344,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -422,7 +422,7 @@
       "diagnostics": [],
       "journals": [[[[], []]]],
       "reports": [
-        "line 1  2024-01-15  Buy  (no uuid)  [also: cost]\n",
+        "line 1  2024-01-15  Buy  (no uuid)\n",
         [
           "2024-01-15 Buy                  Assets:Brokerage            10 ACME      10 ACME\n",
           [
@@ -455,7 +455,7 @@
       "diagnostics": [],
       "journals": [[[[], []]]],
       "reports": [
-        "line 1  2024-01-15  Buy  (no uuid)  [also: cost]\n",
+        "line 1  2024-01-15  Buy  (no uuid)\n",
         [
           "2024-01-15 Buy                  Assets:Brokerage            10 ACME      10 ACME\n",
           [
@@ -548,7 +548,7 @@
       "diagnostics": [],
       "journals": [[[[["Trip", "value", "market", 22, 34]], [], [], [["Trip", "flag", "", 109, 115]]]]],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\nline 6  2026-01-11  Item  (no uuid)  [also: tags]\n",
+        "line 1  2026-01-10  Item  (no uuid)\nline 6  2026-01-11  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -604,7 +604,7 @@
       ],
       "journals": [[[[["Trip", "value", "market", 22, 34]], [], [], [["Trip", "flag", "", 109, 115]]]]],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\nline 6  2026-01-11  Item  (no uuid)  [also: tags]\n",
+        "line 1  2026-01-10  Item  (no uuid)\nline 6  2026-01-11  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -672,7 +672,7 @@
       "diagnostics": [],
       "journals": [[[[["note", "value", "one", 24, 33]], []]]],
       "reports": [
-        "line 1  2024-01-15  Grocer  (no uuid)  [also: tags]\n",
+        "line 1  2024-01-15  Grocer  (no uuid)\n",
         ["", []],
         ["", [{"amounts": [], "kind": "grand-total"}]]
       ]
@@ -689,7 +689,7 @@
       ],
       "journals": [[[[["note", "value", "one", 24, 33]], []]]],
       "reports": [
-        "line 1  2024-01-15  Grocer  (no uuid)  [also: tags]\n",
+        "line 1  2024-01-15  Grocer  (no uuid)\n",
         ["", []],
         ["", [{"amounts": [], "kind": "grand-total"}]]
       ]
@@ -734,7 +734,7 @@
       ],
       "journals": [[[[], []]]],
       "reports": [
-        "line 1  2024-01-15  Buy  (no uuid)  [also: cost, lot]\n",
+        "line 1  2024-01-15  Buy  (no uuid)  [also: lot]\n",
         [
           "2024-01-15 Buy                  Assets:Brokerage            10 ACME      10 ACME\n",
           [
@@ -775,7 +775,7 @@
       ],
       "journals": [[[[], []]]],
       "reports": [
-        "line 1  2024-01-15  Buy  (no uuid)  [also: cost, lot]\n",
+        "line 1  2024-01-15  Buy  (no uuid)  [also: lot]\n",
         [
           "2024-01-15 Buy                  Assets:Brokerage            10 ACME      10 ACME\n",
           [
@@ -1502,7 +1502,7 @@
         ]
       ],
       "reports": [
-        "line 6  2026-01-10  Item  (no uuid)  [also: tags, comments]\nline 14  2026-01-11  Item  (no uuid)  [also: tags, comments]\nline 24  2026-01-12  Item  (no uuid)  [also: tags, comments]\n",
+        "line 6  2026-01-10  Item  (no uuid)\nline 14  2026-01-11  Item  (no uuid)\nline 24  2026-01-12  Item  (no uuid)\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-11 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-12 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -1652,7 +1652,7 @@
         ]
       ],
       "reports": [
-        "line 6  2026-01-10  Item  (no uuid)  [also: tags, comments]\nline 14  2026-01-11  Item  (no uuid)  [also: tags, comments]\nline 24  2026-01-12  Item  (no uuid)  [also: tags, comments]\n",
+        "line 6  2026-01-10  Item  (no uuid)\nline 14  2026-01-11  Item  (no uuid)\nline 24  2026-01-12  Item  (no uuid)\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-11 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-12 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -2290,7 +2290,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -2370,7 +2370,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -2418,7 +2418,7 @@
       "diagnostics": [],
       "journals": [[[[["Trip", "flag", "", 19, 25], ["Trip", "value", "market", 50, 62]], [], []]]],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -2474,7 +2474,7 @@
       ],
       "journals": [[[[["Trip", "flag", "", 19, 25], ["Trip", "value", "market", 50, 62]], [], []]]],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -2522,7 +2522,7 @@
       "diagnostics": [],
       "journals": [[[[], [], [], [["note", "value", "one", 183, 192]], []]]],
       "reports": [
-        "line 1  2024-01-15  Buy  (no uuid)  [also: cost, lot, tags]\n",
+        "line 1  2024-01-15  Buy  (no uuid)  [also: cost, lot]\n",
         [
           "2024-01-15 Buy                  Assets:Brokerage            10 ACME      10 ACME\n                                Assets:Brokerage            10 ACME      20 ACME\n                                Assets:Brokerage            10 ACME      30 ACME\n                                Assets:Bank:Checking          $-600        $-600\n                                                                         30 ACME\n",
           [
@@ -2605,7 +2605,7 @@
       ],
       "journals": [[[[], [], [], [["note", "value", "one", 183, 192]], []]]],
       "reports": [
-        "line 1  2024-01-15  Buy  (no uuid)  [also: cost, lot, tags]\n",
+        "line 1  2024-01-15  Buy  (no uuid)  [also: cost, lot]\n",
         [
           "2024-01-15 Buy                  Assets:Brokerage            10 ACME      10 ACME\n                                Assets:Brokerage            10 ACME      20 ACME\n                                Assets:Brokerage            10 ACME      30 ACME\n                                Assets:Bank:Checking          $-600        $-600\n                                                                         30 ACME\n",
           [
@@ -2804,10 +2804,10 @@
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/04-posting-notes.journal alone #1": "sha256:8df6a5df62ba6b7bd691fef1d90cac8aa212e5b3e9770775c68e20eed8aabde7",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/04-posting-notes.journal beside itself #0": "sha256:131bc7a770018c33f8eea84fb5038b67928c31fc3cfbb8f0fc715f6ce169ccac",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/04-posting-notes.journal beside itself #1": "sha256:131bc7a770018c33f8eea84fb5038b67928c31fc3cfbb8f0fc715f6ce169ccac",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal alone #0": "sha256:4fa74e47066d4714ba1530e99d1c94407387158e6eef5510cdefe47f2530159e",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal alone #1": "sha256:5331b1b4778b8e0f65d2da6b8ff9731e83ed1e05e0c03939d61ee434a919dbdc",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal beside itself #0": "sha256:4f8f629758707cb32e8951fcdda885a4409cd27df1c1821484e38d49c463e9ee",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal beside itself #1": "sha256:a3af9a9eb9a78587fa497621fed096d051edf9cac762fd0b7f0e2db4f3ad5954",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal alone #0": "sha256:ded17afdd7f16705a73ea43dbddbbc1c1446e837fc1563287f578186640164fd",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal alone #1": "sha256:bdea21cd1cec24d9fc2fa175b5987eda6c04aba3d65b5a40554c7999ff24f4db",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal beside itself #0": "sha256:3f5e10efc9f0c7eefe62187bf5c8faba2487f97258080898b8128f320d899924",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/05-metadata.journal beside itself #1": "sha256:643291f4a3de958afe9c377381acec5d4578bebd2ce867e09c485d0961a3bdd4",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/06-elided-amounts.journal alone #0": "sha256:34651a09e010ddda4d0d1b04281fbd74b8fa1fefc74ca6345b5682207a34c9c9",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/06-elided-amounts.journal alone #1": "sha256:34651a09e010ddda4d0d1b04281fbd74b8fa1fefc74ca6345b5682207a34c9c9",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/06-elided-amounts.journal beside itself #0": "sha256:9319049186355f5d543406eab2eda8daf9383d8ad53c743348c8c39c3b398048",
@@ -2844,14 +2844,14 @@
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/14-no-final-newline.journal alone #1": "sha256:3c15f2dc414d229b96f1dcb145124786b06f03fb9ea3e543db840b57f3ec1b5e",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/14-no-final-newline.journal beside itself #0": "sha256:98a03dc3a014bd4ce2031b8f31ede6f4712335c1fe70da1720b1454a960b508e",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/14-no-final-newline.journal beside itself #1": "sha256:98a03dc3a014bd4ce2031b8f31ede6f4712335c1fe70da1720b1454a960b508e",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal alone #0": "sha256:4c672280a36c87ec6908bbbba1ed761e36027730a4e5f2cef618ac32c4b11918",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal alone #1": "sha256:0eea6a18d6a9aaba416fc90428ebce027785420f1f4b31213ddcd6b3375dc4f9",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal beside itself #0": "sha256:38a5ae57998a666941172844cbbcca90ece58436715ac6544006aca7c75ac87e",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal beside itself #1": "sha256:9865544c3620fc8d8c68ffd6303091f777f9cf3337920273dd8c2aa3f355007a",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal alone #0": "sha256:34bc99b36e3314c4171fddb44cfa0d4444840c6e947de32415623950ecc99cd9",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal alone #1": "sha256:2c3e7abb1d3d5a29b3cbc3ecaf1cbf1421c14741ec3919b4e748bff95bdde131",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal beside itself #0": "sha256:1c6f4a1b02cb5d48686f03867cd671f8563d9284f95557a1b738c59555ae7646",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal beside itself #1": "sha256:24213e93855e82269066d96c4f39872086a021653ae7d48546414138e686c563",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal alone #0": "sha256:7c7ca8577dd0f27eefc969344aa8c7e7300a598511b45f07bdee56425a111c90",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal alone #1": "sha256:91272622d0252194c938edbf00602572feae0e5d8319114428b98acd9ed32246",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal beside itself #0": "sha256:5bd5edc9895cb31869a5f104f827889a8db9294827747b31636b78afc8bf8a08",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/15-crlf.journal beside itself #1": "sha256:74dd76c4e2dbec49468707b4a4539fffec58b8ff2ef0f85cff698371ac3a5d4a",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal alone #0": "sha256:674581b1bc930f288a063dbc49e4209ce754ccabb561195111186076f92245a1",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal alone #1": "sha256:103396640bafd41e9107dc2a9505c1cc5e7820501f4560f59b2675a7cf28fdc3",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal beside itself #0": "sha256:2529ab44eb81164c85e955f8e40ff8f85f7296a6ab5689dae95533bb00f7468e",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/16-household-mixed.journal beside itself #1": "sha256:11cfd02db75db69b427a0f7131d7a0b24785d56e60981ac6519c81cb1a347dff",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/17-prefix-symbol-thousands.journal alone #0": "sha256:e7744f9536a505574fe53b61db1f6bd003b48e20b1e2b7f7b20339f3aca359fd",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/17-prefix-symbol-thousands.journal alone #1": "sha256:e7744f9536a505574fe53b61db1f6bd003b48e20b1e2b7f7b20339f3aca359fd",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/17-prefix-symbol-thousands.journal beside itself #0": "sha256:fb8642c00f0298883fda89f97e8227dbd45a749174e86c4ab3cfbe859fc12ef7",
@@ -2860,10 +2860,10 @@
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/18-decimal-places.journal alone #1": "sha256:183ad832f651371cad374ffcc01df188ca1bd68573642b5b6457a2aeb458dae9",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/18-decimal-places.journal beside itself #0": "sha256:02bde1d57b207923445ba1c9cdfdfe0b52a907bde119a6c7ca0363ea32282aed",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/18-decimal-places.journal beside itself #1": "sha256:02bde1d57b207923445ba1c9cdfdfe0b52a907bde119a6c7ca0363ea32282aed",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal alone #0": "sha256:1fe79894e218e2e9aa875c511887fbdfc55ec202f75671b987986823ae1ddbca",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal alone #1": "sha256:74e3d16c6f327f73e971c34ab8c12530d7e5dea327988fdf9c1b7f962d4af7c1",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal beside itself #0": "sha256:8df7f19d5bfd2f20581237cac6aafaf1ca293543976b76ddb848d5b2715a96a9",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal beside itself #1": "sha256:aaf22b1b89fb362633874f492af56f0c644b2401da32e2f355e192751350082e",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal alone #0": "sha256:182a8ddc83ef011217e164e9b2665ef2f3016e0894c6257171b026d684ec0b20",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal alone #1": "sha256:1659668f64db541bcfc2bdba66965d8d36a19c40366d52f0eb1ee2e65865cde3",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal beside itself #0": "sha256:0b46d6375279dd2c5c285e6e78a724ad0c277ee86f2aefee9dce2cfb03162855",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/19-header-metadata.journal beside itself #1": "sha256:f52a65c03eeb6a5e8d8a59f053391406f691013ede3a0d707cf65770ceb1e32d",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/20-empty-payee.journal alone #0": "sha256:39ddb0044cfb9b496016ecd3f772742cc4ae63e330526eac993549cce13e6e70",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/20-empty-payee.journal alone #1": "sha256:39ddb0044cfb9b496016ecd3f772742cc4ae63e330526eac993549cce13e6e70",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/20-empty-payee.journal beside itself #0": "sha256:d7e6e24c520bc445b64c32acca8549e5357912ae85d65f043b1b45b97e8ded81",
@@ -2916,34 +2916,34 @@
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/32-price-directives-crlf.journal alone #1": "sha256:946ccd47c656665197bb2ec5d58ee83c5eac15aaf1909a0b6fd5a0cf9c54c6fa",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/32-price-directives-crlf.journal beside itself #0": "sha256:be889501af7c723e317ff5eceda3aedcc8c018b32710bd3f90d501f05add84a5",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/32-price-directives-crlf.journal beside itself #1": "sha256:be889501af7c723e317ff5eceda3aedcc8c018b32710bd3f90d501f05add84a5",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal alone #0": "sha256:8d16d6d9e9d135f0b863d964d9f127422a381f3cb8434a7a3d44db3d2367517a",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal alone #1": "sha256:8d16d6d9e9d135f0b863d964d9f127422a381f3cb8434a7a3d44db3d2367517a",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal beside itself #0": "sha256:6df001be42274425b3912bb8fcf617b48bedf8431913021573842ad8c5a0b3ba",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal beside itself #1": "sha256:6df001be42274425b3912bb8fcf617b48bedf8431913021573842ad8c5a0b3ba",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal alone #0": "sha256:e49d1127771358df419dbb2cd3569cab05a549476fdea8cf2e08a7cda58fecbf",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal alone #1": "sha256:e49d1127771358df419dbb2cd3569cab05a549476fdea8cf2e08a7cda58fecbf",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal beside itself #0": "sha256:50bef19a8da65db4ea9e9dfc7131c5dab9f9de8e779e20f57a238af9196d4aeb",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal beside itself #1": "sha256:50bef19a8da65db4ea9e9dfc7131c5dab9f9de8e779e20f57a238af9196d4aeb",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal alone #0": "sha256:3477c6280fe077ac185e4c0bd0026f10dcb6adb98f2b7c169fe0809106722147",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal alone #1": "sha256:3477c6280fe077ac185e4c0bd0026f10dcb6adb98f2b7c169fe0809106722147",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal beside itself #0": "sha256:c78f8f0f68b683c9a8f3d6e0729b0bb25734a2ee866727a086924e95553ef5e4",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal beside itself #1": "sha256:c78f8f0f68b683c9a8f3d6e0729b0bb25734a2ee866727a086924e95553ef5e4",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal alone #0": "sha256:f058a6bef0861862aa647309f5ddcbe6e8764cb125f57c3c9d8c34c2dd81423f",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal alone #1": "sha256:f058a6bef0861862aa647309f5ddcbe6e8764cb125f57c3c9d8c34c2dd81423f",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal beside itself #0": "sha256:8b315615a0c5afd68c57c3870b90606e16232e4adfcb032ba57b35e734300761",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal beside itself #1": "sha256:8b315615a0c5afd68c57c3870b90606e16232e4adfcb032ba57b35e734300761",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal alone #0": "sha256:501ad69c78ed72bc078e00ef503cd642970b296a53618bd0764df1a6e17bf19a",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal alone #1": "sha256:501ad69c78ed72bc078e00ef503cd642970b296a53618bd0764df1a6e17bf19a",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal beside itself #0": "sha256:4f205cf20c9b233dfbc121ab7ae323fcfbd4e96ea6374b51993162d77dbd1ea3",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal beside itself #1": "sha256:4f205cf20c9b233dfbc121ab7ae323fcfbd4e96ea6374b51993162d77dbd1ea3",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal alone #0": "sha256:ddd1bfd9ab0a8865c82859ea9795b41f00478508d9156cdc2000d58f5557a30c",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal alone #1": "sha256:ddd1bfd9ab0a8865c82859ea9795b41f00478508d9156cdc2000d58f5557a30c",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal beside itself #0": "sha256:c0cc9847563d4d28bddf611e344f75d9cac8706cc796b47c707bacf2905031f4",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal beside itself #1": "sha256:c0cc9847563d4d28bddf611e344f75d9cac8706cc796b47c707bacf2905031f4",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal alone #0": "sha256:bdd4f8ad59be9717a102af0789f3ee81b1d28408ac0804e84c67b9819853b020",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal alone #1": "sha256:bdd4f8ad59be9717a102af0789f3ee81b1d28408ac0804e84c67b9819853b020",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal beside itself #0": "sha256:e1504187721d9a014b8a320a40f30321eee9feedc87b3af40b925bf6d51ee51c",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal beside itself #1": "sha256:e1504187721d9a014b8a320a40f30321eee9feedc87b3af40b925bf6d51ee51c",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal alone #0": "sha256:0dfd48a12bac270f9f09d537fcd61822083a3d67754885187760a1cf29d1c608",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal alone #1": "sha256:0dfd48a12bac270f9f09d537fcd61822083a3d67754885187760a1cf29d1c608",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal beside itself #0": "sha256:5e49d0b0d52762e7d35e172b68b18bde7b65a422d01082d5ab7d53686b1b0d77",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/33-lot-annotations-and-costs.journal beside itself #1": "sha256:5e49d0b0d52762e7d35e172b68b18bde7b65a422d01082d5ab7d53686b1b0d77",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal alone #0": "sha256:44e52380fba3213dc740ca527c9a64c9622486ed6b3a1a4b680245a3f50eac9b",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal alone #1": "sha256:44e52380fba3213dc740ca527c9a64c9622486ed6b3a1a4b680245a3f50eac9b",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal beside itself #0": "sha256:833debc7a6c1c27df6b0d77723d78ba027964d92425539c1f6d51180db112c04",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/34-lot-annotations-and-costs-tabs.journal beside itself #1": "sha256:833debc7a6c1c27df6b0d77723d78ba027964d92425539c1f6d51180db112c04",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal alone #0": "sha256:cc03936402a21cb81bca1c616e15206a2761f892abffa8de3d5d28c92301e23a",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal alone #1": "sha256:cc03936402a21cb81bca1c616e15206a2761f892abffa8de3d5d28c92301e23a",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal beside itself #0": "sha256:357b5d1036c022119776ffdefe47d7d810ead5df7bfbd55657427e5c142a42be",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/35-lot-annotations-and-costs-crlf.journal beside itself #1": "sha256:357b5d1036c022119776ffdefe47d7d810ead5df7bfbd55657427e5c142a42be",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal alone #0": "sha256:3cd633b001b459fac39fda288d5a63b9c15d89cd8251ffcf0de8793c7b37c45c",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal alone #1": "sha256:3cd633b001b459fac39fda288d5a63b9c15d89cd8251ffcf0de8793c7b37c45c",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal beside itself #0": "sha256:ecd6ea544051e567f4ab388d07ce1bf25710444e0c1bf6ae2e1e5a930f5eedc8",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/36-weights-at-cost.journal beside itself #1": "sha256:ecd6ea544051e567f4ab388d07ce1bf25710444e0c1bf6ae2e1e5a930f5eedc8",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal alone #0": "sha256:6e55e115fc7c7c119dbcbd33b1cd6a2b2964e61b4b36a08f5e46362683fbe295",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal alone #1": "sha256:6e55e115fc7c7c119dbcbd33b1cd6a2b2964e61b4b36a08f5e46362683fbe295",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal beside itself #0": "sha256:bd0deb9ab6ba65ec354a9a0750713a355089483710be91cde2aeedb50291bf5e",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/37-sale-with-basis-and-gain.journal beside itself #1": "sha256:bd0deb9ab6ba65ec354a9a0750713a355089483710be91cde2aeedb50291bf5e",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal alone #0": "sha256:6e6150980e7ef84814a467104b37a0fbf61c3d100c01f3c2862bbb207429927c",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal alone #1": "sha256:6e6150980e7ef84814a467104b37a0fbf61c3d100c01f3c2862bbb207429927c",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal beside itself #0": "sha256:bd28a2ad5a4dce5225f4b4a3ad830eafecc84965ec2eadd5f45e8444dad16edb",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/38-sale-with-elided-gain.journal beside itself #1": "sha256:bd28a2ad5a4dce5225f4b4a3ad830eafecc84965ec2eadd5f45e8444dad16edb",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal alone #0": "sha256:aa2797b723ea42a2737a2fe98e7f97bb88344ed89106c1fb96f76ec294d4eb72",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal alone #1": "sha256:aa2797b723ea42a2737a2fe98e7f97bb88344ed89106c1fb96f76ec294d4eb72",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal beside itself #0": "sha256:6cfdaf4fc7f9f83de68aa4960dd42491c9da46cd38621c430f7935308fe6142f",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/39-buy-with-lot-price-and-cost.journal beside itself #1": "sha256:6cfdaf4fc7f9f83de68aa4960dd42491c9da46cd38621c430f7935308fe6142f",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/40-commodity-format.journal alone #0": "sha256:47208e3e4bb5ae5dc55dec2032e179edd13e123e8589b3e92264f98c34969dc9",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/40-commodity-format.journal alone #1": "sha256:47208e3e4bb5ae5dc55dec2032e179edd13e123e8589b3e92264f98c34969dc9",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/40-commodity-format.journal beside itself #0": "sha256:2f91b36a8b668a3ca27aac5de418acbd4f8f4b25d4f2085c0b9f1455eb59467e",
@@ -2964,10 +2964,10 @@
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/44-periodic-transactions-crlf.journal alone #1": "sha256:56a1f73fe1e0577cf42af40c1998446750041dcb5e50160f65d65204c8aa5bdb",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/44-periodic-transactions-crlf.journal beside itself #0": "sha256:7824b018c9557932e975ea3c2b71bc16bdf53da3bb200fc25ba18ef67f376f3a",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/44-periodic-transactions-crlf.journal beside itself #1": "sha256:7824b018c9557932e975ea3c2b71bc16bdf53da3bb200fc25ba18ef67f376f3a",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal alone #0": "sha256:5454f3f4f02c6d11877b3d3fc9ff4f243d740c04bc43c71a07a48f727bec44c9",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal alone #1": "sha256:5454f3f4f02c6d11877b3d3fc9ff4f243d740c04bc43c71a07a48f727bec44c9",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal beside itself #0": "sha256:89415032d742b9cb48a9d8727ff6c0172169df9601a03f39f54d1dfb715ad5b4",
-    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal beside itself #1": "sha256:89415032d742b9cb48a9d8727ff6c0172169df9601a03f39f54d1dfb715ad5b4",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal alone #0": "sha256:72cf5355416b963a01eba367d823de2e1adfd3deeb6a485714e8f8767bd02a34",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal alone #1": "sha256:72cf5355416b963a01eba367d823de2e1adfd3deeb6a485714e8f8767bd02a34",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal beside itself #0": "sha256:8fa1df237eaccf165c25c4d09bb350205fb0d3a6fcb28cbdcac78d74424735b9",
+    "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/45-decimal-comma.journal beside itself #1": "sha256:8fa1df237eaccf165c25c4d09bb350205fb0d3a6fcb28cbdcac78d74424735b9",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/46-decimal-comma-three-decimals.journal alone #0": "sha256:d570916ee0e4cd24a24c58bd97ee1febdd26c7209d9b8f528e709054922eced4",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/46-decimal-comma-three-decimals.journal alone #1": "sha256:d570916ee0e4cd24a24c58bd97ee1febdd26c7209d9b8f528e709054922eced4",
     "tags over views and columns > gives its saved results for packages/core/fixtures/accepted/46-decimal-comma-three-decimals.journal beside itself #0": "sha256:7620da42c6ac50e91722e79605aade8e6d3bf1454a9de1721fecc2e40098d692",
@@ -3184,6 +3184,18 @@
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-written.journal alone #1": "sha256:ea08c8d81fd3d9e3804cf9a9ceef6d5632fa735c68671142b263bc96f86d4b3b",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-written.journal beside itself #0": "sha256:0f0e1ed67f55fe05c136596c983316a56530ce61323105d6d671beeae98d8786",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/comma-written.journal beside itself #1": "sha256:0f0e1ed67f55fe05c136596c983316a56530ce61323105d6d671beeae98d8786",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-equivalent.journal alone #0": "sha256:8f5e7aead987cee9e1a150f75c45c1b382679c97c617ff3d4a8a91a47a2899b2",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-equivalent.journal alone #1": "sha256:8f5e7aead987cee9e1a150f75c45c1b382679c97c617ff3d4a8a91a47a2899b2",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-equivalent.journal beside itself #0": "sha256:b4a0bd5ed26b39602b205c6b7c4cb2e570379465ed46fbc6c49edaa133ce9804",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-equivalent.journal beside itself #1": "sha256:b4a0bd5ed26b39602b205c6b7c4cb2e570379465ed46fbc6c49edaa133ce9804",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-starting.journal alone #0": "sha256:acb14d4cf64aac8dc50dfdbe648ab9a1825de3b1ea598729d3b20fefe86e9511",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-starting.journal alone #1": "sha256:acb14d4cf64aac8dc50dfdbe648ab9a1825de3b1ea598729d3b20fefe86e9511",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-starting.journal beside itself #0": "sha256:2a4a737286805c2df070ba10b28c678245ec3e2cc2193e7012261e8ab9ced2a2",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-starting.journal beside itself #1": "sha256:2a4a737286805c2df070ba10b28c678245ec3e2cc2193e7012261e8ab9ced2a2",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-written.journal alone #0": "sha256:677b0a34f3876ff1d21e24b699b40045ddfa4b91fa406f7651138802cab1afa4",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-written.journal alone #1": "sha256:677b0a34f3876ff1d21e24b699b40045ddfa4b91fa406f7651138802cab1afa4",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-written.journal beside itself #0": "sha256:0c2ac1764babdb480ae766c3cc087466664b8b760c361e4bcd7a1484152db8c8",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/costs-and-tags-written.journal beside itself #1": "sha256:0c2ac1764babdb480ae766c3cc087466664b8b760c361e4bcd7a1484152db8c8",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-equivalent.journal alone #0": "sha256:d9a8bc81fcbc38afe6dfc4d0a6ec80b3051efa259d2347cd1be6cb7310f6801d",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-equivalent.journal alone #1": "sha256:d9a8bc81fcbc38afe6dfc4d0a6ec80b3051efa259d2347cd1be6cb7310f6801d",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-equivalent.journal beside itself #0": "sha256:d86e51064ddbdcd87b6d76f3d7b11a2b0aeaf24b5cd507e7f69b90cfb7f773d8",
@@ -3192,10 +3204,10 @@
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-written.journal alone #1": "sha256:15d218a72f8003ab59a2f430e4ae78c8c98143047066341b816493b26d768b22",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-written.journal beside itself #0": "sha256:c1c92f1cc2b3ecbef6c8e0fd22a0f28caed9fa4d7236ead182af085bb78c9c41",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/household-written.journal beside itself #1": "sha256:c1c92f1cc2b3ecbef6c8e0fd22a0f28caed9fa4d7236ead182af085bb78c9c41",
-    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal alone #0": "sha256:00785922e326caccbfc3edaf262d72917ff96c93438f759c3a50e94a4c2c408c",
-    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal alone #1": "sha256:00785922e326caccbfc3edaf262d72917ff96c93438f759c3a50e94a4c2c408c",
-    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal beside itself #0": "sha256:8be916ebc20c09de064f2baa2be5d8a9089fa412d63a2bfcb21a2aae995786cf",
-    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal beside itself #1": "sha256:8be916ebc20c09de064f2baa2be5d8a9089fa412d63a2bfcb21a2aae995786cf",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal alone #0": "sha256:adb8f55778a8e12fdf54d9b0fbd8829a9afd5c08915b8e031ca5c82b34f75ce2",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal alone #1": "sha256:adb8f55778a8e12fdf54d9b0fbd8829a9afd5c08915b8e031ca5c82b34f75ce2",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal beside itself #0": "sha256:d5c16a92c583cf05785714a5392fdf582c317e70a0ed6e17c8e82087a288eca1",
+    "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/main.journal beside itself #1": "sha256:d5c16a92c583cf05785714a5392fdf582c317e70a0ed6e17c8e82087a288eca1",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/parts/declarations.journal alone #0": "sha256:995fedc031d1dbbb5cc44a46afaeb9d565cefb555dd2e6c983c45910a3e1ba7c",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/parts/declarations.journal alone #1": "sha256:995fedc031d1dbbb5cc44a46afaeb9d565cefb555dd2e6c983c45910a3e1ba7c",
     "tags over views and columns > gives its saved results for packages/orchestrator/conformance/fixtures/include/carried-state/parts/declarations.journal beside itself #0": "sha256:f6b5208d9f1b9df9aef624a0bb62a4e0ab13bdb1f8a09e86e73a90c2bc9fc1e6",
@@ -3472,18 +3484,18 @@
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/empty-account-segments.journal alone #1": "sha256:257cd9349a6ded5ef964c7d269fa40d2ee246148a83c3477f3a2b3b03dd83cb8",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/empty-account-segments.journal beside itself #0": "sha256:9f0acb48ddae28ab534c5c638d3fb174d681dad831f59dabe78334bd2bf844dd",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/empty-account-segments.journal beside itself #1": "sha256:9f0acb48ddae28ab534c5c638d3fb174d681dad831f59dabe78334bd2bf844dd",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal alone #0": "sha256:93422d416cbec43afdb9e414d2b5f21fec162578c982cb3170dca59f65b44cc0",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal alone #1": "sha256:93422d416cbec43afdb9e414d2b5f21fec162578c982cb3170dca59f65b44cc0",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal beside itself #0": "sha256:886b797c6e6b437a427833c959bc68053d7c28c652d2ef935e700e47155005f4",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal beside itself #1": "sha256:886b797c6e6b437a427833c959bc68053d7c28c652d2ef935e700e47155005f4",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal alone #0": "sha256:77ed678a689403a30f601aecc7e80c1dea535ad181f3a730548ff727a7714a07",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal alone #1": "sha256:77ed678a689403a30f601aecc7e80c1dea535ad181f3a730548ff727a7714a07",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal beside itself #0": "sha256:a4280024a4f50fc8bdabe4d502773ff80e495734ccbda92a141d241040fa545f",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal beside itself #1": "sha256:a4280024a4f50fc8bdabe4d502773ff80e495734ccbda92a141d241040fa545f",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal alone #0": "sha256:dfe22b142ca64d7b368cbae64f84b111fb1203d3f3228472dce4c832a942a69d",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal alone #1": "sha256:e58c3b31ee78c0ddefacdcfffe8a5ff65a9e30651338ae39ded582481969d30a",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal beside itself #0": "sha256:d9a05fc951dcd132ae9cb53534ff949e0d1bdbb7caedb063d9dc57fdf1adde1a",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal beside itself #1": "sha256:a92a51002262b00ae207e828fe30f1b11c0a633c4f3e5fa43c7c741c118a9247",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal alone #0": "sha256:ea201bca67ccdee429970fdeae7056e1d931e96e9c65197c907314f82d3a45b3",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal alone #1": "sha256:ea201bca67ccdee429970fdeae7056e1d931e96e9c65197c907314f82d3a45b3",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal beside itself #0": "sha256:195da502e19c8bbec43abf76133c8dbf8d6e46cc115fad3a20493ec740be8d19",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/flat-accounts.journal beside itself #1": "sha256:195da502e19c8bbec43abf76133c8dbf8d6e46cc115fad3a20493ec740be8d19",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal alone #0": "sha256:e5f06a22b6c45fed2d40cc9ce647df1030acd8f1a300d6bfd3822199fd4db496",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal alone #1": "sha256:e5f06a22b6c45fed2d40cc9ce647df1030acd8f1a300d6bfd3822199fd4db496",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal beside itself #0": "sha256:a0eaf9526ae0a80f20e7e56a5922fd493bcf2bca151a70294d4f48c73505f702",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/cost-and-lot.journal beside itself #1": "sha256:a0eaf9526ae0a80f20e7e56a5922fd493bcf2bca151a70294d4f48c73505f702",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal alone #0": "sha256:96a6a17245c9f023bb3dda9b16ae3c211752add4f36c4c90daaf1d1aaecc9476",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal alone #1": "sha256:4919694ed5df5cbf73c9d752f65a21665e628727e81ccefe0db698826406e60a",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal beside itself #0": "sha256:4e622df87a4fecdec1d6409ceed82ecf08ef7f2cb9ed74b7b2605f6d1c62085f",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/notes-and-blanks.journal beside itself #1": "sha256:92977289daf16a4c14b802434f3f25e21adc8fb3097ce29a09195f70b82d90c9",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/one-space-amount.journal alone #0": "sha256:c840de7a2386db6bcd879c030fa061e88554d8b55c5368df643bebd10679fe53",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/one-space-amount.journal alone #1": "sha256:c840de7a2386db6bcd879c030fa061e88554d8b55c5368df643bebd10679fe53",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/one-space-amount.journal beside itself #0": "sha256:3e243f8c8a678d8140c3b77705cc4f3e162d2e0c6e9e12cabd4fc03a9bc20b94",
@@ -3492,14 +3504,14 @@
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/payee-spaces.journal alone #1": "sha256:920841b552e82dcd4976e4ad461044803dfeb542e44d914b8c3c4c58763d35e4",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/payee-spaces.journal beside itself #0": "sha256:a0605230f3a567d017156b642f0659d4ed071be78bebf64eeacdf57fb12b28b8",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/format/payee-spaces.journal beside itself #1": "sha256:a0605230f3a567d017156b642f0659d4ed071be78bebf64eeacdf57fb12b28b8",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal alone #0": "sha256:b30aa497d41103ed95d3388e143376b6dcc5577036f15b4b8d7aeeec60f9c45c",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal alone #1": "sha256:b30aa497d41103ed95d3388e143376b6dcc5577036f15b4b8d7aeeec60f9c45c",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal beside itself #0": "sha256:18750637f571611658e1b1ed1f091ad2597eacef5250b330b6c1c4e8d06983ff",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal beside itself #1": "sha256:18750637f571611658e1b1ed1f091ad2597eacef5250b330b6c1c4e8d06983ff",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal alone #0": "sha256:9aac42ecf13e7ab9fb36c011c2f16363e3704f09be4a51103267490a16bfa95b",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal alone #1": "sha256:9aac42ecf13e7ab9fb36c011c2f16363e3704f09be4a51103267490a16bfa95b",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal beside itself #0": "sha256:be30b17eadab1cef979fb7502ec171c7c55846ca343d341eafe661d67ccdd262",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal beside itself #1": "sha256:be30b17eadab1cef979fb7502ec171c7c55846ca343d341eafe661d67ccdd262",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal alone #0": "sha256:42050ee69158127d8f4a077dab4ee8fffc736251e3577f92ef457980b89efcc4",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal alone #1": "sha256:42050ee69158127d8f4a077dab4ee8fffc736251e3577f92ef457980b89efcc4",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal beside itself #0": "sha256:90c9bea78264ca4efdd4006a2c69dba74a797eac2c17d5bffe202edd6cc0f366",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-explicit-and-elided-gains.journal beside itself #1": "sha256:90c9bea78264ca4efdd4006a2c69dba74a797eac2c17d5bffe202edd6cc0f366",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal alone #0": "sha256:8d2e6535a4d2a615bce27fed62d5100b01310004f733a67fe600430b8f7e2f47",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal alone #1": "sha256:8d2e6535a4d2a615bce27fed62d5100b01310004f733a67fe600430b8f7e2f47",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal beside itself #0": "sha256:b307d72e48de8e996dbbec0a170de9fa76a7f49077c28f692caf38d8f9b03833",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/gains/fifo-two-commodities.journal beside itself #1": "sha256:b307d72e48de8e996dbbec0a170de9fa76a7f49077c28f692caf38d8f9b03833",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/compound-deposit.journal alone #0": "sha256:5975f461313651f890a4a706857b87c7486a3b66314eaede31547dce79185cb9",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/compound-deposit.journal alone #1": "sha256:5975f461313651f890a4a706857b87c7486a3b66314eaede31547dce79185cb9",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/compound-deposit.journal beside itself #0": "sha256:cf370b020934b09b3c8c83c6852f384827e84a0e9c1fb30917e088f2e316d50c",
@@ -3512,50 +3524,50 @@
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/term-deposit.journal alone #1": "sha256:ae9b7ebf7789c41ceb48b5b915999b6b7490386048491d7b55a66db6463f73d0",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/term-deposit.journal beside itself #0": "sha256:6b062bd2c008e78793d3f4ff9b21867edd1e9b7f8c86eccea472d718ef7cd6fa",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/term-deposit.journal beside itself #1": "sha256:6b062bd2c008e78793d3f4ff9b21867edd1e9b7f8c86eccea472d718ef7cd6fa",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal alone #0": "sha256:04e8e5c1246ac2c1e728535739e2f8099d6bcc1d81c6e06e3c0455752f6032c6",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal alone #1": "sha256:04e8e5c1246ac2c1e728535739e2f8099d6bcc1d81c6e06e3c0455752f6032c6",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal beside itself #0": "sha256:ccefae2fdc76c5f2430a63dbb6407b49c8b14868d31601d4d03c6c8f8c8b70b5",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal beside itself #1": "sha256:ccefae2fdc76c5f2430a63dbb6407b49c8b14868d31601d4d03c6c8f8c8b70b5",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal alone #0": "sha256:b71157a7fe4413e1bf8556d93772033c81d1bcf51c4f8389f214a33d9f4902e9",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal alone #1": "sha256:b71157a7fe4413e1bf8556d93772033c81d1bcf51c4f8389f214a33d9f4902e9",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal beside itself #0": "sha256:1e9bead1f0e17db8cc5bde5005f2e5046337770416bfa842e25b8690d0ac0a5b",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal beside itself #1": "sha256:1e9bead1f0e17db8cc5bde5005f2e5046337770416bfa842e25b8690d0ac0a5b",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal alone #0": "sha256:8deb27328612246a1948db8d3ee25aeff9f0624d5fa7e3fff9441a247b6653f0",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal alone #1": "sha256:8deb27328612246a1948db8d3ee25aeff9f0624d5fa7e3fff9441a247b6653f0",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal beside itself #0": "sha256:d0596a11f634cbae0f07833984d94226edcfc80d74449cb366783d7cb27c705f",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal beside itself #1": "sha256:d0596a11f634cbae0f07833984d94226edcfc80d74449cb366783d7cb27c705f",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal alone #0": "sha256:828cedb2954b086a0dcf64b3815cd516d155ef0ad22ca2fcad360e0f1d6648cc",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal alone #1": "sha256:828cedb2954b086a0dcf64b3815cd516d155ef0ad22ca2fcad360e0f1d6648cc",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal beside itself #0": "sha256:afb2818f74ad638d82eebe0320bcd067734b125f6d93784ca917fde2bde73931",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal beside itself #1": "sha256:afb2818f74ad638d82eebe0320bcd067734b125f6d93784ca917fde2bde73931",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal alone #0": "sha256:a2b6601b60425d03415d4b99d936b2a2ab76063e8264794e4c0cfaf24fad74de",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal alone #1": "sha256:a2b6601b60425d03415d4b99d936b2a2ab76063e8264794e4c0cfaf24fad74de",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal beside itself #0": "sha256:68ed0a4ec093368bcd117c3c5a22f4a8bfb7e11bcbb10b4cf5316986c59dcf09",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/instruments/treasury-bill.journal beside itself #1": "sha256:68ed0a4ec093368bcd117c3c5a22f4a8bfb7e11bcbb10b4cf5316986c59dcf09",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal alone #0": "sha256:7c7ae25d563f9f4d2cff87ae964f719ad275324bb5415a6fc550de70f057f6b3",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal alone #1": "sha256:7c7ae25d563f9f4d2cff87ae964f719ad275324bb5415a6fc550de70f057f6b3",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal beside itself #0": "sha256:0f514d53d544270a94163aea40deb22f6b1da7fa7a1472a797bcec270e351de2",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-commodity-is-primary.journal beside itself #1": "sha256:0f514d53d544270a94163aea40deb22f6b1da7fa7a1472a797bcec270e351de2",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal alone #0": "sha256:710f0b035584c4b8fe104f1d2cc80c80a2b849fb5fed28d32ad9d898da41a593",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal alone #1": "sha256:710f0b035584c4b8fe104f1d2cc80c80a2b849fb5fed28d32ad9d898da41a593",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal beside itself #0": "sha256:1bd373ff582382dff2539724666639c26bb1e3c33b543315f3a7aaff64973b8d",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/cost-then-price-same-day.journal beside itself #1": "sha256:1bd373ff582382dff2539724666639c26bb1e3c33b543315f3a7aaff64973b8d",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal alone #0": "sha256:47ae6aec7eacd8aa832d02e689f4370ca5f99b7bba1be28e5ec3e59488a78249",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal alone #1": "sha256:47ae6aec7eacd8aa832d02e689f4370ca5f99b7bba1be28e5ec3e59488a78249",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal beside itself #0": "sha256:28ee58f5d3c84bfdc6c5f5cf6432b0a0583573d80e8bed6bc74114fd0fed8a9f",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/costs-only.journal beside itself #1": "sha256:28ee58f5d3c84bfdc6c5f5cf6432b0a0583573d80e8bed6bc74114fd0fed8a9f",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-currency-leg.journal alone #0": "sha256:f3558e0107c8d29edcecf92dbedd15d1eeda3251c4befb2809394508c3e73937",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-currency-leg.journal alone #1": "sha256:f3558e0107c8d29edcecf92dbedd15d1eeda3251c4befb2809394508c3e73937",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-currency-leg.journal beside itself #0": "sha256:e937aa3ced83cb7c00fa1834c747a150941b05d3048eaa6624bd17b76646ce63",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-currency-leg.journal beside itself #1": "sha256:e937aa3ced83cb7c00fa1834c747a150941b05d3048eaa6624bd17b76646ce63",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal alone #0": "sha256:5f043a765d41a9a6b605e6a28b0b441967991afe873e3501eb382d804aa30507",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal alone #1": "sha256:5f043a765d41a9a6b605e6a28b0b441967991afe873e3501eb382d804aa30507",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal beside itself #0": "sha256:e89b5ab3b851f111f45be381114a068f0a8e83c6fe9e9fbf4c4a2a16a795423e",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal beside itself #1": "sha256:e89b5ab3b851f111f45be381114a068f0a8e83c6fe9e9fbf4c4a2a16a795423e",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal alone #0": "sha256:05c56f6169e22a1ee480824ed15f9d9b5dcb4d5d6874007e9c1a5dbd042fdcc4",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal alone #1": "sha256:05c56f6169e22a1ee480824ed15f9d9b5dcb4d5d6874007e9c1a5dbd042fdcc4",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal beside itself #0": "sha256:73f289622e4c12ee4490fd3efd34f9c97689ae50be576351d03623435ef1b7d2",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal beside itself #1": "sha256:73f289622e4c12ee4490fd3efd34f9c97689ae50be576351d03623435ef1b7d2",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal alone #0": "sha256:a97b03801ff54372788ceafc852ea2737bb39019e4f053cdb8749298cccaa32b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal alone #1": "sha256:a97b03801ff54372788ceafc852ea2737bb39019e4f053cdb8749298cccaa32b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal beside itself #0": "sha256:1b31e7d3a01381510a7c726d22a25fddd004675539ad68e363c992fe1b20f875",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost-plain.journal beside itself #1": "sha256:1b31e7d3a01381510a7c726d22a25fddd004675539ad68e363c992fe1b20f875",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal alone #0": "sha256:b7ccedce0745c7a7a494efa225c52d7375a2cc7c0e67f6ba36524559b71a061f",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal alone #1": "sha256:b7ccedce0745c7a7a494efa225c52d7375a2cc7c0e67f6ba36524559b71a061f",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal beside itself #0": "sha256:a70ec7205e72f102740ec36d7ed63345765ac51abfa6de9635f47a31738ee57a",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-and-cost.journal beside itself #1": "sha256:a70ec7205e72f102740ec36d7ed63345765ac51abfa6de9635f47a31738ee57a",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-stays.journal alone #0": "sha256:7fa734bbbee2225a351a256d3a467a6256e2b255a90d1f99e765335b19046206",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-stays.journal alone #1": "sha256:7fa734bbbee2225a351a256d3a467a6256e2b255a90d1f99e765335b19046206",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-stays.journal beside itself #0": "sha256:c1a3b6c9b7c2b5ce91b4c851d90555b6417f51980731486444eca2f85e772120",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/fixated-lot-price-stays.journal beside itself #1": "sha256:c1a3b6c9b7c2b5ce91b4c851d90555b6417f51980731486444eca2f85e772120",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal alone #0": "sha256:b4e19103c752cb2c96bfcf2848e86ef14f70b56a94f4e99e74bb63cc7cfac8a2",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal alone #1": "sha256:b4e19103c752cb2c96bfcf2848e86ef14f70b56a94f4e99e74bb63cc7cfac8a2",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal beside itself #0": "sha256:00348983e37891907400300be6775dea167f59b9d5d7f9a442872d0d180b2384",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal beside itself #1": "sha256:00348983e37891907400300be6775dea167f59b9d5d7f9a442872d0d180b2384",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal alone #0": "sha256:99e0643c15537df8f2035e23925bffd5f541be15f30ff9d2bc4748d1044da7a3",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal alone #1": "sha256:ec7d127b808bccdd3cc77499399ddc4980bb05bdf0284e95c4fc7ca372567a3d",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal beside itself #0": "sha256:4f62719afedc2c816fbeefa6afa5ef8abc3a4c56142aa2a392635860271a4d0f",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal beside itself #1": "sha256:9502d19cad321f2117ff4c9324fcb50f0f3d79546df110f3247fa4a8921bc1a6",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal alone #0": "sha256:345559196ced4e8068b89d97b1d398e09040e716271392d828b97d3c27304766",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal alone #1": "sha256:6f1ebcf5ee8a90492f338cba471493443be898f26e94f04d0df846efda153217",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal beside itself #0": "sha256:d4f690af4a09c1db8c08d5f93c7e12a521a9e25e83e26a822c0320bed8159ac9",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal beside itself #1": "sha256:c2699a0488a6f756a75a98f96bef0d39150f0f49d01bba72f0d461ad3de49879",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal alone #0": "sha256:888392b9dea9f894513f5d102dca71e3429c4a96eca6c5a1596731892696756c",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal alone #1": "sha256:888392b9dea9f894513f5d102dca71e3429c4a96eca6c5a1596731892696756c",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal beside itself #0": "sha256:d9b415956f69febc8e29949908ad944c96ecb0c1dda2515930e4a1dffdac2638",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/lots/price-then-cost-same-day.journal beside itself #1": "sha256:d9b415956f69febc8e29949908ad944c96ecb0c1dda2515930e4a1dffdac2638",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal alone #0": "sha256:e94c5a29da180bf09691724228fb48bce82cfaa4a61569c60a04283d3dd31a0c",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal alone #1": "sha256:7995ba949afca787a5d9cde4a878dfbebca0fdca5d5da9fffd1a168d9110a91c",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal beside itself #0": "sha256:b955b89e9beeb1982596b92d0b8d50bf14de27418b98c4d0cbd0fd9dc37b3b1a",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/household.journal beside itself #1": "sha256:840e00f9595cb2ad75cf4f43fedef863f8ebcac5d5dd5fc56eba07e16a92fcd1",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal alone #0": "sha256:f838c9aa7bc1bd4864b1e172c4d2936a3bec42b3cfcf8eb009efe4185b50ebcc",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal alone #1": "sha256:1a995dac7209077c025cc84c37ce976b660d9a7bf18fbda21dc5a6330b7e2a3f",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal beside itself #0": "sha256:73683740fc8ac32d6a6bf460119687703d9a1020b1af20064b07cd8d37f55218",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/multi-journal/personal.journal beside itself #1": "sha256:c483f1569ee4d072fe13d8c1aa0d74c81319ed9c837f07132ec93fcf8a07025f",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/household.journal alone #0": "sha256:86036651895115a02d82af359b4b23351b2173cdb8371de0da4d9517f3f1b391",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/household.journal alone #1": "sha256:86036651895115a02d82af359b4b23351b2173cdb8371de0da4d9517f3f1b391",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/one-sided/household.journal beside itself #0": "sha256:8a9372d634cd4c2ffd70ac45e22be394c672431a18f2239e13eb0d10a7910a62",
@@ -3572,10 +3584,10 @@
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/declared.journal alone #1": "sha256:99382d2afe2dba8d3b74a2a7d8e75f8866812dbc8fd951175123e21b45f76092",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/declared.journal beside itself #0": "sha256:2d782bbd7554317b5d86ecda27dfbcba5758fb6364bfc19e58789fd95d73eb5f",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/declared.journal beside itself #1": "sha256:2d782bbd7554317b5d86ecda27dfbcba5758fb6364bfc19e58789fd95d73eb5f",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal alone #0": "sha256:7c92d7dd994d8143b0f252d8c759f10ba3ff9cb0fac47aca16d0793c7be06195",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal alone #1": "sha256:7c92d7dd994d8143b0f252d8c759f10ba3ff9cb0fac47aca16d0793c7be06195",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal beside itself #0": "sha256:f53a037d055d8c0de1cf98348b747005408876a5f3d19d250f14200b63ba36fe",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal beside itself #1": "sha256:f53a037d055d8c0de1cf98348b747005408876a5f3d19d250f14200b63ba36fe",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal alone #0": "sha256:33da89d36f3b99e6f75e7fd0ee88e62615fe62098e1ff4fba397ce5da4d4ebd1",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal alone #1": "sha256:33da89d36f3b99e6f75e7fd0ee88e62615fe62098e1ff4fba397ce5da4d4ebd1",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal beside itself #0": "sha256:fc090c2122a6e32ace21bf4cdd48b7dc9c710a19ae6572883e2c01f099e383c9",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/fixated.journal beside itself #1": "sha256:fc090c2122a6e32ace21bf4cdd48b7dc9c710a19ae6572883e2c01f099e383c9",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/folded.journal alone #0": "sha256:3ad79058c4a10eca2a1d3a09c15f12ed349bea94adb6128ce58164f7d2088ee2",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/folded.journal alone #1": "sha256:3ad79058c4a10eca2a1d3a09c15f12ed349bea94adb6128ce58164f7d2088ee2",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/periods/folded.journal beside itself #0": "sha256:0345f85df5aa1bef3e570abc869c1209df6b8bd2108bd19d1f507e3185824a9f",
@@ -3648,50 +3660,50 @@
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/colon-group-in-another-case.journal alone #1": "sha256:c275dec335f693cc3d32568c1ac5eadd399e1d4c71cd7f8da94fea0338eb5f86",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/colon-group-in-another-case.journal beside itself #0": "sha256:2545c6de4a9dcba044a19268133e454189e805e82428d9798556cf734378070a",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/colon-group-in-another-case.journal beside itself #1": "sha256:2545c6de4a9dcba044a19268133e454189e805e82428d9798556cf734378070a",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal alone #0": "sha256:ff7ac31f698c97651a31dea06b12a853ea25ac8d9858cffe65a7aa8113fb5a69",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal alone #1": "sha256:7163d2ead607c74d3cbf673823e7fad75fb7e359adccec8630106826e2d88625",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal beside itself #0": "sha256:a728877d0774190d7d6bc9ca7e380365bb3e5b88fa2de2332cf8d5094902e181",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal beside itself #1": "sha256:5f32eabf1ac862fa26b9ea303adeb25130cc15f548c46ac7243117e338dd1f83",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal alone #0": "sha256:ac35d1b0cbe71a9bca3932a3ab5d2d0aca466ea2b36b75b43e1307e6aed2d484",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal alone #1": "sha256:371168d2414a7517cba78402a23e1eb57170c1cd2b4f80f9ef298b11fc669645",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal beside itself #0": "sha256:48bf3949f22ef2cacf5a2d0e9b870cd6bca81aa2a8d68522e4a810ec13b075e4",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal beside itself #1": "sha256:8a9d03c643c8b1299b8d49f3ae00584e4c51d12454f24bd0d6d5fc0748aea227",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal alone #0": "sha256:cb9d75d2be7f6528ecb932f3d2cb9385ef8cf29d63cec92281a0cfa82df02b75",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal alone #1": "sha256:d9bee45cd24ef0ab3251ab7ec58d8754f355a539684db733a0f6e61c853c3272",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal beside itself #0": "sha256:8fdbd2d8b4f869318616ea872ef7340a58e328be2ea8c400f0b31b4420d9e7c9",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal beside itself #1": "sha256:ba5f760432ed1978ac88dd34e61238cfb9d1d26d2556a3eb15d9e567f4fde81e",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal alone #0": "sha256:ca0bf60296b9c1626987a4322b845a5fd4d2337d4a3b7921eb6f3ddbc30845e9",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal alone #1": "sha256:ca0bf60296b9c1626987a4322b845a5fd4d2337d4a3b7921eb6f3ddbc30845e9",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal beside itself #0": "sha256:68c43ba70ef5aa0d54b94aac86ec6723f5066e18bae88e7021921ecf947767dd",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal beside itself #1": "sha256:68c43ba70ef5aa0d54b94aac86ec6723f5066e18bae88e7021921ecf947767dd",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal alone #0": "sha256:d42e87ffa6931ebc379264d9da7ae9588fa725999deb7f28b7af7c6203144dfa",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal alone #1": "sha256:c44068ffda917190295b8f473dc690c889ce360d8f94b40366c7fe3248789dca",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal beside itself #0": "sha256:61db3055565705208df012c7f86324ea2f9cf4bb23b64b1032776c7c780a8504",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal beside itself #1": "sha256:63aa339fa099ccaccc640361cbd8b7e240918ae609e325e2777b20bed250a79d",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal alone #0": "sha256:a5096862f78c96aaf9965f6376a6c7d941ab08f75617d379ee33073945111635",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal alone #1": "sha256:ee84b3f07c0875d53f69548dea7ddafd9f9ef916ba13c707b685c872010a9597",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal beside itself #0": "sha256:09fe6c814542cd4055f53769fd44780bf1160b390144ee2058852fab1a7100c2",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal beside itself #1": "sha256:2eb0e8b23ab12bf71a07654e9365738f1bfe055a1a34b44da90d6f2d500a9dbc",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal alone #0": "sha256:7d4be2851e62ee1baa426359b6da29fb27a142d0995923c5ac99c3e28d97cb13",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal alone #1": "sha256:0d54034fb52ea13aa0b9daa1f69111a65818678e0a9f3b30e2f3b913b53c06d2",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal beside itself #0": "sha256:ecfadfb4d4c90f7f08a697b221f193fd71047854be60bf0312f81d650794ee3e",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal beside itself #1": "sha256:b21a4650934657a8ccb8d8db90ae5e63e79e45aa832e35658987a6466f8f3151",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal alone #0": "sha256:c0b625e8611f7828b53fe6f93a23c780c4218616b51230a0a0d5cfbc27c48925",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal alone #1": "sha256:50742828bb215d379d86ca0d8bbe789934bcaa077b3f983a891b14de825576a8",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal beside itself #0": "sha256:d38e916fa6fef2eee44e828b8f7e937fdf1d702c64c8b3dcbe684d6021698fba",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal beside itself #1": "sha256:c04e51190a6c8913b0c87b6e4406e00cb0633e6130d80884a8e9416ec1477338",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal alone #0": "sha256:6f01bf32f3028f328b7a25c3d05e0716a05592080c5e116a70c5197722e935dc",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal alone #1": "sha256:6f01bf32f3028f328b7a25c3d05e0716a05592080c5e116a70c5197722e935dc",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal beside itself #0": "sha256:5f83c8a17905e2c0447a83bb14a443087629796f72320b8d4a7775c0b5d24743",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal beside itself #1": "sha256:5f83c8a17905e2c0447a83bb14a443087629796f72320b8d4a7775c0b5d24743",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal alone #0": "sha256:4531d8a3eda0d8a266326d6cf78a8f4bc2ce8efa1f2cf920ea511d348c53b1ec",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal alone #1": "sha256:4c129f0126adff8c88335e8402a849c6852f4f52634bda3cc5741d14d09b042d",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal beside itself #0": "sha256:6242bc0f96202138f8da5119788f54989c369bc46230def6240cf1975a6b15c5",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal beside itself #1": "sha256:bd3e655e2e52ae76ad50fe61b10d0b1df47aae0fafc02bb3b54fd3df377afade",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal alone #0": "sha256:ff7ac31f698c97651a31dea06b12a853ea25ac8d9858cffe65a7aa8113fb5a69",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal alone #1": "sha256:6cc8a79d4df2fa744aa8b6987b64099b2827db595f4e1bd64a0f23d7a6ea65de",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal beside itself #0": "sha256:a728877d0774190d7d6bc9ca7e380365bb3e5b88fa2de2332cf8d5094902e181",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal beside itself #1": "sha256:d1e8141cb21344c480276f9fdff79ee7042043a5c0ca1d44ae1a08dcdd4c9478",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal alone #0": "sha256:cbba00131a347f06cb2900ddac6e668a73a4fa95036bdbc10eec529f3241275b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal alone #1": "sha256:0735067560fdca057cc5912ebf797aa3550d1abd0363448a877f85746734b5b0",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal beside itself #0": "sha256:1ac55d9c112459ae48d60d1f9d89e271c0b0a3cdcfb4782399a416955d77435f",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-after-use.journal beside itself #1": "sha256:6df4e0f6b59df9e1443b93d59cd49fdd51658a7efb8378631019b76d168e2b01",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal alone #0": "sha256:c85469155b0c95d552c0d0eed3d31b49e8ff5ba8c8b3ac32761fc1245ce8e96d",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal alone #1": "sha256:debeceaa635b60dc1cb21f6837a1ddc19cc7156b1cfe22837b5926772dd5e1c3",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal beside itself #0": "sha256:bea0e8b4b94a324d20fa74f165c76f0c7bb397acf0a022e6918af4b6a488e8a8",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-between-uses.journal beside itself #1": "sha256:cf2358503c1f985831f560ebee535d1a0ccea66924ca43c3670db2ed0b1cd028",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal alone #0": "sha256:46b91ef2187209f1eaef9da42c4d14c54dc758d0df9393e4ee86688cc81cace6",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal alone #1": "sha256:14ca1f43c2aa01d1315c21000996a578c912290cb827acee521623098fb2771a",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal beside itself #0": "sha256:6368b0d6494810d71ea2d18cc9fbd2a094fdaa97ef8fa743c11aad037335590c",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared-in-another-case.journal beside itself #1": "sha256:58f6c8bc3b77b5ca7a759c4548be7cbd98c470b295afb960bf81d5ad624e3e0a",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal alone #0": "sha256:f61f1f611e8311bc2d2ef5deeafdf3404af1e44c94c1b4057149d7b280faa0f5",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal alone #1": "sha256:f61f1f611e8311bc2d2ef5deeafdf3404af1e44c94c1b4057149d7b280faa0f5",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal beside itself #0": "sha256:1f670dc654e40aa62da23282f29a6a92adade30809f95d89802159867fcdbb8b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/declared.journal beside itself #1": "sha256:1f670dc654e40aa62da23282f29a6a92adade30809f95d89802159867fcdbb8b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal alone #0": "sha256:f5bd171b28b99daa2571b1b833f0c1624ab5156021910d4818f11dcee0dd7983",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal alone #1": "sha256:2a80c9a5e9de3cac2891a58cefa0cde3fbc46bf0e19437f62d505608ab39cceb",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal beside itself #0": "sha256:d61c33e39c61f7e432a7e16595a1d6571ac6535859faa42b4485d594d24d73c5",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/every-tag-form.journal beside itself #1": "sha256:c61b34ab39c8f61ce6a9f16213e8b945a9ed2066882bd637453c1bb0b9cbcdc9",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal alone #0": "sha256:98a732a18597e916a0fd8fbd1922c5bf4fb74da3252ea56c3b26d2ec9510a9af",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal alone #1": "sha256:4e59ba17b79b98121a470ee5e11810c4d7912ce325098c9d30d0d83f94d40b1d",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal beside itself #0": "sha256:95eea8c7a7b7658990224b620471089cf1c7bc724e45be6d880d035f00736b5f",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/non-ascii-in-another-case.journal beside itself #1": "sha256:df263ff71fb0a619d94ac0d9a9504fa97319b636a027238fce84e94bf19b44cf",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal alone #0": "sha256:50b89bd8d99f972976afd92aa3cbb3102d3fcd30ec29c1d4438fa3b1e0e0fe81",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal alone #1": "sha256:9fcdc38ff53cd12d0dd15df8c5ddcc79d58150cf12c154efb8681607c907b721",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal beside itself #0": "sha256:c384ca4e12203bfea82e29c79ba604932f5775106a8f22c4b351835950b42f3b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-first.journal beside itself #1": "sha256:6894c718fef10502787574af649eb5fdd61cec91954ccad949d4c0837074d522",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal alone #0": "sha256:545a7b2664c0b6432c31489dbf0785c0c31ee318a866bd51bf301e2f2383d45c",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal alone #1": "sha256:59ece514d7396de8798228612c42ef1a551cb80d13bf1a091f6725027fd835bd",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal beside itself #0": "sha256:d2de28b3d2e3f569196678bf113340c7f2d2ea6b323afff6eadced13200111b3",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/other-case-on-posting.journal beside itself #1": "sha256:460b25f6eb16b19524732f22133aa6887281dd42e51740aeb4371dc0b4836715",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal alone #0": "sha256:33dcd3931551f07ce54567d3b3d3d7eff0cafd0e7f73dfc6eedaa535a6870a72",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal alone #1": "sha256:33dcd3931551f07ce54567d3b3d3d7eff0cafd0e7f73dfc6eedaa535a6870a72",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal beside itself #0": "sha256:0e682e3018be75ec3c72de8dcbbf6ae7b232cc9c030afa395ce923e42a751862",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/repeated-in-another-case.journal beside itself #1": "sha256:0e682e3018be75ec3c72de8dcbbf6ae7b232cc9c030afa395ce923e42a751862",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal alone #0": "sha256:fb98506e785f91087e74d7a16ed44246d9ddd8bf7d896873ce3dea3eed794a21",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal alone #1": "sha256:29285b3a4745bd7b6f64bee00a223deb3ac2255655f968f090f6b78f70dcb665",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal beside itself #0": "sha256:4ce9ef446d6e58a5884e97a6f0d692837b6923364049634df02e67caa414909d",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-posting-tag.journal beside itself #1": "sha256:a4ae843522d488f9d92ba78dc7b6df4acc7edf69dedde18c4a8ce36a1c360c8a",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal alone #0": "sha256:cbba00131a347f06cb2900ddac6e668a73a4fa95036bdbc10eec529f3241275b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal alone #1": "sha256:b62b589b8d3ba52d8c130430155cf5c2430e3ecf4a021ceb48ae0d680289fe6e",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal beside itself #0": "sha256:1ac55d9c112459ae48d60d1f9d89e271c0b0a3cdcfb4782399a416955d77435f",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/undeclared-transaction-tag.journal beside itself #1": "sha256:8bf011092ea9583e9143e110bc0197319254bb9d5befbc14f90baea2ecbeca41",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-empty-quoted.journal alone #0": "sha256:607bd27bfc9b43e971347287fdc3c05b70c75f568ad5fce71bcda867574131c6",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-empty-quoted.journal alone #1": "sha256:86c3cb485f1a4c3686e5df5f64f12c2e537bcfff5bc5f4737c0ca28ce58e49d5",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-empty-quoted.journal beside itself #0": "sha256:014331d82bef4acfb1da9a79101f68c40f6537f92c0e2fa7d2db52ab0342694c",
@@ -3700,22 +3712,22 @@
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-posting.journal alone #1": "sha256:8f94ef7d19618e3cef388f6aa54a217f1490b719ff51c81ea7cd7d7d2fadd2cb",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-posting.journal beside itself #0": "sha256:2ae03a9cb0bd4ab2caa75b7e316c68b71efa29da949fa054a13390e745f4c5e3",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-posting.journal beside itself #1": "sha256:c8821c40c9422554eaf06cc7b61594ac2fbeba2dcf38b99f907b7ef5df321b55",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal alone #0": "sha256:3c735ebd33f3b77a4258e226c1f98a2f1e23bafdaa5898c057670e0167cf865a",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal alone #1": "sha256:ac88397fb954700753cfdb7be8291cb0189986ce0770cd73379421a028f5ccb2",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal beside itself #0": "sha256:686fb2cee0d10f027dc12d04cd3f1bd065099e661fdb2c354433a171b4457fb8",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal beside itself #1": "sha256:702e42776649498c473c1ae0a3a1d77f134ef232e6f237c673b5e92ecfbd8fbb",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal alone #0": "sha256:60e291991b88ac8b8db1d14a1b3e04df8d2c368d87a5edf45dd2e53f01a2bc2d",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal alone #1": "sha256:60e291991b88ac8b8db1d14a1b3e04df8d2c368d87a5edf45dd2e53f01a2bc2d",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal beside itself #0": "sha256:709d41ebbfb4fb2abeb1c93d8e36c0c9b8ee481c33c1b08c99815b297f11227b",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal beside itself #1": "sha256:709d41ebbfb4fb2abeb1c93d8e36c0c9b8ee481c33c1b08c99815b297f11227b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal alone #0": "sha256:87d2784325a370e90b09d93fb99d2a56e998173e4ae2ca0bc4f4faa35690b5ca",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal alone #1": "sha256:9620ebfa5387406dbc463f4c356af214b12231afa6737f4381d3cb7e2fed42f3",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal beside itself #0": "sha256:26cbe63590058161c8a2acd624f075ed9c159487487595ec0a7391c4e6edef9b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/tags/valuation-tag-on-transaction.journal beside itself #1": "sha256:549825ae7d8aadff677570cfb7112c35cab4a16444642bfc0523b5874e34e4ac",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal alone #0": "sha256:b24841063279a9ca6a04a39971907a4a449a2e0b2580ef6bca80ca7ea14fda56",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal alone #1": "sha256:b24841063279a9ca6a04a39971907a4a449a2e0b2580ef6bca80ca7ea14fda56",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal beside itself #0": "sha256:c81e71d4dd21542e9959c7e2762794fb72d431f8c1013f5a98c912551269222a",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/tagged.journal beside itself #1": "sha256:c81e71d4dd21542e9959c7e2762794fb72d431f8c1013f5a98c912551269222a",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/typed.journal alone #0": "sha256:ecaf0a70310cc5b64d682b98c36d708365cf840879b53cdced421d66bb160a1b",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/typed.journal alone #1": "sha256:ecaf0a70310cc5b64d682b98c36d708365cf840879b53cdced421d66bb160a1b",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/typed.journal beside itself #0": "sha256:b66860d6adfa1a57e23392b8c0bc8df9a1db63af2e947d7d79da2d3927fa70b6",
     "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/typed.journal beside itself #1": "sha256:b66860d6adfa1a57e23392b8c0bc8df9a1db63af2e947d7d79da2d3927fa70b6",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal alone #0": "sha256:2b924c4f1e884313283b16d87e054cb4c1b00f63adcd99e2018f35cbc1606662",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal alone #1": "sha256:2b924c4f1e884313283b16d87e054cb4c1b00f63adcd99e2018f35cbc1606662",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal beside itself #0": "sha256:2b986951155318061d76b4f1afac80417262a0b107c62ad8b2cd74220b42cf9b",
-    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal beside itself #1": "sha256:2b986951155318061d76b4f1afac80417262a0b107c62ad8b2cd74220b42cf9b",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal alone #0": "sha256:5aa02da7b2764b179f7878bbd146147b0f0a578ecaabb829192f0dcece76dacd",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal alone #1": "sha256:5aa02da7b2764b179f7878bbd146147b0f0a578ecaabb829192f0dcece76dacd",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal beside itself #0": "sha256:a979bc7ab30329afc6eb5581b56a2ba193f4bdab9280c7f05eed1dde2446084d",
+    "tags over views and columns > gives its saved results for packages/plugins/conformance/fixtures/uuid/untagged.journal beside itself #1": "sha256:a979bc7ab30329afc6eb5581b56a2ba193f4bdab9280c7f05eed1dde2446084d",
     "tags over views and columns > gives its saved results for posting tags, on the posting line and below it, none inherited from the transaction #0": {
       "diagnostics": [],
       "journals": [
@@ -3732,7 +3744,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -3821,7 +3833,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -3882,7 +3894,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -3972,7 +3984,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags, comments]\n",
+        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -4039,7 +4051,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\nline 6  2026-01-11  Item  (no uuid)\n",
+        "line 1  2026-01-10  Item  (no uuid)\nline 6  2026-01-11  Item  (no uuid)\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-11 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -4129,7 +4141,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\nline 6  2026-01-11  Item  (no uuid)\n",
+        "line 1  2026-01-10  Item  (no uuid)\nline 6  2026-01-11  Item  (no uuid)\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-11 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -4204,7 +4216,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\nline 6  2026-01-11  Item  (no uuid)\n",
+        "line 1  2026-01-10  Item  (no uuid)\nline 6  2026-01-11  Item  (no uuid)\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-11 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -4294,7 +4306,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\nline 6  2026-01-11  Item  (no uuid)\n",
+        "line 1  2026-01-10  Item  (no uuid)\nline 6  2026-01-11  Item  (no uuid)\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-11 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -4454,7 +4466,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\nline 6  2026-01-11  Item  (no uuid)  [also: tags]\nline 10  2026-01-12  Item  (no uuid)  [also: tags, comments]\nline 18  2026-01-13  Item  (no uuid)  [also: tags, comments]\nline 24  2026-01-14  Item  (no uuid)  [also: tags]\n",
+        "line 1  2026-01-10  Item  (no uuid)\nline 6  2026-01-11  Item  (no uuid)  [also: tags]\nline 10  2026-01-12  Item  (no uuid)  [also: tags]\nline 18  2026-01-13  Item  (no uuid)  [also: tags]\nline 24  2026-01-14  Item  (no uuid)\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-11 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-12 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-13 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-14 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [
@@ -4656,7 +4668,7 @@
         ]
       ],
       "reports": [
-        "line 1  2026-01-10  Item  (no uuid)  [also: tags]\nline 6  2026-01-11  Item  (no uuid)  [also: tags]\nline 10  2026-01-12  Item  (no uuid)  [also: tags, comments]\nline 18  2026-01-13  Item  (no uuid)  [also: tags, comments]\nline 24  2026-01-14  Item  (no uuid)  [also: tags]\n",
+        "line 1  2026-01-10  Item  (no uuid)\nline 6  2026-01-11  Item  (no uuid)  [also: tags]\nline 10  2026-01-12  Item  (no uuid)  [also: tags]\nline 18  2026-01-13  Item  (no uuid)  [also: tags]\nline 24  2026-01-14  Item  (no uuid)\n",
         [
           "2026-01-10 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-11 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-12 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-13 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n2026-01-14 Item                 Expenses:Food             10.00 SGD    10.00 SGD\n                                Assets:Bank:Checking     -10.00 SGD            0\n",
           [

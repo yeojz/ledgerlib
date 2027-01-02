@@ -10,20 +10,31 @@ import type { AmountFields } from "../report-rows/amount-fields.js";
 import { tagsOfComment } from "../tags/tags.js";
 import { isUuidTag } from "./uuid-comments.js";
 
+/** What a posting paid for its amount, by its kind: `unit` is written `@` and `total` is written `@@`. */
+export type CostFields =
+  | { readonly unit: AmountFields; readonly total?: never }
+  | { readonly total: AmountFields; readonly unit?: never };
+
+/** A tag with a value, written `; key: value`. */
+export type TagFields = { readonly key: string; readonly value: string };
+
 /**
- * What a transaction holds that its row's fields cannot: a cost, a lot annotation, a tag other
- * than its uuid, or more comments than a note. A row whose list is empty is the whole transaction,
+ * What a transaction holds that its row's fields cannot: a fixated cost, a lot annotation, a tag
+ * with no value or a typed one, a `uuid` tag that is not its uuid, a `payee` tag, or more comments
+ * without a tag than one note. A row whose list is empty is the whole transaction,
  * so sending its fields to replace_transaction changes nothing. Balance assertions, virtual
  * postings, auxiliary dates and posting statuses are refused by the core's reader, so no row
  * holds one.
  */
 export type BeyondField = "cost" | "lot" | "tags" | "comments";
 
-/** A posting of a transaction row: the fields a write takes, the amount exactly as written. */
+/** A posting of a transaction row: the fields a write takes, the amount and the cost exactly as written, and its tags in order, absent when it has none. */
 export type TransactionRowPosting = {
   readonly account: string;
   readonly amount?: AmountFields;
+  readonly cost?: CostFields;
   readonly note?: string;
+  readonly tags?: readonly TagFields[];
 };
 
 /** One include line of a transaction row's include chain: the part holding it, its line and its column. */
@@ -38,6 +49,7 @@ export type IncludedFromFields = {
  * It is the one row that says where a transaction is; a report row names its transaction by uuid alone, and a program finds the place here.
  * `address` is the address of the part the transaction is in, absent for a journal read from text with no address; `line` is its first line in that part;
  * `includedFrom` is the include chain that reached that part, nearest first, absent in the top part, as a diagnostic names them.
+ * `tags` holds the transaction's own tags in the order written, without its uuid, and is absent when it has none.
  */
 export type TransactionRow = {
   readonly kind: "transaction";
@@ -50,6 +62,7 @@ export type TransactionRow = {
   readonly code?: string;
   readonly payee: string;
   readonly note?: string;
+  readonly tags?: readonly TagFields[];
   readonly postings: readonly TransactionRowPosting[];
   readonly beyondFields: readonly BeyondField[];
 };
@@ -95,35 +108,66 @@ export function exactAmountFieldsOf(amount: Amount): AmountFields {
   return { commodity: amount.commodity, quantity: exactQuantityOf(amount) };
 }
 
-/** The note a list of comments gives as one field, and what else they hold. */
-function notesOf(comments: readonly CommentView[], beyond: Set<BeyondField>): string | undefined {
-  if (
-    comments.some((comment) => tagsOfComment(comment).length > 0 || comment.metadata !== undefined)
-  ) {
-    beyond.add("tags");
+/**
+ * Whether a tag's key is one ledger reads as something else: the transaction's uuid, or the payee,
+ * which a `payee` tag replaces. A write has a field for each, so its tags take neither.
+ */
+export function isReservedTagKey(key: string): boolean {
+  return isUuidTag({ key }) || key.toLowerCase() === "payee";
+}
+
+type CommentFields = { readonly note?: string; readonly tags?: readonly TagFields[] };
+
+/** The note and the tags a list of comments gives as fields, and what else they hold. */
+function commentFieldsOf(
+  comments: readonly CommentView[],
+  beyond: Set<BeyondField>,
+): CommentFields {
+  const notes: string[] = [];
+  const tags: TagFields[] = [];
+  for (const comment of comments) {
+    const [tag] = tagsOfComment(comment);
+    if (tag === undefined) {
+      notes.push(comment.body);
+    } else if (tag.form === "value" && !isReservedTagKey(tag.key)) {
+      tags.push({ key: tag.key, value: tag.value });
+    } else {
+      beyond.add("tags");
+    }
   }
-  const plain = comments.filter(
-    (comment) => tagsOfComment(comment).length === 0 && comment.metadata === undefined,
-  );
-  if (comments.length > 1) {
+  const [note, ...otherNotes] = notes;
+  if (otherNotes.length > 0) {
     beyond.add("comments");
   }
-  return plain[0]?.body;
+  return {
+    ...(note === undefined ? {} : { note }),
+    ...(tags.length === 0 ? {} : { tags }),
+  };
+}
+
+function costOf(
+  cost: NonNullable<PostingView["cost"]>,
+  beyond: Set<BeyondField>,
+): CostFields | undefined {
+  if (cost.fixated) {
+    beyond.add("cost");
+    return undefined;
+  }
+  const amount = exactAmountFieldsOf(cost.amount.value);
+  return cost.kind === "unit" ? { unit: amount } : { total: amount };
 }
 
 function postingOf(posting: PostingView, beyond: Set<BeyondField>): TransactionRowPosting {
-  if (posting.cost !== undefined) {
-    beyond.add("cost");
-  }
+  const cost = posting.cost === undefined ? undefined : costOf(posting.cost, beyond);
   if (posting.lot !== undefined) {
     beyond.add("lot");
   }
   const amount = posting.amount?.value;
-  const note = notesOf(posting.comments, beyond);
   return {
     account: posting.account,
     ...(amount === undefined ? {} : { amount: exactAmountFieldsOf(amount) }),
-    ...(note === undefined ? {} : { note }),
+    ...(cost === undefined ? {} : { cost }),
+    ...commentFieldsOf(posting.comments, beyond),
   };
 }
 
@@ -152,7 +196,7 @@ export function transactionRowOf({
 }): TransactionRow {
   const beyond = new Set<BeyondField>();
   const comments = transaction.comments.filter((comment) => !isIdentity(comment, identity));
-  const note = notesOf(comments, beyond);
+  const commentFields = commentFieldsOf(comments, beyond);
   const postings = transaction.postings.map((posting) => postingOf(posting, beyond));
   const { status, code } = transaction;
   return {
@@ -163,7 +207,7 @@ export function transactionRowOf({
     ...(status === "uncleared" ? {} : { status }),
     ...(code === undefined ? {} : { code }),
     payee: transaction.payee,
-    ...(note === undefined ? {} : { note }),
+    ...commentFields,
     postings,
     beyondFields: beyondOrder.filter((field) => beyond.has(field)),
   };

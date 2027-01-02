@@ -9,7 +9,7 @@ import {
 import { isUuidTag, tagsOfComment } from "@ledgerlib/plugins/internal";
 import { failed, succeeded, type Outcome } from "../outcome.js";
 import { amountOf } from "./amount-of.js";
-import type { PostingFields, TransactionFields } from "../types.js";
+import type { PostingFields, TagFields, TransactionFields } from "../types.js";
 import type { UuidLine } from "./render-transaction.js";
 
 type ReadBack = {
@@ -42,8 +42,40 @@ function sameNotes({
   );
 }
 
-function hasNoTags(comments: Comments): boolean {
-  return comments.every((comment) => tagsOfComment(comment).length === 0);
+/** The comments after the first `skipped`, one for each tag given, in order: the name of the first tag that is not the one given. */
+function tagIssue({
+  comments,
+  skipped,
+  given,
+}: {
+  comments: Comments;
+  skipped: number;
+  given: readonly TagFields[];
+}): string | undefined {
+  const differing = given.find((tag, position) => {
+    const comment = comments[skipped + position];
+    const [read] = comment === undefined ? [] : tagsOfComment(comment);
+    return read?.form !== "value" || read.key !== tag.key || read.value !== tag.value;
+  });
+  return differing === undefined ? undefined : `tag "${differing.key}"`;
+}
+
+function sameCost({
+  read,
+  given,
+}: {
+  read: PostingView["cost"];
+  given: PostingFields["cost"];
+}): boolean {
+  const price = given?.unit ?? given?.total;
+  if (read === undefined || given === undefined || price === undefined) {
+    return read === undefined && price === undefined;
+  }
+  return (
+    !read.fixated &&
+    read.kind === (given.unit === undefined ? "total" : "unit") &&
+    sameAmount({ read: read.amount.value, given: amountOf(price) })
+  );
 }
 
 function postingIssue({
@@ -64,15 +96,20 @@ function postingIssue({
   if (!amountsMatch) {
     return `amount of "${given.account}"`;
   }
+  if (!sameCost({ read: read.cost, given: given.cost })) {
+    return `cost of "${given.account}"`;
+  }
   const notes = given.note === undefined ? [] : [given.note];
+  const tags = given.tags ?? [];
   if (
-    !sameNotes({ comments: read.comments, expected: notes }) ||
-    !hasNoTags(read.comments) ||
-    read.metadata.length > 0
+    read.comments.length !== notes.length + tags.length ||
+    !sameNotes({ comments: read.comments.slice(0, notes.length), expected: notes }) ||
+    read.comments.slice(0, notes.length).some((comment) => tagsOfComment(comment).length > 0)
   ) {
     return `note of "${given.account}"`;
   }
-  return undefined;
+  const tag = tagIssue({ comments: read.comments, skipped: notes.length, given: tags });
+  return tag === undefined ? undefined : `${tag} of "${given.account}"`;
 }
 
 function headerIssue({
@@ -108,15 +145,19 @@ function noteIssue({
   readBack: ReadBack;
 }): string | undefined {
   const notes = [...(fields.note === undefined ? [] : [fields.note]), identity.body];
+  const given = fields.tags ?? [];
+  const comments = read.comments.slice(0, notes.length);
   // A typed uuid tag is no core metadata, so the tags reader decides, as it does for the uuid plugin.
-  const tags = read.comments.flatMap(tagsOfComment);
+  const tags = comments.flatMap(tagsOfComment);
   const onlyUuidTag =
     tags.length === 1 &&
     tags[0] !== undefined &&
     isUuidTag(tags[0]) &&
     tags[0].value === identity.uuid;
-  return sameNotes({ comments: read.comments, expected: notes }) && onlyUuidTag
-    ? undefined
+  return read.comments.length === notes.length + given.length &&
+    sameNotes({ comments, expected: notes }) &&
+    onlyUuidTag
+    ? tagIssue({ comments: read.comments, skipped: notes.length, given })
     : "note";
 }
 
@@ -156,6 +197,6 @@ export function checkTransactionReadsBack(readBack: ReadBack): Outcome<undefined
     return succeeded(undefined);
   }
   return failed(
-    `The ${issue} would not read back as given once written as ledger text. Change it so it holds no ledger syntax: no tag such as "name: value", no two spaces inside a name, and no leading * or !.`,
+    `The ${issue} would not read back as given once written as ledger text. Change it so it holds no ledger syntax: no tag such as "name: value", which goes in tags, no two spaces inside a name, and no leading * or !.`,
   );
 }

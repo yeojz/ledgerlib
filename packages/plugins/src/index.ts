@@ -109,7 +109,9 @@ export { tagsKey, tagsPlugin } from "./tags/tags.js";
 export { assignUuids } from "./uuid/assign-uuids.js";
 export type {
   BeyondField,
+  CostFields,
   IncludedFromFields,
+  TagFields,
   TransactionRow,
   TransactionRowPosting,
 } from "./uuid/transaction-rows.js";

@@ -1,0 +1,33 @@
+tag UUID
+tag item
+tag order
+tag colour
+
+commodity SGD
+    format SGD 1,000.00
+commodity CNY
+
+account Assets:Bank:Checking
+account Equity:Opening
+account Expenses:Shopping
+account Liabilities:Card
+
+2026-12-01 Opening balance
+    ; UUID: 00000000-0000-4000-8000-0000000000a1
+    Assets:Bank:Checking  SGD 2,000.00
+    Equity:Opening
+
+2026-12-30 Example Shop
+    ; UUID: 00000000-0000-4000-8000-000000000001
+    ; item: kettle
+    ; order: due [2026-01-05]
+    ; item: mug
+    Expenses:Shopping  100.00 CNY @@ SGD 1,018.90  ; boxed
+    ; colour: blue
+    Liabilities:Card  SGD -1,018.90
+
+2026-12-31 * Example Shop
+    ; UUID: 00000000-0000-4000-8000-000000000002
+    ; order: refund
+    Liabilities:Card  SGD 9.45
+    Expenses:Shopping  -50.00 CNY @ SGD 0.189

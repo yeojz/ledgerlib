@@ -164,6 +164,7 @@
 @ledgerlib/orchestrator	Command	type
 @ledgerlib/orchestrator	ConfigRow	type
 @ledgerlib/orchestrator	ConfigSource	type
+@ledgerlib/orchestrator	CostFields	type
 @ledgerlib/orchestrator	DeclareAccountRequest	type
 @ledgerlib/orchestrator	DeclareCommodityRequest	type
 @ledgerlib/orchestrator	DeclareRequest	type
@@ -200,6 +201,7 @@
 @ledgerlib/orchestrator	ResponsePart	type
 @ledgerlib/orchestrator	ResponseWrite	type
 @ledgerlib/orchestrator	RuleRow	type
+@ledgerlib/orchestrator	TagFields	type
 @ledgerlib/orchestrator	TransactionFields	type
 @ledgerlib/orchestrator	TransactionsRequest	type
 @ledgerlib/orchestrator	ValuationRequest	type
@@ -251,6 +253,7 @@
 @ledgerlib/plugins	BudgetTotalReportRow	type
 @ledgerlib/plugins	CommodityDeclarations	type
 @ledgerlib/plugins	Compounding	type
+@ledgerlib/plugins	CostFields	type
 @ledgerlib/plugins	DateSpan	type
 @ledgerlib/plugins	DayCount	type
 @ledgerlib/plugins	DiscountTerms	type
@@ -311,6 +314,7 @@
 @ledgerlib/plugins	ReportTooLongError	class
 @ledgerlib/plugins	SortKey	type
 @ledgerlib/plugins	Tag	type
+@ledgerlib/plugins	TagFields	type
 @ledgerlib/plugins	TagForm	type
 @ledgerlib/plugins	Tags	type
 @ledgerlib/plugins	TotalReportRow	type
@@ -371,6 +375,7 @@
 @ledgerlib/plugins/internal	createPayeeMatcher	function
 @ledgerlib/plugins/internal	defaultFormatStyle	const
 @ledgerlib/plugins/internal	isJournalName	function
+@ledgerlib/plugins/internal	isReservedTagKey	function
 @ledgerlib/plugins/internal	isUuidTag	function
 @ledgerlib/plugins/internal	joinPatternWords	function
 @ledgerlib/plugins/internal	lineEndingOf	function

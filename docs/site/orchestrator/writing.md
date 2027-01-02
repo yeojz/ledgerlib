@@ -12,10 +12,27 @@ It prints:
 
 - The write methods are `appendTransaction`, `replaceTransaction`, `declareAccount`, `declareCommodity` and `assignUuids`. Without `newUuid` the orchestrator has the reads only.
 - A transaction is given as typed fields: `date`, written YYYY-MM-DD, `payee`, and two or more `postings`, each with its `account` and, when it has one, its `amount`. The orchestrator writes it as ledger syntax with a `; UUID:` line, and `output` holds the text it added.
+- `cost` and `tags` are optional; [Costs and tags](#costs-and-tags) shows both.
 - `written` names the part the write changed, its `version` after the write, and whether the write `changed` it. A write that is already in the journal, such as a declaration made again, answers `changed: false`. An append sent again with the same `uuid` adds nothing, while one without a `uuid` adds a transaction each time.
 - `expectedVersion`, a version from an earlier answer, has the write refused unless the journal is still at that version, so a write never overwrites a change it has not read.
 - A declaration goes after the last declaration of its kind above the name's first use, or else above the first transaction, since ledger's `--pedantic` refuses a declaration read after a use.
 - [Writing to a journal from the MCP server](../commands/mcp-server/writing.md) explains where each write lands and the checks it makes before it saves.
+
+### Costs and tags
+
+A posting can say what was paid for its amount, and a transaction and a posting can each carry tags.
+
+<<< ./examples/writing-costs-and-tags.ts
+
+It prints:
+
+<<< ./examples/writing-costs-and-tags.out.txt
+
+- `cost` is an object with one key: `unit`, the price of one, written `@`, or `total`, the price of the whole amount, written `@@`. It is in another commodity than the amount and never negative, for a refund too: the amount's own sign says which way it goes.
+- `tags` is a list of objects, each with a `key` and a `value`. A transaction's tags are written below its uuid line and a posting's below the posting, one to a line, in the order given. A key may repeat, and ledger reads the last value of a key that does.
+- A key is one word with no colon at either end. `uuid` and `payee`, in any casing, are refused: ledger reads them as the transaction's own, which have fields here.
+- An append sent again with the same `uuid` is already there only when its costs and tags are the same too, the tags in the same order.
+- `replaceTransaction` writes the fields it is given, so a cost or a tag left out is removed. The rows of `transactions` give both as a write takes them: change a field of a row and send the rest back.
 
 ## Troubleshooting
 
