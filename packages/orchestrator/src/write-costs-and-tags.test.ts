@@ -181,6 +181,27 @@ describe("append_transaction with costs and tags", () => {
     expect(await text()).toContain("    Expenses:Shopping  100,00 CNY @@ 18,90 SGD\n");
   });
 
+  it("writes a cost in a commodity the journal has not used in the journal's decimal mark", async () => {
+    const { orchestrator, text } = setup("--decimal-comma\n");
+    const response = await orchestrator.appendTransaction({
+      journals: focus,
+      transaction: {
+        date: "2026-12-30",
+        payee: "Example Shop",
+        postings: [
+          {
+            account: "Expenses:Shopping",
+            amount: cny("100"),
+            cost: { unit: { quantity: "0.189", commodity: "SGD" } },
+          },
+          { account: "Liabilities:Card" },
+        ],
+      },
+    });
+    expect(response.diagnostics).toEqual([]);
+    expect(await text()).toContain("    Expenses:Shopping  100 CNY @ 0,189 SGD\n");
+  });
+
   it("writes an entry the format command leaves as it is, in a journal with a style of its own", async () => {
     const { orchestrator, text } = setup(
       `#ledgerlib option format indent 2\n#ledgerlib option format amount-column 40\n\n${opening.replaceAll("    ", "  ")}`,
@@ -354,12 +375,17 @@ describe("costs and tags that cannot be written", () => {
       withTags({ key: "item", value: "mug " }),
       'The tag "item" would not read back',
     ],
-    ["a uuid tag", withTags({ key: "Uuid", value: "x" }), 'The key "Uuid" of tag 1'],
-    ["a payee tag", withTags({ key: "Payee", value: "x" }), 'The key "Payee" of tag 1'],
+    ["a uuid tag", withTags({ key: "Uuid", value: "x" }), "Give it as the uuid of the request"],
+    ["a payee tag", withTags({ key: "Payee", value: "x" }), "Give it as the payee"],
     [
       "a uuid tag on a posting",
       { ...order, postings: [{ ...shopping, tags: [{ key: "uuid", value: "x" }] }, card] },
-      'The key "uuid" of tag 1 of posting 1',
+      'The key "uuid" of tag 1 of posting 1 is one ledger reads as a uuid for that posting alone',
+    ],
+    [
+      "a tag in a posting's note",
+      { ...order, postings: [{ ...shopping, note: "item: cup" }, card] },
+      'The note of "Expenses:Shopping" would not read back as given',
     ],
     ["a tag in a note", { ...order, note: "item: cup" }, "The note would not read back as given"],
   ])("refuses %s, and writes nothing", async (_name, transaction, words) => {

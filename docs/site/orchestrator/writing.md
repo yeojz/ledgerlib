@@ -30,7 +30,7 @@ It prints:
 
 - `cost` is an object with one key: `unit`, the price of one, written `@`, or `total`, the price of the whole amount, written `@@`. It is in another commodity than the amount and never negative, for a refund too: the amount's own sign says which way it goes.
 - `tags` is a list of objects, each with a `key` and a `value`. A transaction's tags are written below its uuid line and a posting's below the posting, one to a line, in the order given. A key may repeat, and ledger reads the last value of a key that does.
-- A key is one word with no colon at either end. `uuid` and `payee`, in any casing, are refused: ledger reads them as the transaction's own, which have fields here.
+- A key is one word with no colon at either end. `uuid` and `payee`, in any casing, are refused, because ledger acts on them. Give a transaction's uuid as the request's `uuid` and its payee as `payee`; a posting cannot be given one of its own.
 - An append sent again with the same `uuid` is already there only when its costs and tags are the same too, the tags in the same order.
 - `replaceTransaction` writes the fields it is given, so a cost or a tag left out is removed. The rows of `transactions` give both as a write takes them: change a field of a row and send the rest back.
 

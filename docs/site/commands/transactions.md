@@ -62,7 +62,7 @@ line 14  2024-02-03  Hotel  (no uuid)  [also: tags]
 2024/march.journal line 1  2024-03-04  Grocer  (no uuid)
 ```
 
-Each line gives the line the transaction starts on, its date, its payee and its uuid, or `(no uuid)`; run [`uuid`](uuid.md) to give every transaction one. A transaction in a part other than the journal's own file names that part first. `[also: ...]` lists what the transaction holds beyond its fields: a `lot` annotation, a fixated `cost` such as `@ =SGD 1.35`, `tags` with no value, with a typed one or named `payee`, or more `comments` than one note. Here it is the tag `:refundable:`, which has no value. A program that replaces such a transaction from its fields drops them.
+Each line gives the line the transaction starts on, its date, its payee and its uuid, or `(no uuid)`; run [`uuid`](uuid.md) to give every transaction one. A transaction in a part other than the journal's own file names that part first. `[also: ...]` lists what the transaction holds beyond its fields: a `lot` annotation, a fixated `cost` such as `@ =SGD 1.35`, `tags` with no value, with a typed one, named `payee` or named `uuid` without being its uuid, or more `comments` than one note. Here it is the tag `:refundable:`, which has no value. A program that replaces such a transaction from its fields drops them.
 
 The listing cannot tell two readings of one part apart: when two include lines read the same part, each of its transactions is listed twice with the same part and line. The rows tell them apart, since each names the include lines that reached it in `includedFrom`.
 

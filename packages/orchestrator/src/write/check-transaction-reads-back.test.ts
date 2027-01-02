@@ -142,9 +142,20 @@ describe("checkTransactionReadsBack with costs and tags", () => {
     ["a tag too few", "\n    ; item: plums", "", "note"],
     ["a tag too many", "; item: plums", "; item: plums\n    ; item: figs", "note"],
     ["another posting tag", "stall: 7", "stall: 8", 'tag "stall" of "Expenses:Food"'],
+    ["a posting note read as a tag", "; fruit", "; fruit: ripe", 'note of "Expenses:Food"'],
     ["a posting tag too few", "\n    ; stall: 7", "", 'note of "Expenses:Food"'],
   ])("names the field for %s", (_name, from, to, named) => {
     expect(refusedField(text.replace(from, to), given)).toBe(named);
+  });
+
+  it("refuses a posting note that is itself a tag", () => {
+    const [food, bank] = given.postings;
+    expect(
+      refusedField(text.replace("; fruit", "; fruit: ripe"), {
+        ...given,
+        postings: [{ ...food, note: "fruit: ripe" }, bank],
+      }),
+    ).toBe('note of "Expenses:Food"');
   });
 
   it("refuses a cost the fields do not give", () => {

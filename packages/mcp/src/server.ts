@@ -241,7 +241,7 @@ const tagsSchema = z.array(
     key: z
       .string()
       .describe(
-        'One word, such as "item", with no colon at either end. Not uuid or payee, which have fields of their own.',
+        'One word, such as "item", with no colon at either end. Not uuid or payee, which ledger acts on.',
       ),
     value: z.string().describe("The text after the key, on one line."),
   }),

@@ -123,7 +123,7 @@ export type PostingFields = {
 
 /**
  * A transaction as typed fields, which the orchestrator writes as ledger syntax with a `; UUID:` line of its own. `date` is written YYYY-MM-DD.
- * `tags` are written below the uuid line, one to a line, in the order given, and a key may repeat. A key holds no whitespace, neither starts nor ends with a colon, and is not `uuid` or `payee` in any casing, which have fields of their own.
+ * `tags` are written below the uuid line, one to a line, in the order given, and a key may repeat. A key holds no whitespace, neither starts nor ends with a colon, and is not `uuid` or `payee` in any casing, which ledger acts on.
  */
 export type TransactionFields = {
   readonly date: string;

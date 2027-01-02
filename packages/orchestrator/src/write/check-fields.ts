@@ -134,7 +134,35 @@ function checkCost({
 // Only ASCII whitespace counts: a no-break space is part of a key, in ledger and in the journal's rows alike.
 const tagKey = /^[^ \t:](?:[^ \t]*[^ \t:])?$/;
 
-function checkTag({ tag: { key, value }, label }: { tag: TagFields; label: string }): Check {
+// On a posting, ledger reads either key for that posting alone, which no field of a write can say.
+function reservedKeyMessage({
+  key,
+  label,
+  owner,
+}: {
+  key: string;
+  label: string;
+  owner: string | undefined;
+}): string {
+  const field = key.toLowerCase();
+  if (owner !== undefined) {
+    return `The key "${key}" of ${label} is one ledger reads as a ${field} for that posting alone, which a write does not give. Use another key.`;
+  }
+  return field === "uuid"
+    ? `The key "${key}" of ${label} is one ledger reads as the transaction's uuid. Give it as the uuid of the request, beside the transaction.`
+    : `The key "${key}" of ${label} is one ledger reads in place of the payee. Give it as the payee of the transaction.`;
+}
+
+function checkTag({
+  tag: { key, value },
+  position,
+  owner,
+}: {
+  tag: TagFields;
+  position: number;
+  owner: string | undefined;
+}): Check {
+  const label = `tag ${position + 1}${owner === undefined ? "" : ` of ${owner}`}`;
   const lines = firstRefusal([
     checkOneLineField({ field: `key of ${label}`, value: key }),
     checkOneLineField({ field: `value of ${label}`, value }),
@@ -148,9 +176,7 @@ function checkTag({ tag: { key, value }, label }: { tag: TagFields; label: strin
     );
   }
   return isReservedTagKey(key)
-    ? failed(
-        `The key "${key}" of ${label} is one ledger reads as the transaction's own ${key.toLowerCase()}. Give that in the ${key.toLowerCase()} field instead.`,
-      )
+    ? failed(reservedKeyMessage({ key, label, owner }))
     : succeeded(undefined);
 }
 
@@ -161,14 +187,7 @@ function checkTags({
   tags: readonly TagFields[] | undefined;
   owner?: string;
 }): Check {
-  return firstRefusal(
-    tags.map((tag, position) =>
-      checkTag({
-        tag,
-        label: `tag ${position + 1}${owner === undefined ? "" : ` of ${owner}`}`,
-      }),
-    ),
-  );
+  return firstRefusal(tags.map((tag, position) => checkTag({ tag, position, owner })));
 }
 
 function checkPosting({ posting, position }: { posting: PostingFields; position: number }): Check {
