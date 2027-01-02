@@ -21,6 +21,21 @@ const rendering: TransactionRendering = {
   decimalMark: ".",
 };
 
+// The style of a dollar written with a full stop, which a decimal comma journal reads as groups.
+const fullStopDollars: TransactionRendering["styles"] = new Map([
+  [
+    "USD",
+    {
+      commodity: "USD",
+      placement: "suffix",
+      spaced: true,
+      decimalMark: ".",
+      groupMark: null,
+      precision: 2,
+    },
+  ],
+]);
+
 describe("renderCheckedTransaction", () => {
   it("reads the written text back with a full stop in a full-stop journal", () => {
     const rendered = renderCheckedTransaction(rendering);
@@ -36,24 +51,35 @@ describe("renderCheckedTransaction", () => {
   it("refuses text that the journal would read as another amount", () => {
     const rendered = renderCheckedTransaction({
       ...rendering,
-      styles: new Map([
-        [
-          "USD",
-          {
-            commodity: "USD",
-            placement: "suffix",
-            spaced: true,
-            decimalMark: ".",
-            groupMark: null,
-            precision: 2,
-          },
-        ],
-      ]),
+      styles: fullStopDollars,
       decimalMark: ",",
     });
     expect(rendered.ok).toBe(false);
     expect(rendered.ok ? undefined : rendered.failure).toEqual({
       message: expect.stringContaining('amount of "Expenses:Food"'),
+      amounts: true,
+    });
+  });
+
+  it("counts a cost among the amounts, so one the journal's style spoils is not the request's fault", () => {
+    const rendered = renderCheckedTransaction({
+      ...rendering,
+      fields: {
+        ...rendering.fields,
+        postings: [
+          {
+            account: "Expenses:Food",
+            amount: { quantity: "3", commodity: "ACME" },
+            cost: { total: { quantity: "1.500", commodity: "USD" } },
+          },
+          { account: "Assets:Bank:Checking" },
+        ],
+      },
+      styles: fullStopDollars,
+      decimalMark: ",",
+    });
+    expect(rendered.ok ? undefined : rendered.failure).toEqual({
+      message: expect.stringContaining('cost of "Expenses:Food"'),
       amounts: true,
     });
   });

@@ -51,6 +51,7 @@ describe("transactions report", () => {
           { account: "Assets:Bank:Checking" },
         ],
         beyondFields: [],
+        lostOnReplace: [],
       },
       {
         kind: "transaction",
@@ -70,6 +71,7 @@ describe("transactions report", () => {
           { account: "Assets:Bank:Checking", amount: { commodity: "$", quantity: "-5.00" } },
         ],
         beyondFields: [],
+        lostOnReplace: [],
       },
     ]);
   });
@@ -96,28 +98,122 @@ describe("transactions report", () => {
     const [row] = await rows(several);
     expect(row?.uuid).toBe(second);
     expect(row?.beyondFields).toEqual(["tags"]);
+    expect(row?.lostOnReplace).toEqual(["tags"]);
   });
 
+  it("gives a cost by its kind, and tags with values in the order written", async () => {
+    const [row] = await rows(
+      [
+        "2024-01-05 Example Broker  ; item: kettle",
+        "    ; order: 7",
+        "    ; first buy",
+        "    ; item: mug",
+        "    Assets:Broker  10 ACME @ 2.00 USD  ; lot: a",
+        "    Assets:Broker  5 ACME @@ 11.00 USD",
+        "    Assets:Bank:Checking",
+        "",
+      ].join("\n"),
+    );
+    expect(row).toMatchObject({
+      note: "first buy",
+      tags: [
+        { key: "item", value: "kettle" },
+        { key: "order", value: "7" },
+        { key: "item", value: "mug" },
+      ],
+      postings: [
+        {
+          account: "Assets:Broker",
+          cost: { unit: { commodity: "USD", quantity: "2.00" } },
+          tags: [{ key: "lot", value: "a" }],
+        },
+        { account: "Assets:Broker", cost: { total: { commodity: "USD", quantity: "11.00" } } },
+        { account: "Assets:Bank:Checking" },
+      ],
+      beyondFields: ["cost", "tags", "comments"],
+      lostOnReplace: [],
+    });
+    expect(row?.postings[2]).toEqual({ account: "Assets:Bank:Checking" });
+  });
+
+  const plain = "    Expenses:Food  10 USD\n    Assets:Bank:Checking\n";
+
   it.each([
-    ["a cost", "    Assets:Broker  10 ACME @ 2.00 USD\n    Assets:Bank:Checking\n", ["cost"]],
+    [
+      "a fixated cost",
+      "    Assets:Broker  10 ACME @ =2.00 USD\n    Assets:Bank:Checking\n",
+      ["cost"],
+    ],
     [
       "a lot annotation",
       "    Assets:Broker  -5 ACME {2.00 USD}\n    Assets:Bank:Checking\n",
       ["lot"],
     ],
+    ["a tag with no value", `    ; :kitchen:\n${plain}`, ["tags"]],
+    ["a typed tag", `    ; Project:: "kitchen"\n${plain}`, ["tags"]],
     [
-      "a tag",
-      "    ; Project: kitchen\n    Expenses:Food  10 USD\n    Assets:Bank:Checking\n",
+      "a payee tag, which ledger reads as the payee",
+      `    ; Payee: Example Cafe\n${plain}`,
       ["tags"],
     ],
     [
-      "two notes",
-      "    ; first note\n    ; second note\n    Expenses:Food  10 USD\n    Assets:Bank:Checking\n",
-      ["comments"],
+      "a uuid tag on a posting",
+      "    Expenses:Food  10 USD\n    ; uuid: meal-1\n    Assets:Bank:Checking\n",
+      ["tags"],
     ],
-  ])("lists %s among what the fields cannot hold", async (_name, body, beyond) => {
+    ["two notes", `    ; first note\n    ; second note\n${plain}`, ["comments"]],
+    ["a tag whose value holds a control character", `    ; item: a\u001bb\n${plain}`, ["tags"]],
+    ["a tag whose key holds a control character", `    ; a\u001bb: kettle\n${plain}`, ["tags"]],
+    ["a tag whose value holds a DEL", `    ; item: a\u007fb\n${plain}`, ["tags"]],
+    ["a tag with a vertical tab before its value", `    ; item:\u000bkettle\n${plain}`, ["tags"]],
+    ["a tag with a form feed before its key", `    ; \fitem: kettle\n${plain}`, ["tags"]],
+    [
+      "a tag with a vertical tab before a no-break space",
+      `    ; item:\u000b\u00a0\n${plain}`,
+      ["tags"],
+    ],
+    [
+      "a tag whose value holds a vertical tab before a no-break space",
+      `    ; item: kettle\u000b\u00a0\n${plain}`,
+      ["tags"],
+    ],
+    ["a tag whose value holds a lone surrogate", `    ; item: a\ud800\n${plain}`, ["tags"]],
+  ])("lists %s among what a replace loses", async (_name, body, lost) => {
     const [row] = await rows(`2024-01-05 Example\n${body}`);
-    expect(row?.beyondFields).toEqual(beyond);
+    expect(row?.beyondFields).toEqual(lost);
+    expect(row?.lostOnReplace).toEqual(lost);
+    expect(row).not.toHaveProperty("tags");
+    expect(row?.postings[0]).not.toHaveProperty("cost");
+  });
+
+  // A program written for the fields a write took in 0.1.1 replaces a transaction only when beyondFields is empty.
+  it.each([
+    ["a cost", "    Assets:Broker  10 ACME @ 2.00 USD\n    Assets:Bank:Checking\n", ["cost"]],
+    ["a tag", `    ; item: kettle\n${plain}`, ["tags"]],
+    ["a tag on a posting", `${plain}    ; item: kettle\n`, ["tags"]],
+    ["a note and a tag", `    ; first buy\n    ; item: kettle\n${plain}`, ["tags", "comments"]],
+  ])(
+    "lists %s as beyond the first fields, though a replace given every field keeps it",
+    async (_name, body, beyond) => {
+      const [row] = await rows(`2024-01-05 Example\n${body}`);
+      expect(row?.beyondFields).toEqual(beyond);
+      expect(row?.lostOnReplace).toEqual([]);
+    },
+  );
+
+  it.each(["\u00a0", "\u00a0kettle\u00a0", "\u2003", "\ufeff", "\u0085", "\u2028"])(
+    "gives the tag value %j as a field, since ledger trims only ASCII whitespace",
+    async (value) => {
+      const [row] = await rows(`2024-01-05 Example\n    ; item: ${value}\n${plain}`);
+      expect(row?.tags).toEqual([{ key: "item", value }]);
+      expect(row?.lostOnReplace).toEqual([]);
+    },
+  );
+
+  it("gives a tag as a field when a vertical tab only ends its comment, which ledger trims", async () => {
+    const [row] = await rows(`2024-01-05 Example\n    ; item: kettle \u000b\n${plain}`);
+    expect(row?.tags).toEqual([{ key: "item", value: "kettle" }]);
+    expect(row?.lostOnReplace).toEqual([]);
   });
 
   it("refuses an argument", async () => {

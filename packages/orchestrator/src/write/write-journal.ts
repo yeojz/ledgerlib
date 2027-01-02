@@ -37,6 +37,7 @@ import { hasLanded, landedStart } from "./check-landed.js";
 import { laterEntryLineBefore } from "./later-entries.js";
 import { changedJournal, type PartChange } from "./change-parts.js";
 import { checkEdit } from "./check-edit.js";
+import { checkLineLengths } from "./check-line-lengths.js";
 import type { AppendTarget, Planned, WritePlan } from "./plans.js";
 import { transactionRowFor } from "./same-transaction.js";
 
@@ -527,6 +528,13 @@ async function planWrite({
     reading: planned.value.kind === "change" ? planned.value.reading : (planned.value.reading ?? 0),
   });
   checkEdit({ before: target.text, planned: planned.value });
+  if (planned.value.kind === "change") {
+    const { text, edit } = planned.value;
+    const lengths = checkLineLengths({ before: target.text, text, edit });
+    if (!lengths.ok) {
+      return failed({ requestIssues: [invalidRequestIssue(command, lengths.failure)], journals });
+    }
+  }
   return succeeded({
     focus,
     others,

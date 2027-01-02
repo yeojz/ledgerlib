@@ -255,15 +255,88 @@ describe("the text the write tools produce in a journal read with a decimal comm
   });
 });
 
+const costsPath = "costs-and-tags.journal";
+
+function shopping(tags: TransactionFields["tags"]): TransactionFields {
+  return {
+    date: "2026-12-30",
+    payee: "Example Shop",
+    ...(tags === undefined ? {} : { tags }),
+    postings: [
+      {
+        account: "Expenses:Shopping",
+        amount: { quantity: "100.00", commodity: "CNY" },
+        cost: { total: { quantity: "1018.9", commodity: "SGD" } },
+        note: "boxed",
+        tags: [{ key: "colour", value: "blue" }],
+      },
+      { account: "Liabilities:Card", amount: { quantity: "-1018.9", commodity: "SGD" } },
+    ],
+  };
+}
+
+// A total and a unit cost, a key given twice, a tag value holding a date, and a replace that adds tags.
+async function writeCostsAndTags(): Promise<string> {
+  const store = createMemoryStore({ [costsPath]: fixture("costs-and-tags-starting.journal") });
+  const orchestrator = createOrchestrator({
+    store,
+    config: builtinConfig,
+    now: () => new Date("2027-01-01T00:00:00Z"),
+    newUuid: sequenceOfUuids(),
+  });
+  const costs = focus(costsPath);
+  await expectOk(orchestrator.appendTransaction({ ...costs, transaction: shopping(undefined) }));
+  await expectOk(
+    orchestrator.appendTransaction({
+      ...costs,
+      transaction: {
+        date: "2026-12-31",
+        status: "cleared",
+        payee: "Example Shop",
+        tags: [{ key: "order", value: "refund" }],
+        postings: [
+          { account: "Liabilities:Card", amount: { quantity: "9.45", commodity: "SGD" } },
+          {
+            account: "Expenses:Shopping",
+            amount: { quantity: "-50.00", commodity: "CNY" },
+            cost: { unit: { quantity: "0.189", commodity: "SGD" } },
+          },
+        ],
+      },
+    }),
+  );
+  await expectOk(
+    orchestrator.replaceTransaction({
+      ...costs,
+      uuid: "00000000-0000-4000-8000-000000000001",
+      transaction: shopping([
+        { key: "item", value: "kettle" },
+        { key: "order", value: "due [2026-01-05]" },
+        { key: "item", value: "mug" },
+      ]),
+    }),
+  );
+  return textOf(store, costsPath);
+}
+
+describe("the text the write tools produce with costs and tags", () => {
+  it("is exactly the pinned fixture, already formatted", async () => {
+    const written = await writeCostsAndTags();
+    expect(written).toBe(fixture("costs-and-tags-written.journal"));
+    expect(formatJournal(parse(written).tables, { indent: 4 })).toBe(written);
+  });
+});
+
 describe.skipIf(detection.status === "absent")("what the write tools write, against ledger", () => {
   const written = {
     household: fixture("household-written.journal"),
     untagged: fixture("untagged-written.journal"),
     styled: fixture("styled-written.journal"),
     comma: fixture("comma-written.journal"),
+    "costs-and-tags": fixture("costs-and-tags-written.journal"),
   };
 
-  it.each(["household", "untagged", "styled", "comma"] as const)(
+  it.each(["household", "untagged", "styled", "comma", "costs-and-tags"] as const)(
     "passes ledger --pedantic and answers bal and reg for the %s journal",
     (name) => {
       withTemporaryJournals({ [`${name}.journal`]: written[name] }, (paths) => {
@@ -329,6 +402,154 @@ describe.skipIf(detection.status === "absent")("what the write tools write, agai
         "Expenses:Travel 1200,75 USD",
         "Assets:Bank:Checking -1200,75 USD",
       ]);
+    });
+  });
+
+  it("reads costs and tags as an equivalent layout of the same entries", () => {
+    withTemporaryJournals(
+      {
+        "written.journal": written["costs-and-tags"],
+        "equivalent.journal": fixture("costs-and-tags-equivalent.journal"),
+      },
+      (paths) => {
+        const writtenPath = paths["written.journal"] ?? "";
+        const equivalentPath = paths["equivalent.journal"] ?? "";
+        for (const report of [["print"], ["bal"], ["bal", "-B"], ["reg"], ["reg", "-B"]]) {
+          expect(runCommand("ledger", ["-f", writtenPath, ...report])).toBe(
+            runCommand("ledger", ["-f", equivalentPath, ...report]),
+          );
+        }
+      },
+    );
+  });
+
+  it("gives ledger the costs and tags the requests asked for", () => {
+    withTemporaryJournals({ "costs.journal": written["costs-and-tags"] }, (paths) => {
+      const read = runCommand("ledger", [
+        "-f",
+        paths["costs.journal"] ?? "",
+        "reg",
+        "--format",
+        '%(date)|%(payee)|%(account)|%(quantity(cost))|%(tag("item"))|%(tag("order"))|%(tag("colour"))\n',
+      ]);
+      expect(read.split("\n").filter((line) => line.startsWith("2026/12/3"))).toEqual([
+        "2026/12/30|Example Shop|Expenses:Shopping|1018.9|mug|due [2026-01-05]|blue",
+        "2026/12/30|Example Shop|Liabilities:Card|-1018.9|mug|due [2026-01-05]|",
+        "2026/12/31|Example Shop|Liabilities:Card|9.45||refund|",
+        "2026/12/31|Example Shop|Expenses:Shopping|-9.45||refund|",
+      ]);
+    });
+  });
+
+  // The longest tag a write takes is the longest ledger reads, and a byte more is refused by both.
+  it.each([
+    ["line feeds", "\n", 4083],
+    ["carriage returns and line feeds", "\r\n", 4082],
+  ])("takes the longest line ledger reads in a journal with %s", async (_name, ending, longest) => {
+    const start = fixture("costs-and-tags-starting.journal").replaceAll(/\r?\n/g, ending);
+    const store = createMemoryStore({ [costsPath]: start });
+    const orchestrator = createOrchestrator({
+      store,
+      config: builtinConfig,
+      now: () => new Date("2027-01-01T00:00:00Z"),
+      newUuid: sequenceOfUuids(),
+    });
+    const value = `é${"a".repeat(longest - 2)}`;
+    const append = (item: string) =>
+      orchestrator.appendTransaction({
+        ...focus(costsPath),
+        transaction: shopping([{ key: "item", value: item }]),
+      });
+    expect((await append(`${value}a`)).ok).toBe(false);
+    expect(await textOf(store, costsPath)).toBe(start);
+    await expectOk(append(value));
+    const after = await textOf(store, costsPath);
+    withTemporaryJournals(
+      { "longest.journal": after, "longer.journal": after.replace(value, `${value}a`) },
+      (paths) => {
+        const tag = ["reg", "Shopping", "--format", '%(tag("item"))\n'];
+        expect(runCommand("ledger", ["-f", paths["longest.journal"] ?? "", ...tag])).toBe(
+          `${value}\n`,
+        );
+        expect(() => runCommand("ledger", ["-f", paths["longer.journal"] ?? "", ...tag])).toThrow(
+          "Line exceeds 4096 characters",
+        );
+      },
+    );
+  });
+
+  it.each(["\u00a0", "\u2003kettle\u00a0", "\u0085", "\u2028"])(
+    "gives ledger the tag value %j, which only ASCII whitespace could leave empty",
+    async (value) => {
+      const store = createMemoryStore({ [costsPath]: fixture("costs-and-tags-starting.journal") });
+      const orchestrator = createOrchestrator({
+        store,
+        config: builtinConfig,
+        now: () => new Date("2027-01-01T00:00:00Z"),
+        newUuid: sequenceOfUuids(),
+      });
+      await expectOk(
+        orchestrator.appendTransaction({
+          ...focus(costsPath),
+          transaction: shopping([{ key: "item", value }]),
+        }),
+      );
+      const after = await textOf(store, costsPath);
+      withTemporaryJournals({ "spaces.journal": after }, (paths) => {
+        const tag = ["reg", "Shopping", "--format", '<%(tag("item"))>\n'];
+        expect(runCommand("ledger", ["-f", paths["spaces.journal"] ?? "", ...tag])).toBe(
+          `<${value}>\n`,
+        );
+      });
+    },
+  );
+
+  // Why a write refuses a longer commodity or number, in an amount or a cost: ledger refuses the whole journal.
+  it.each([
+    ["a commodity", (length: number) => `1 ${"C".repeat(length)}`],
+    ["a commodity of two-byte characters", (length: number) => `1 ${"é".repeat(length / 2)}`],
+    ["a number", (length: number) => `1.${"0".repeat(length - 2)} USD`],
+  ])("shows ledger refusing %s of 256 bytes, and reading a shorter one", (_name, amountOf) => {
+    const journalOf = (length: number) => {
+      const long = amountOf(length);
+      return `2026-01-01 A\n    Assets:A  ${long}\n    Assets:B\n\n2026-01-02 B\n    Assets:A  2 ACME @ ${long}\n    Assets:B\n`;
+    };
+    withTemporaryJournals(
+      { "read.journal": journalOf(254), "refused.journal": journalOf(256) },
+      (paths) => {
+        expect(runCommand("ledger", ["-f", paths["read.journal"] ?? "", "reg"])).not.toBe("");
+        expect(() => runCommand("ledger", ["-f", paths["refused.journal"] ?? "", "reg"])).toThrow(
+          "Error",
+        );
+      },
+    );
+  });
+
+  // Why a row lists such a tag as lost: ledger reads no tag or another key there, and a write would leave the character out.
+  it.each([
+    ["; item:\u000bkettle", ""],
+    ["; \fitem: kettle", ""],
+    ["; item: kettle", "kettle"],
+  ])("reads the tag in %j as %j", (comment, value) => {
+    const text = `2026-01-01 A\n    ${comment}\n    Assets:A  1 USD\n    Assets:B\n`;
+    withTemporaryJournals({ "tag.journal": text }, (paths) => {
+      const tag = ["reg", "Assets:A", "--format", '%(tag("item"))\n'];
+      expect(runCommand("ledger", ["-f", paths["tag.journal"] ?? "", ...tag])).toBe(`${value}\n`);
+    });
+  });
+
+  // Why a write refuses a payee tag: ledger would show another payee than the field gives.
+  it("shows ledger reading a payee tag in place of the payee", () => {
+    const tagged = written["costs-and-tags"].replace("; order: refund", "; payee: Example Cafe");
+    withTemporaryJournals({ "payee.journal": tagged }, (paths) => {
+      const payees = runCommand("ledger", [
+        "-f",
+        paths["payee.journal"] ?? "",
+        "reg",
+        "--format",
+        "%(payee)\n",
+      ]);
+      expect(payees).toContain("Example Cafe");
     });
   });
 

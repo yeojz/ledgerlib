@@ -1,0 +1,11 @@
+2026-12-30 Example Shop
+    ; UUID: order-1
+    ; item: kettle
+    ; item: mug
+    Expenses:Shopping  100.00 CNY @@ SGD 18.90
+    ; colour: blue
+    Liabilities:Card  SGD -18.90
+true false
+false [{"on":"request","kind":"request","code":"request/uuid-taken","subject":"append_transaction","message":"home already holds a different transaction with uuid order-1. Send this transaction with a uuid of its own, or replace that one with replace_transaction."}]
+           SGD 18.90  Expenses:Shopping
+

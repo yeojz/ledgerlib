@@ -13,6 +13,12 @@ export { splitFilterArgs, type ReportFilters } from "./report-args/filter-args.j
 export { lineEndingOf } from "./source-text/line-ending.js";
 export { tagsOfComment } from "./tags/tags.js";
 export type { TaggedComment } from "./tags/tags-of-comment.js";
-export { readClientUuid, transactionRowOf, type ClientUuidRead } from "./uuid/transaction-rows.js";
+export { hasControlCharacter } from "./tags/control-characters.js";
+export {
+  isReservedTagKey,
+  readClientUuid,
+  transactionRowOf,
+  type ClientUuidRead,
+} from "./uuid/transaction-rows.js";
 export { isUuidTag } from "./uuid/uuid.js";
 export { splitValuationArgs } from "./valuation/valuation.js";

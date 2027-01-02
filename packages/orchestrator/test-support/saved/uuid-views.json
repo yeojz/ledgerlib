@@ -1,8 +1,8 @@
 {
   "cases": {
-    "the orchestrator's uuid tools over views and columns > finds a CRLF journal's transactions by uuid through every write tool after inserts above them #0": "sha256:d7cd5ac34e8de2703a7c42ca6eacc66c48b5abf2d930f9bfd49062cab5ae2592",
+    "the orchestrator's uuid tools over views and columns > finds a CRLF journal's transactions by uuid through every write tool after inserts above them #0": "sha256:3f086e6085d42a09f56b3c5ec21ff12c45d6e771b1a9a3d775502b502b1eb65a",
     "the orchestrator's uuid tools over views and columns > finds a duplicate, a repeated tag and casing's transactions by uuid through every write tool after inserts above them #0": "sha256:86f88593327e9dea48dad39ac181267c05d40773507e9516db5c33121f6beb35",
-    "the orchestrator's uuid tools over views and columns > finds a header ending the file with no line ending's transactions by uuid through every write tool after inserts above them #0": "sha256:46497a93baa2f1880423b7a1ff649edaabf4a590fbe0e7f268e98f636757833f",
+    "the orchestrator's uuid tools over views and columns > finds a header ending the file with no line ending's transactions by uuid through every write tool after inserts above them #0": "sha256:596e214e56b662faba2d00f19f896b1c1248939f21f608114ba9da72e9339903",
     "the orchestrator's uuid tools over views and columns > finds a transaction by uuid after an edit puts a transaction in front #0": [
       {
         "command": "transactions",
@@ -17,6 +17,7 @@
             "date": "2026-01-09",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -30,6 +31,7 @@
             "date": "2026-01-10",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -43,6 +45,7 @@
             "date": "2026-01-11",
             "kind": "transaction",
             "line": 15,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -66,6 +69,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -90,6 +94,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 15,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -159,6 +164,7 @@
             "date": "2026-01-09",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -172,6 +178,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -185,6 +192,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 15,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -197,8 +205,8 @@
       "account Assets:Bank:Checking\naccount Expenses:Food\ncommodity SGD\n\n2026-01-09 Item\n    ; UUID: uuid-aaaa-0009\n    Expenses:Food  10.00 SGD\n    Assets:Bank:Checking\n\n2026-02-01 Replaced\n    ; UUID: uuid-aaaa-0001\n    Expenses:Food  20.00 SGD\n    Assets:Bank:Checking\n\n2026-02-01 Replaced\n    ; UUID: uuid-aaaa-0002\n    Expenses:Food  20.00 SGD\n    Assets:Bank:Checking\n"
     ],
     "the orchestrator's uuid tools over views and columns > finds missing, flag, expression and typed uuids's transactions by uuid through every write tool after inserts above them #0": "sha256:673922a92e4d2e4a6f4d6e62a28e8f224a1736428251fd30b729d1b4b5f07698",
-    "the orchestrator's uuid tools over views and columns > finds one holder of each uuid's transactions by uuid through every write tool after inserts above them #0": "sha256:76ebf5b62f6c962da241ea56a8ca2e15d622192bbdf4a48c67a7a2c775dfb980",
-    "the orchestrator's uuid tools over views and columns > finds the same uuid in another journal at identical offsets's transactions by uuid through every write tool after inserts above them #0": "sha256:eb107a91e8fc9b8698501416b3cc442310ee9b64a6d5dbd5f3229f357890eeeb",
+    "the orchestrator's uuid tools over views and columns > finds one holder of each uuid's transactions by uuid through every write tool after inserts above them #0": "sha256:7c0122d52c82a904dfd7ff76a247f66426a09a0b5472296d60c8dab6cc85b750",
+    "the orchestrator's uuid tools over views and columns > finds the same uuid in another journal at identical offsets's transactions by uuid through every write tool after inserts above them #0": "sha256:c261d5a1fbd0cd65378115c296dc73404c2560274f65747d15ee29eabdc496e0",
     "the orchestrator's uuid tools over views and columns > gives its saved results for a CRLF journal #0": [
       {
         "command": "transactions",
@@ -213,6 +221,7 @@
             "date": "2026-01-10",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -226,6 +235,7 @@
             "date": "2026-01-11",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -249,6 +259,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -333,6 +344,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -346,6 +358,7 @@
             "date": "2026-01-11",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -357,7 +370,7 @@
       },
       "account Assets:Bank:Checking\r\naccount Expenses:Food\r\ncommodity SGD\r\n\r\n2026-02-01 Replaced\r\n    ; UUID: uuid-aaaa-0001\r\n    Expenses:Food  20.00 SGD\r\n    Assets:Bank:Checking\r\n\r\n2026-01-11 Item\r\n    Expenses:Food  10.00 SGD\r\n    Assets:Bank:Checking\r\n"
     ],
-    "the orchestrator's uuid tools over views and columns > gives its saved results for a CRLF journal #1": "sha256:596f681d3b7a9b3fb458b7355026ed8f064d6f9890b4785f690ab9412401d944",
+    "the orchestrator's uuid tools over views and columns > gives its saved results for a CRLF journal #1": "sha256:ca39453bbe41394803d85a05b6e3dbf5f7351964eba1dba2cdf40fa1d9b2bfb7",
     "the orchestrator's uuid tools over views and columns > gives its saved results for a duplicate, a repeated tag and casing #0": [
       {
         "command": "transactions",
@@ -530,6 +543,7 @@
             "date": "2026-01-10",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -543,6 +557,7 @@
             "date": "2026-01-11",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [],
             "uuid": null
@@ -578,6 +593,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -647,6 +663,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -660,6 +677,7 @@
             "date": "2026-01-11",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [],
             "uuid": null
@@ -668,7 +686,7 @@
       },
       "account Assets:Bank:Checking\naccount Expenses:Food\ncommodity SGD\n\n2026-02-01 Replaced\n    ; UUID: uuid-aaaa-0002\n    Expenses:Food  20.00 SGD\n    Assets:Bank:Checking\n\n2026-01-11 Item"
     ],
-    "the orchestrator's uuid tools over views and columns > gives its saved results for a header ending the file with no line ending #1": "sha256:4647645b049751bd625c553b13473e676a218e90d4a55079a56402e501c3f856",
+    "the orchestrator's uuid tools over views and columns > gives its saved results for a header ending the file with no line ending #1": "sha256:e2437231bcf351f3519b1e53a3933b070dc624990093b9c25009dd62f4179516",
     "the orchestrator's uuid tools over views and columns > gives its saved results for missing, flag, expression and typed uuids #0": [
       {
         "command": "transactions",
@@ -851,6 +869,7 @@
             "date": "2026-01-10",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -864,6 +883,7 @@
             "date": "2026-01-11",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -887,6 +907,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -911,6 +932,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -980,6 +1002,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -993,6 +1016,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 10,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -1004,7 +1028,7 @@
       },
       "account Assets:Bank:Checking\naccount Expenses:Food\ncommodity SGD\n\n2026-02-01 Replaced\n    ; UUID: uuid-aaaa-0001\n    Expenses:Food  20.00 SGD\n    Assets:Bank:Checking\n\n2026-02-01 Replaced\n    ; UUID: uuid-aaaa-0002\n    Expenses:Food  20.00 SGD\n    Assets:Bank:Checking\n"
     ],
-    "the orchestrator's uuid tools over views and columns > gives its saved results for one holder of each uuid #1": "sha256:1f34295c53dfcd4fc29fb48a5b3e28dd0a580d8ab945ae0c34370df33b101364",
+    "the orchestrator's uuid tools over views and columns > gives its saved results for one holder of each uuid #1": "sha256:bf318b2f076a7a1b80b6bbe91b98ee0abc85f4df8f26ffa4b19cb16f99cb402e",
     "the orchestrator's uuid tools over views and columns > gives its saved results for the same uuid in another journal at identical offsets #0": [
       {
         "command": "transactions",
@@ -1047,6 +1071,7 @@
             "date": "2026-01-10",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Item",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "10.00"}},
@@ -1098,6 +1123,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -1238,6 +1264,7 @@
             "date": "2026-02-01",
             "kind": "transaction",
             "line": 5,
+            "lostOnReplace": [],
             "payee": "Replaced",
             "postings": [
               {"account": "Expenses:Food", "amount": {"commodity": "SGD", "quantity": "20.00"}},
@@ -1249,6 +1276,6 @@
       },
       "account Assets:Bank:Checking\naccount Expenses:Food\ncommodity SGD\n\n2026-02-01 Replaced\n    ; UUID: uuid-aaaa-0001\n    Expenses:Food  20.00 SGD\n    Assets:Bank:Checking\n"
     ],
-    "the orchestrator's uuid tools over views and columns > gives its saved results for the same uuid in another journal at identical offsets #1": "sha256:d1e59ea053accb37a140633c62f7097272cf43d4a83a966313c6c3b710a221b0"
+    "the orchestrator's uuid tools over views and columns > gives its saved results for the same uuid in another journal at identical offsets #1": "sha256:9a14a8bfd01ce1f365486ae465e9fe93ac5411cc47595213a4183f4584881ed2"
   }
 }

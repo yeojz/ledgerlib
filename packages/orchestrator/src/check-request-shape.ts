@@ -53,11 +53,16 @@ const typeMessages: Readonly<Record<FieldType, (field: string) => string>> = {
   decimalMark: () =>
     'The decimalMark must be "." or ",", the mark journals that declare none are read with.',
   transaction: () =>
-    "The transaction must have a date, a payee and a list of postings, each with an account, and with its amount, when given, as a quantity and a commodity, all as text.",
+    "The transaction must have a date, a payee and a list of postings, each with an account, and with its amount, when given, as a quantity and a commodity, all as text. A cost, when given, is an object whose unit or total is an amount, and tags, when given, are a list, each with a key and a value as text.",
 };
 
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// every() passes over a hole in a list, which the code that reads the list then trips on; findIndex() visits it.
+function isListOf(value: unknown, isItem: (item: unknown) => boolean): value is readonly unknown[] {
+  return Array.isArray(value) && value.findIndex((item) => !isItem(item)) === -1;
 }
 
 function isOptional(
@@ -86,12 +91,30 @@ function isAmount(value: unknown): boolean {
   );
 }
 
+function isCost(value: unknown): boolean {
+  return (
+    value === undefined || (isRecord(value) && isAmount(value["unit"]) && isAmount(value["total"]))
+  );
+}
+
+function isTags(value: unknown): boolean {
+  return (
+    value === undefined ||
+    isListOf(
+      value,
+      (tag) => isRecord(tag) && typeof tag["key"] === "string" && typeof tag["value"] === "string",
+    )
+  );
+}
+
 function isPosting(value: unknown): boolean {
   return (
     isRecord(value) &&
     typeof value["account"] === "string" &&
     isAmount(value["amount"]) &&
-    isOptional(value, "note", "string")
+    isCost(value["cost"]) &&
+    isOptional(value, "note", "string") &&
+    isTags(value["tags"])
   );
 }
 
@@ -99,22 +122,21 @@ function isTransaction(value: unknown): boolean {
   if (!isRecord(value)) {
     return false;
   }
-  const postings = value["postings"];
   return (
     typeof value["date"] === "string" &&
     typeof value["payee"] === "string" &&
     isOptional(value, "status", "string") &&
     isOptional(value, "code", "string") &&
     isOptional(value, "note", "string") &&
-    Array.isArray(postings) &&
-    postings.every(isPosting)
+    isTags(value["tags"]) &&
+    isListOf(value["postings"], isPosting)
   );
 }
 
 function hasType(value: unknown, type: FieldType): boolean {
   switch (type) {
     case "strings":
-      return Array.isArray(value) && value.every((each) => typeof each === "string");
+      return isListOf(value, (each) => typeof each === "string");
     case "transaction":
       return isTransaction(value);
     case "unbudgeted":
@@ -142,7 +164,7 @@ export function checkRequestShape({
     ]);
   }
   const { journals } = request;
-  if (!Array.isArray(journals) || !journals.every(isJournalInput)) {
+  if (!isListOf(journals, isJournalInput)) {
     return failed([
       invalidRequestIssue(
         command,
@@ -173,10 +195,10 @@ export function journalsOfRequest(request: unknown): readonly ResponseJournal[] 
     return [];
   }
   const { journals } = request;
-  if (!Array.isArray(journals) || !journals.every(isJournalInput)) {
+  if (!isListOf(journals, isJournalInput)) {
     return [];
   }
-  return journals.map((journal: Readonly<Record<string, unknown>>): ResponseJournal => {
+  return journals.filter(isRecord).map((journal): ResponseJournal => {
     const name = String(journal["name"]);
     const address = journal["address"];
     return typeof address === "string" ? { name, address } : { name };

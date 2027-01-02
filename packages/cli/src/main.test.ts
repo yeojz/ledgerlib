@@ -1596,6 +1596,7 @@ describe("transactions", () => {
         { account: "Assets:Bank:Checking" },
       ],
       beyondFields: [],
+      lostOnReplace: [],
     });
   });
 

@@ -1,31 +1,20 @@
 import { parse, parseCalendarDate } from "@ledgerlib/core";
+import { hasControlCharacter, isReservedTagKey } from "@ledgerlib/plugins/internal";
 import { failed, succeeded, type Outcome } from "../outcome.js";
-import type { TransactionFields } from "../types.js";
+import type { AmountFields, PostingFields, TagFields, TransactionFields } from "../types.js";
 
 type Check = Outcome<undefined, string>;
 
 const plainDecimal = /^-?\d+(\.\d+)?$/;
 const lineBreak = /[\r\n]/;
-const tab = 0x09;
-
-// Tab is left to the read-back, which refuses it where ledger reads it as a separator; line breaks have their own message.
-function hasControlCharacter(value: string): boolean {
-  for (const character of value) {
-    const code = character.codePointAt(0) ?? 0;
-    if ((code < 0x20 && code !== tab) || code === 0x7f) {
-      return true;
-    }
-  }
-  return false;
-}
 // ledger reads [2024-03-01] in a note as a posting date and [=2024-05-01] as an effective date.
 const dateInNote = /\[[\d=]/;
 
-/** A field that names or describes something: given, not blank, and on one line. */
-export function checkOneLineField({ field, value }: { field: string; value: string }): Check {
-  if (value.trim() === "") {
-    return failed(`The ${field} is empty. Give the ${field} as text.`);
-  }
+function emptyField(field: string): Check {
+  return failed(`The ${field} is empty. Give the ${field} as text.`);
+}
+
+function checkOneLine({ field, value }: { field: string; value: string }): Check {
   if (lineBreak.test(value)) {
     return failed(`The ${field} has a line break. Write the ${field} on one line.`);
   }
@@ -42,6 +31,18 @@ export function checkOneLineField({ field, value }: { field: string; value: stri
     );
   }
   return succeeded(undefined);
+}
+
+/** A field that names or describes something: given, not blank, and on one line. */
+export function checkOneLineField({ field, value }: { field: string; value: string }): Check {
+  return value.trim() === "" ? emptyField(field) : checkOneLine({ field, value });
+}
+
+// ledger trims only ASCII whitespace, so a no-break space alone is a tag's value.
+const notAsciiWhitespace = /[^ \t-\r]/;
+
+function checkTagText({ field, value }: { field: string; value: string }): Check {
+  return notAsciiWhitespace.test(value) ? checkOneLine({ field, value }) : emptyField(field);
 }
 
 function checkOptionalOneLineField({
@@ -73,42 +74,144 @@ function checkDate(date: string): Check {
   return succeeded(undefined);
 }
 
-function checkPosting({
-  posting,
-  position,
+function firstRefusal(checks: readonly Check[]): Check {
+  return checks.find((check) => !check.ok) ?? succeeded(undefined);
+}
+
+function checkAmount({ amount, label }: { amount: AmountFields; label: string }): Check {
+  const commodity = checkOneLineField({ field: `commodity of ${label}`, value: amount.commodity });
+  if (!commodity.ok || plainDecimal.test(amount.quantity)) {
+    return commodity;
+  }
+  return failed(
+    `The quantity "${amount.quantity}" of ${label} is not a plain decimal. Write digits with an optional minus sign and a full stop before any decimals, for example -50.00.`,
+  );
+}
+
+function checkCost({
+  posting: { amount, cost },
+  label,
 }: {
-  posting: TransactionFields["postings"][number];
-  position: number;
+  posting: PostingFields;
+  label: string;
 }): Check {
-  const label = `posting ${position + 1}`;
-  const checks = [
-    checkOneLineField({ field: `account of ${label}`, value: posting.account }),
-    checkOptionalNote({ field: `note of ${label}`, value: posting.note }),
-  ];
-  if (posting.amount !== undefined) {
-    checks.push(
-      checkOneLineField({ field: `commodity of ${label}`, value: posting.amount.commodity }),
-      plainDecimal.test(posting.amount.quantity)
-        ? succeeded(undefined)
-        : failed(
-            `The quantity "${posting.amount.quantity}" of ${label} is not a plain decimal. Write digits with an optional minus sign and a full stop before any decimals, for example -50.00.`,
-          ),
+  if (cost === undefined) {
+    return succeeded(undefined);
+  }
+  if (cost.unit !== undefined && cost.total !== undefined) {
+    return failed(
+      `The cost of ${label} has both a unit and a total. Give one of them: unit for the price of one, or total for the whole amount.`,
     );
   }
-  return checks.find((check) => !check.ok) ?? succeeded(undefined);
+  const price = cost.unit ?? cost.total;
+  if (price === undefined) {
+    return failed(
+      `The cost of ${label} has neither a unit nor a total. Give one of them: unit for the price of one, or total for the whole amount.`,
+    );
+  }
+  if (amount === undefined) {
+    return failed(
+      `The cost of ${label} has no amount beside it. Give the posting the amount the cost was paid for.`,
+    );
+  }
+  const checked = checkAmount({ amount: price, label: `the cost of ${label}` });
+  if (!checked.ok) {
+    return checked;
+  }
+  if (price.quantity.startsWith("-")) {
+    return failed(
+      `The cost of ${label} is negative. Write it without the minus sign: the amount's own sign says which way it goes.`,
+    );
+  }
+  return price.commodity === amount.commodity
+    ? failed(
+        `The cost of ${label} is in ${price.commodity}, the commodity of its amount. Give the cost in the commodity it was paid in.`,
+      )
+    : succeeded(undefined);
+}
+
+// ledger ends a key at the first colon before a space, so a key with either in the wrong place is read as a note or as another form of tag.
+// Only ASCII whitespace counts: a no-break space is part of a key, in ledger and in the journal's rows alike.
+const tagKey = /^[^ \t:](?:[^ \t]*[^ \t:])?$/;
+
+// On a posting, ledger reads either key for that posting alone, which no field of a write can say.
+function reservedKeyMessage({
+  key,
+  label,
+  owner,
+}: {
+  key: string;
+  label: string;
+  owner: string | undefined;
+}): string {
+  const field = key.toLowerCase();
+  if (owner !== undefined) {
+    return `The key "${key}" of ${label} is one ledger reads as a ${field} for that posting alone, which a write does not give. Use another key.`;
+  }
+  return field === "uuid"
+    ? `The key "${key}" of ${label} is one ledger reads as the transaction's uuid. Give it as the uuid of the request, beside the transaction.`
+    : `The key "${key}" of ${label} is one ledger reads in place of the payee. Give it as the payee of the transaction.`;
+}
+
+function checkTag({
+  tag: { key, value },
+  position,
+  owner,
+}: {
+  tag: TagFields;
+  position: number;
+  owner: string | undefined;
+}): Check {
+  const label = `tag ${position + 1}${owner === undefined ? "" : ` of ${owner}`}`;
+  const lines = firstRefusal([
+    checkTagText({ field: `key of ${label}`, value: key }),
+    checkTagText({ field: `value of ${label}`, value }),
+  ]);
+  if (!lines.ok) {
+    return lines;
+  }
+  if (!tagKey.test(key)) {
+    return failed(
+      `The key "${key}" of ${label} has a space in it, or a colon at one end, so ledger would not read it as the key. Write it as one word, for example item.`,
+    );
+  }
+  return isReservedTagKey(key)
+    ? failed(reservedKeyMessage({ key, label, owner }))
+    : succeeded(undefined);
+}
+
+function checkTags({
+  tags = [],
+  owner,
+}: {
+  tags: readonly TagFields[] | undefined;
+  owner?: string;
+}): Check {
+  return firstRefusal(tags.map((tag, position) => checkTag({ tag, position, owner })));
+}
+
+function checkPosting({ posting, position }: { posting: PostingFields; position: number }): Check {
+  const label = `posting ${position + 1}`;
+  return firstRefusal([
+    checkOneLineField({ field: `account of ${label}`, value: posting.account }),
+    checkOptionalNote({ field: `note of ${label}`, value: posting.note }),
+    ...(posting.amount === undefined ? [] : [checkAmount({ amount: posting.amount, label })]),
+    checkCost({ posting, label }),
+    checkTags({ tags: posting.tags, owner: label }),
+  ]);
 }
 
 /** The first field that cannot be written, in the order the fields are given. */
 export function checkTransactionFields(fields: TransactionFields): Check {
-  const checks = [
+  const refused = firstRefusal([
     checkDate(fields.date),
     checkOneLineField({ field: "payee", value: fields.payee }),
     checkOptionalOneLineField({ field: "code", value: fields.code }),
     checkOptionalNote({ field: "note", value: fields.note }),
+    checkTags({ tags: fields.tags }),
     ...fields.postings.map((posting, position) => checkPosting({ posting, position })),
-  ];
-  const refused = checks.find((check) => !check.ok);
-  if (refused !== undefined) {
+  ]);
+  if (!refused.ok) {
     return refused;
   }
   if (fields.postings.length < 2) {

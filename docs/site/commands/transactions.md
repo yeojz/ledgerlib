@@ -2,10 +2,10 @@
 
 List every transaction of a journal with the line it starts on, its date, its payee and its uuid, and what it holds beyond the fields a program can change.
 
-| Plugin                       | Role                                                                                   |
-| ---------------------------- | -------------------------------------------------------------------------------------- |
-| [`uuid`](../plugins/uuid.md) | Provides the `transactions` report and reads each transaction's uuid.                  |
-| [`tags`](../plugins/tags.md) | Reads the tags and notes, so a tag or a second comment is listed as beyond the fields. |
+| Plugin                       | Role                                                                              |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| [`uuid`](../plugins/uuid.md) | Provides the `transactions` report and reads each transaction's uuid.             |
+| [`tags`](../plugins/tags.md) | Reads the tags and notes, and tells a tag that a replace keeps from one it loses. |
 
 ## Usage
 
@@ -35,6 +35,8 @@ commodity USD
     Equity:Opening
 
 2024-02-03 Hotel
+    ; trip: conference
+    ; :refundable:
     Expenses:Travel               USD 120.00 @ SGD 1.35
     Assets:Bank:Checking
 
@@ -56,17 +58,17 @@ ledgerlib transactions books.journal
 
 ```text
 line 9  2024-01-01  Opening balance  0b6f7a52-6a4e-4f0e-9c1d-2f3a4b5c6d7e
-line 14  2024-02-03  Hotel  (no uuid)  [also: cost]
+line 14  2024-02-03  Hotel  (no uuid)  [also: cost, tags, comments]
 2024/march.journal line 1  2024-03-04  Grocer  (no uuid)
 ```
 
-Each line gives the line the transaction starts on, its date, its payee and its uuid, or `(no uuid)`; run [`uuid`](uuid.md) to give every transaction one. A transaction in a part other than the journal's own file names that part first. `[also: ...]` lists what the transaction holds beyond its fields: a `cost`, a `lot` annotation, `tags` other than its uuid, or more `comments` than one note. A program that replaces such a transaction from its fields drops them.
+Each line gives the line the transaction starts on, its date, its payee and its uuid, or `(no uuid)`; run [`uuid`](uuid.md) to give every transaction one. A transaction in a part other than the journal's own file names that part first. `[also: ...]` lists what the transaction holds beyond its date, status, code, payee, one note, and its postings' accounts, amounts and notes: a `cost`, a `lot` annotation, `tags` other than its uuid, or more `comments` than one. Here they are the cost `@ SGD 1.35` and two tags, each on a comment line of its own. A program that replaces such a transaction from only those first fields drops them.
 
 The listing cannot tell two readings of one part apart: when two include lines read the same part, each of its transactions is listed twice with the same part and line. The rows tell them apart, since each names the include lines that reached it in `includedFrom`.
 
 ### Read the rows
 
-With `--json` the reply carries `rows` beside `output`: one row of kind `transaction` for each transaction. A row has the transaction's `uuid` (`null` when it has none), the `address` of the file it is in, its `line` there and, in a part an include line reads, `includedFrom`, the include lines that reached it, nearest first. Then come the fields a write takes: the `date`, the `status` and `code` when it has them, the `payee`, the `note`, and the `postings`, each with its `account`, its `amount` exactly as written, as a `commodity` and a `quantity`, and its `note`. `beyondFields` lists what the fields cannot hold. It is the one listing that says where a transaction is: a `lots`, `instruments`, `register` or `print` row names its transaction by `uuid` alone, and that `uuid` finds it here.
+With `--json` the reply carries `rows` beside `output`: one row of kind `transaction` for each transaction. A row has the transaction's `uuid` (`null` when it has none), the `address` of the file it is in, its `line` there and, in a part an include line reads, `includedFrom`, the include lines that reached it, nearest first. Then come the fields a write takes: the `date`, the `status` and `code` when it has them, the `payee`, the `note`, the `tags`, each with its `key` and its `value`, and the `postings`, each with its `account`, its `amount` exactly as written, as a `commodity` and a `quantity`, its `cost`, as a `unit` or a `total` amount, its `note` and its `tags`. A field the transaction does not have is left out. `beyondFields` lists the same as `[also: ...]`. `lostOnReplace` lists what a replace drops even when it is given every field of the row: a fixated `cost` such as `@ =SGD 1.35`, a `lot` annotation, `tags` with no value, with a typed one, with a control character, named `payee` or named `uuid` without being its uuid, or more `comments` than one without a tag. Here it is the tag `:refundable:`, which has no value. A program that sends every field back loses nothing when `lostOnReplace` is empty. It is the one listing that says where a transaction is: a `lots`, `instruments`, `register` or `print` row names its transaction by `uuid` alone, and that `uuid` finds it here.
 
 ```sh
 ledgerlib transactions --json books.journal
@@ -76,7 +78,7 @@ ledgerlib transactions --json books.journal
 {
   "ok": true,
   "command": "transactions",
-  "output": "line 9  2024-01-01  Opening balance  0b6f7a52-6a4e-4f0e-9c1d-2f3a4b5c6d7e\nline 14  2024-02-03  Hotel  (no uuid)  [also: cost]\n2024/march.journal line 1  2024-03-04  Grocer  (no uuid)\n",
+  "output": "line 9  2024-01-01  Opening balance  0b6f7a52-6a4e-4f0e-9c1d-2f3a4b5c6d7e\nline 14  2024-02-03  Hotel  (no uuid)  [also: cost, tags, comments]\n2024/march.journal line 1  2024-03-04  Grocer  (no uuid)\n",
   "rows": [
     {
       "kind": "transaction",
@@ -97,7 +99,8 @@ ledgerlib transactions --json books.journal
           "account": "Equity:Opening"
         }
       ],
-      "beyondFields": []
+      "beyondFields": [],
+      "lostOnReplace": []
     },
     {
       "kind": "transaction",
@@ -106,12 +109,24 @@ ledgerlib transactions --json books.journal
       "line": 14,
       "date": "2024-02-03",
       "payee": "Hotel",
+      "tags": [
+        {
+          "key": "trip",
+          "value": "conference"
+        }
+      ],
       "postings": [
         {
           "account": "Expenses:Travel",
           "amount": {
             "commodity": "USD",
             "quantity": "120.00"
+          },
+          "cost": {
+            "unit": {
+              "commodity": "SGD",
+              "quantity": "1.35"
+            }
           }
         },
         {
@@ -119,7 +134,12 @@ ledgerlib transactions --json books.journal
         }
       ],
       "beyondFields": [
-        "cost"
+        "cost",
+        "tags",
+        "comments"
+      ],
+      "lostOnReplace": [
+        "tags"
       ]
     },
     {
@@ -130,7 +150,7 @@ ledgerlib transactions --json books.journal
       "includedFrom": [
         {
           "address": "books.journal",
-          "line": 18,
+          "line": 20,
           "column": 1
         }
       ],
@@ -150,7 +170,8 @@ ledgerlib transactions --json books.journal
           "account": "Assets:Bank:Checking"
         }
       ],
-      "beyondFields": []
+      "beyondFields": [],
+      "lostOnReplace": []
     }
   ],
   "diagnostics": [],
@@ -158,7 +179,7 @@ ledgerlib transactions --json books.journal
     {
       "name": "books",
       "address": "books.journal",
-      "version": "a477ba8d6ba6e65b4f8458ad730c4af5",
+      "version": "eec77963043296ae2c30bda8f5956ae3",
       "parts": [
         {
           "address": "2024/march.journal",

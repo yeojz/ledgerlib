@@ -6,12 +6,12 @@ import type {
   RuleSetting,
   Severity,
 } from "@ledgerlib/core";
-import type { AmountFields } from "@ledgerlib/plugins";
+import type { AmountFields, CostFields, TagFields } from "@ledgerlib/plugins";
 import type { IncludeLimitsGiven } from "./include/include-rules.js";
 import type { RequestIssue } from "./issues.js";
 import type { JournalSource, JournalStore } from "@ledgerlib/store";
 
-export type { AmountFields } from "@ledgerlib/plugins";
+export type { AmountFields, CostFields, TagFields } from "@ledgerlib/plugins";
 
 /** A journal of a request, named for the set: read from the store by address, or given inline as source. */
 export type JournalInput =
@@ -109,20 +109,29 @@ export type PrintRequest = JournalSetRequest &
     readonly raw?: boolean;
   };
 
-/** One posting may leave `amount` out, as ledger lets one posting take the balancing amount. A written amount is in the journal's style for its commodity. */
+/**
+ * One posting may leave `amount` out, as ledger lets one posting take the balancing amount. A written amount is in the journal's style for its commodity, and so is a cost's.
+ * `cost` is what the posting paid for its amount, per unit or in total: not negative, in another commodity, and only beside an amount. `tags` are written below the posting, one to a line, in the order given.
+ */
 export type PostingFields = {
   readonly account: string;
   readonly amount?: AmountFields;
+  readonly cost?: CostFields;
   readonly note?: string;
+  readonly tags?: readonly TagFields[];
 };
 
-/** A transaction as typed fields, which the orchestrator writes as ledger syntax with a `; UUID:` line of its own. `date` is written YYYY-MM-DD. */
+/**
+ * A transaction as typed fields, which the orchestrator writes as ledger syntax with a `; UUID:` line of its own. `date` is written YYYY-MM-DD.
+ * `tags` are written below the uuid line, one to a line, in the order given, and a key may repeat. A key holds no space or tab, neither starts nor ends with a colon, and is not `uuid` or `payee` in any casing, which ledger acts on.
+ */
 export type TransactionFields = {
   readonly date: string;
   readonly payee: string;
   readonly status?: "cleared" | "pending";
   readonly code?: string;
   readonly note?: string;
+  readonly tags?: readonly TagFields[];
   readonly postings: readonly [PostingFields, PostingFields, ...PostingFields[]];
 };
 

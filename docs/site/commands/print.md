@@ -220,7 +220,8 @@ ledgerlib print --json -b 2024-03-10 books.journal
           "account": "Assets:Bank:Checking"
         }
       ],
-      "beyondFields": []
+      "beyondFields": [],
+      "lostOnReplace": []
     }
   ],
   "diagnostics": [],

@@ -133,20 +133,22 @@ server -> client
 
 Without the format line, USD takes the places its amounts are written with, and the text shows `USD 1.005` too.
 
-`transactions` answers one row of kind `transaction` for each transaction of the first journal, and its `output` lists them as text, one line each. `print` answers a row of kind `printed-transaction` for each transaction it prints, the same fields without the transaction's `address`, `line` and `includedFrom`, and its `output` is the transactions as journal text. A row holds what a write takes, so a row with a changed field is a request to `replace_transaction`:
+`transactions` answers one row of kind `transaction` for each transaction of the first journal, and its `output` lists them as text, one line each. `print` answers a row of kind `printed-transaction` for each transaction it prints, the same fields without the transaction's `address`, `line` and `includedFrom`, and its `output` is the transactions as journal text. A row holds what a write takes, so a row with a changed field is a request to `replace_transaction`. Send the other fields back too, since a cost or a tag left out is removed, and check first that `lostOnReplace` is empty:
 
-| Field          | Holds                                                                                                             |
-| -------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `uuid`         | The transaction's uuid, or `null` when it has none                                                                |
-| `address`      | The address of the journal or part the transaction is in, left out for a journal given as `source`                |
-| `line`         | The line the transaction starts on, in the journal or part `address` names                                        |
-| `includedFrom` | In a part an include line reads, the include lines that reached it, nearest first; left out in the journal itself |
-| `date`         | The date, written YYYY-MM-DD whichever way the journal writes it                                                  |
-| `status`       | `cleared` or `pending`, left out when the transaction has neither                                                 |
-| `code`, `note` | The code and the note, left out when there is none                                                                |
-| `payee`        | The payee                                                                                                         |
-| `postings`     | Each posting's `account`, its `amount` exactly as written, as a `commodity` and a `quantity`, and its `note`      |
-| `beyondFields` | What the transaction holds that the fields cannot: `cost`, `lot`, `tags` or `comments`. A replace would drop it   |
+| Field           | Holds                                                                                                                                                                                                                                                                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `uuid`          | The transaction's uuid, or `null` when it has none                                                                                                                                                                                                                                                                                  |
+| `address`       | The address of the journal or part the transaction is in, left out for a journal given as `source`                                                                                                                                                                                                                                  |
+| `line`          | The line the transaction starts on, in the journal or part `address` names                                                                                                                                                                                                                                                          |
+| `includedFrom`  | In a part an include line reads, the include lines that reached it, nearest first; left out in the journal itself                                                                                                                                                                                                                   |
+| `date`          | The date, written YYYY-MM-DD whichever way the journal writes it                                                                                                                                                                                                                                                                    |
+| `status`        | `cleared` or `pending`, left out when the transaction has neither                                                                                                                                                                                                                                                                   |
+| `code`, `note`  | The code and the note, left out when there is none                                                                                                                                                                                                                                                                                  |
+| `payee`         | The payee                                                                                                                                                                                                                                                                                                                           |
+| `tags`          | The transaction's tags that have a value, each as a `key` and a `value`, in the order written and without its uuid; left out when there is none                                                                                                                                                                                     |
+| `postings`      | Each posting's `account`, its `amount` exactly as written, as a `commodity` and a `quantity`, its `cost` as a `unit` or a `total` holding an amount, its `note` and its `tags`                                                                                                                                                      |
+| `beyondFields`  | What the transaction holds beyond its date, status, code, payee, one note, and its postings' accounts, amounts and notes: `cost`, `lot`, `tags` or `comments`. A cost and a tag are listed although the row gives them, for a program that sends back only those first fields                                                       |
+| `lostOnReplace` | What a replace drops even when it is given every field of the row: `cost` for a fixated one such as `@ =2.00 USD`, `lot` for a lot annotation, `tags` for a tag with no value, a typed one, one holding a control character, a `payee` tag or a `uuid` tag that is not the transaction's uuid, or `comments` for more than one note |
 
 `append_transaction` and `replace_transaction` also answer the transaction they wrote, or found already written, as one such row.
 
@@ -211,7 +213,8 @@ The answer holds these fields, among the others every answer has:
           "account": "Assets:Bank:Checking"
         }
       ],
-      "beyondFields": []
+      "beyondFields": [],
+      "lostOnReplace": []
     },
     {
       "kind": "transaction",
@@ -232,7 +235,8 @@ The answer holds these fields, among the others every answer has:
           "account": "Assets:Bank:Checking"
         }
       ],
-      "beyondFields": []
+      "beyondFields": [],
+      "lostOnReplace": []
     }
   ],
   "rowCount": 3

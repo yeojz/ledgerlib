@@ -699,6 +699,7 @@ describe("transactions", () => {
           { account: "Equity:Opening" },
         ],
         beyondFields: [],
+        lostOnReplace: [],
       },
     ]);
     expect(response.output).toBe(`line 1  2024-01-02  Opening  ${uuid}\n`);

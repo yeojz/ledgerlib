@@ -61,6 +61,7 @@ describe("the orchestrator's print", () => {
           { account: "Assets:Bank:Checking" },
         ],
         beyondFields: [],
+        lostOnReplace: [],
       },
       {
         kind: "printed-transaction",
@@ -72,6 +73,7 @@ describe("the orchestrator's print", () => {
           { account: "Assets:Bank:Checking" },
         ],
         beyondFields: [],
+        lostOnReplace: [],
       },
     ]);
   });

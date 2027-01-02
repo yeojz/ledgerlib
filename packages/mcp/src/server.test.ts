@@ -712,6 +712,41 @@ describe("write tools", () => {
     ).resolves.toBe(true);
   });
 
+  it.each([
+    [
+      "both kinds",
+      { unit: { quantity: "1", commodity: "SGD" }, total: { quantity: "1", commodity: "SGD" } },
+    ],
+    ["no kind", {}],
+    ["an unknown kind", { kind: "total", amount: { quantity: "1", commodity: "SGD" } }],
+    ["a quantity that is not text", { total: { quantity: 1, commodity: "SGD" } }],
+  ])("rejects a cost with %s, saying what a cost looks like", async (_name, cost) => {
+    const { orchestrator, received } = createFakeOrchestrator(cleanResponse);
+    const client = await connectClient(orchestrator);
+    const [food, bank] = exampleTransaction.postings;
+    const reply = await client.call("tools/call", {
+      name: "append_transaction",
+      arguments: {
+        journals: [focusJournal],
+        transaction: { ...exampleTransaction, postings: [{ ...food, cost }, bank] },
+      },
+    });
+    expect(received.appendTransaction).toEqual([]);
+    expect(JSON.stringify(reply)).toContain("Give the cost as one of unit or total");
+  });
+
+  it("tells an agent which list says what a replace loses", async () => {
+    for (const name of ["transactions", "replace_transaction"]) {
+      const tool = await listedTool(name);
+      expect(tool?.description).toContain("lostOnReplace");
+    }
+  });
+
+  it("says that a replace keeps only the costs and tags it is given", async () => {
+    const replace = await listedTool("replace_transaction");
+    expect(replace?.description).toContain("A cost or tag left out is removed");
+  });
+
   it("forwards append_transaction without the optional fields left out", async () => {
     const { orchestrator, received } = createFakeOrchestrator(cleanResponse);
     const client = await connectClient(orchestrator);
@@ -736,13 +771,23 @@ describe("write tools", () => {
       status: "cleared",
       code: "1001",
       note: "weekly shop",
+      tags: [
+        { key: "item", value: "pears" },
+        { key: "item", value: "plums" },
+      ],
       postings: [
         {
           account: "Expenses:Food",
           amount: { quantity: "50.00", commodity: "USD" },
+          cost: { total: { quantity: "68.00", commodity: "SGD" } },
           note: "food",
+          tags: [{ key: "stall", value: "7" }],
         },
-        { account: "Assets:Bank:Checking", amount: { quantity: "-50.00", commodity: "USD" } },
+        {
+          account: "Assets:Bank:Checking",
+          amount: { quantity: "-50.00", commodity: "USD" },
+          cost: { unit: { quantity: "1.36", commodity: "SGD" } },
+        },
         { account: "Equity:Opening" },
       ],
     };
