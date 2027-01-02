@@ -504,6 +504,40 @@ describe.skipIf(detection.status === "absent")("what the write tools write, agai
     },
   );
 
+  // Why a write refuses a longer commodity or number, in an amount or a cost: ledger refuses the whole journal.
+  it.each([
+    ["a commodity", (length: number) => `1 ${"C".repeat(length)}`],
+    ["a commodity of two-byte characters", (length: number) => `1 ${"é".repeat(length / 2)}`],
+    ["a number", (length: number) => `1.${"0".repeat(length - 2)} USD`],
+  ])("shows ledger refusing %s of 256 bytes, and reading a shorter one", (_name, amountOf) => {
+    const journalOf = (length: number) => {
+      const long = amountOf(length);
+      return `2026-01-01 A\n    Assets:A  ${long}\n    Assets:B\n\n2026-01-02 B\n    Assets:A  2 ACME @ ${long}\n    Assets:B\n`;
+    };
+    withTemporaryJournals(
+      { "read.journal": journalOf(254), "refused.journal": journalOf(256) },
+      (paths) => {
+        expect(runCommand("ledger", ["-f", paths["read.journal"] ?? "", "reg"])).not.toBe("");
+        expect(() => runCommand("ledger", ["-f", paths["refused.journal"] ?? "", "reg"])).toThrow(
+          "Error",
+        );
+      },
+    );
+  });
+
+  // Why a row lists such a tag as lost: ledger reads no tag or another key there, and a write would leave the character out.
+  it.each([
+    ["; item:\u000bkettle", ""],
+    ["; \fitem: kettle", ""],
+    ["; item: kettle", "kettle"],
+  ])("reads the tag in %j as %j", (comment, value) => {
+    const text = `2026-01-01 A\n    ${comment}\n    Assets:A  1 USD\n    Assets:B\n`;
+    withTemporaryJournals({ "tag.journal": text }, (paths) => {
+      const tag = ["reg", "Assets:A", "--format", '%(tag("item"))\n'];
+      expect(runCommand("ledger", ["-f", paths["tag.journal"] ?? "", ...tag])).toBe(`${value}\n`);
+    });
+  });
+
   // Why a write refuses a payee tag: ledger would show another payee than the field gives.
   it("shows ledger reading a payee tag in place of the payee", () => {
     const tagged = written["costs-and-tags"].replace("; order: refund", "; payee: Example Cafe");

@@ -4,6 +4,7 @@ import { checkLineLengths } from "./check-line-lengths.js";
 /** An insertion at the end of a part's text, as an append makes one. */
 function appended(before: string, inserted: string): Parameters<typeof checkLineLengths>[0] {
   return {
+    before,
     text: `${before}${inserted}`,
     edit: { start: before.length, end: before.length, inserted },
   };
@@ -41,14 +42,25 @@ describe("checkLineLengths", () => {
   });
 
   it("counts what the text already holds on the edit's first and last line", () => {
-    const text = `${"a".repeat(2000)}${"b".repeat(1000)}${"c".repeat(1096)}\nend\n`;
-    const edit = { start: 2000, end: 2000, inserted: "b".repeat(1000) };
-    expect(checkLineLengths({ text, edit }).ok).toBe(false);
-    expect(checkLineLengths({ text: text.replace("c", ""), edit }).ok).toBe(true);
+    const inserted = "b".repeat(1000);
+    const edit = { start: 2000, end: 2000, inserted };
+    const lengthsWith = (after: string) => {
+      const held = "a".repeat(2000);
+      return checkLineLengths({
+        before: `${held}${after}\nend\n`,
+        text: `${held}${inserted}${after}\nend\n`,
+        edit,
+      });
+    };
+    expect(lengthsWith("c".repeat(1096)).ok).toBe(false);
+    expect(lengthsWith("c".repeat(1095)).ok).toBe(true);
   });
 
   it("refuses a carriage return that makes the line above too long", () => {
-    expect(checkLineLengths(appended("a".repeat(4095), "\r\nnew\r\n")).ok).toBe(false);
+    expect(checkLineLengths(appended("a".repeat(4095), "\r\nnew\r\n"))).toMatchObject({
+      ok: false,
+      failure: expect.stringContaining("The journal already holds that line, with no line ending."),
+    });
     expect(checkLineLengths(appended("a".repeat(4095), "\nnew\n")).ok).toBe(true);
   });
 
@@ -56,8 +68,11 @@ describe("checkLineLengths", () => {
     const long = "a".repeat(5000);
     expect(checkLineLengths(appended(long, "\n\nnew\n")).ok).toBe(true);
     expect(
-      checkLineLengths({ text: `new\n${long}\n`, edit: { start: 0, end: 0, inserted: "new\n" } })
-        .ok,
+      checkLineLengths({
+        before: `${long}\n`,
+        text: `new\n${long}\n`,
+        edit: { start: 0, end: 0, inserted: "new\n" },
+      }).ok,
     ).toBe(true);
   });
 });

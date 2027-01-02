@@ -1,55 +1,75 @@
 import { failed, succeeded, type Outcome } from "../outcome.js";
 import type { Edit } from "./plans.js";
+import { utf8Length } from "./utf8-length.js";
 
 // ledger refuses the whole journal over one line longer than this, counted in UTF-8 bytes with its line ending.
 const longestLine = 4096;
+const mostBytesPerUnit = 3;
 const shownCharacters = 40;
-
-function utf8Width(code: number): number {
-  if (code < 0x80) {
-    return 1;
-  }
-  if (code < 0x800) {
-    return 2;
-  }
-  return code < 0x10000 ? 3 : 4;
-}
-
-function utf8Length(text: string): number {
-  let length = 0;
-  for (const character of text) {
-    length += utf8Width(character.codePointAt(0) ?? 0);
-  }
-  return length;
-}
 
 /** The line's length as ledger counts it: its bytes, a carriage return among them, and the line feed that ends it. */
 function lineLength(line: string): number {
   return utf8Length(line) + 1;
 }
 
-/** The lines an edit writes, whole, with what the text holds before and after it on its first and last line. */
-function editedLines({ text, edit }: { text: string; edit: Edit }): readonly string[] {
-  const end = edit.start + edit.inserted.length;
-  const before = text.slice(0, edit.start);
-  const start = before.lastIndexOf("\n") + 1;
-  const after = edit.inserted.endsWith("\n") ? "" : (text.slice(end).split("\n", 1)[0] ?? "");
-  const lines = `${before.slice(start)}${edit.inserted}${after}`.split("\n");
-  // A line already too long before the edit, which only gains its line ending, is not the write's to refuse.
-  return lineLength(before.slice(start)) > longestLine ? lines.slice(1) : lines;
+// Most lines are too short to need their bytes counted.
+function isTooLong(line: string): boolean {
+  return line.length * mostBytesPerUnit >= longestLine && lineLength(line) > longestLine;
 }
 
-/** Refuses an edit that writes a line longer than ledger reads, which would leave ledger unable to read the journal at all. */
-export function checkLineLengths(written: {
-  readonly text: string;
-  readonly edit: Edit;
+function tooLongMessage(line: string, change: string): string {
+  const opening = [...line.trimStart()].slice(0, shownCharacters).join("");
+  return `The line that starts ${JSON.stringify(opening)} would be ${lineLength(line)} bytes long with its line ending, and ledger refuses a journal with a line longer than ${longestLine}. ${change}`;
+}
+
+const shortenRequest = "Shorten what the line holds.";
+
+function checkEditedLines({
+  before,
+  text,
+  edit: { start, inserted },
+}: {
+  before: string;
+  text: string;
+  edit: Edit;
 }): Outcome<undefined, string> {
-  const tooLong = editedLines(written).find((line) => lineLength(line) > longestLine);
-  if (tooLong === undefined) {
-    return succeeded(undefined);
+  const held = before.slice(before.slice(0, start).lastIndexOf("\n") + 1, start);
+  const end = start + inserted.length;
+  const after = inserted.endsWith("\n") ? "" : (text.slice(end).split("\n", 1)[0] ?? "");
+  const [first = "", ...rest] = `${inserted}${after}`.split("\n");
+  // A line already too long before the edit, which only gains its line ending, is not the write's to refuse.
+  if (!isTooLong(held) && isTooLong(`${held}${first}`)) {
+    const change =
+      held !== "" && first.trim() === ""
+        ? "The journal already holds that line, with no line ending. Shorten it in the journal first."
+        : shortenRequest;
+    return failed(tooLongMessage(`${held}${first}`, change));
   }
-  const opening = [...tooLong.trimStart()].slice(0, shownCharacters).join("");
-  return failed(
-    `The line that starts ${JSON.stringify(opening)} would be ${lineLength(tooLong)} bytes long with its line ending, and ledger refuses a journal with a line longer than ${longestLine}. Shorten what the line holds.`,
-  );
+  const tooLong = rest.find(isTooLong);
+  return tooLong === undefined
+    ? succeeded(undefined)
+    : failed(tooLongMessage(tooLong, shortenRequest));
+}
+
+/**
+ * Refuses a change that writes a line longer than ledger reads, which would leave ledger unable to read the journal at all.
+ * A change of one edit has that edit's lines measured; any other has every line the text did not already hold measured.
+ */
+export function checkLineLengths({
+  before,
+  text,
+  edit,
+}: {
+  readonly before: string;
+  readonly text: string;
+  readonly edit: Edit | undefined;
+}): Outcome<undefined, string> {
+  if (edit !== undefined) {
+    return checkEditedLines({ before, text, edit });
+  }
+  const held = new Set(before.split("\n").filter(isTooLong));
+  const tooLong = text.split("\n").find((line) => isTooLong(line) && !held.has(line));
+  return tooLong === undefined
+    ? succeeded(undefined)
+    : failed(tooLongMessage(tooLong, shortenRequest));
 }

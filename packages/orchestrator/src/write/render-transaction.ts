@@ -3,6 +3,7 @@ import { formatAmount, type FormatStyle } from "@ledgerlib/plugins";
 import { amountGapOf, lineIndentOf } from "@ledgerlib/plugins/internal";
 import { amountOf } from "./amount-of.js";
 import { failed, succeeded, type Outcome } from "../outcome.js";
+import { checkAmountLengths } from "./check-amount-lengths.js";
 import { checkTransactionReadsBack } from "./check-transaction-reads-back.js";
 import type { AmountFields, PostingFields, TagFields, TransactionFields } from "../types.js";
 
@@ -169,13 +170,35 @@ function amountsAlone(rendering: TransactionRendering): TransactionRendering {
   };
 }
 
-/** The transaction as ledger text without a final line ending, once it is known to read back as the fields given. */
+function amountLengths({
+  fields: { postings },
+  styles,
+  decimalMark,
+}: TransactionRendering): Outcome<undefined, string> {
+  const amounts = postings.flatMap(({ account, amount, cost }) => [
+    { field: `amount of "${account}"`, fields: amount },
+    { field: `cost of "${account}"`, fields: cost?.unit ?? cost?.total },
+  ]);
+  const checks = amounts.map(({ field, fields }) =>
+    fields === undefined
+      ? succeeded(undefined)
+      : checkAmountLengths({
+          written: renderAmount({ fields, styles, decimalMark }),
+          commodity: fields.commodity,
+          field,
+        }),
+  );
+  return checks.find((check) => !check.ok) ?? succeeded(undefined);
+}
+
+/** The transaction as ledger text without a final line ending, once it is known to read back as the fields given and to hold no amount longer than ledger reads. */
 export function renderCheckedTransaction(
   rendering: TransactionRendering,
 ): Outcome<string, ReadBackRefusal> {
   const rendered = readsBack(rendering);
   if (rendered.ok) {
-    return rendered;
+    const lengths = amountLengths(rendering);
+    return lengths.ok ? rendered : failed({ message: lengths.failure, amounts: false });
   }
   return failed({ message: rendered.failure, amounts: !readsBack(amountsAlone(rendering)).ok });
 }

@@ -8,7 +8,7 @@ import {
 } from "@ledgerlib/core";
 import type { AmountFields } from "../report-rows/amount-fields.js";
 import { tagsOfComment } from "../tags/tags.js";
-import { isWritableTag } from "../tags/writable-tag-text.js";
+import { hasControlCharacter } from "../tags/control-characters.js";
 import { isUuidTag } from "./uuid-comments.js";
 
 /** What a posting paid for its amount, by its kind: `unit` is written `@` and `total` is written `@@`. */
@@ -53,8 +53,8 @@ export type IncludedFromFields = {
  * and each posting's account, amount and note. It lists a cost and a tag although the row gives them as fields, so a program that
  * sends back only those first fields, and only when the list is empty, still loses nothing.
  * `lostOnReplace` lists what a replace drops even when it is given every field of the row: a fixated cost, a lot annotation, a tag
- * with no value or a typed one, a `uuid` tag that is not the transaction's uuid, a `payee` tag, a tag holding a control character or
- * text that is not valid, or a second comment without a tag. When it is empty, sending every field back loses nothing.
+ * with no value or a typed one, a `uuid` tag that is not the transaction's uuid, a `payee` tag, a tag whose comment holds a control
+ * character or text that is not valid, or a second comment without a tag. When it is empty, sending every field back loses nothing.
  */
 export type TransactionRow = {
   readonly kind: "transaction";
@@ -129,6 +129,12 @@ function listed(kinds: ReadonlySet<BeyondField>): readonly BeyondField[] {
   return beyondOrder.filter((kind) => kinds.has(kind));
 }
 
+// A write takes no such text. The whole comment is judged, not the tag read from it, because ledger
+// reads no tag, or another key, where a vertical tab or form feed stands beside the key.
+function isWritableComment({ text }: CommentView): boolean {
+  return !hasControlCharacter(text.trimEnd()) && text.isWellFormed();
+}
+
 type CommentFields = { readonly note?: string; readonly tags?: readonly TagFields[] };
 
 /** The note and the tags a list of comments gives as fields, and what else they hold. */
@@ -142,7 +148,7 @@ function commentFieldsOf(comments: readonly CommentView[], beyond: Beyond): Comm
       continue;
     }
     beyond.fields.add("tags");
-    if (tag.form === "value" && !isReservedTagKey(tag.key) && isWritableTag(tag)) {
+    if (tag.form === "value" && !isReservedTagKey(tag.key) && isWritableComment(comment)) {
       tags.push({ key: tag.key, value: tag.value });
     } else {
       beyond.lost.add("tags");

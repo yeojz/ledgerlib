@@ -40,5 +40,5 @@ It prints:
 - `journal/has-errors`: the journal as it would be written has an error, so nothing was written. The answer's line issues, before that request issue in `diagnostics`, are those of the journal as it would have been, or of the journal as it is when the new entry's amounts would not read back in a journal that already has an error.
 - `request/unknown-uuid`: `replaceTransaction` names a uuid no transaction of the journal has.
 - `request/part-required`: `assignUuids` found transactions without a uuid in more than one part of the journal. Name one with `part`.
-- `request/invalid`: a field cannot be written as given, or would make a line longer than the 4,096 bytes ledger reads, line ending included. Nothing was written, and the message names the field or the line.
+- `request/invalid`: a field cannot be written as given, or would make a line, a commodity or a number longer than ledger reads: 4,096 bytes for a line with its ending, 255 for the others. Nothing was written, and the message names the field or the line.
 - The MCP server's [writing tools](../commands/mcp-server/writing.md#troubleshooting) give the other refusals a write can answer.

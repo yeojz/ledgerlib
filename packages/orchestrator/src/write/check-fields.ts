@@ -1,10 +1,5 @@
 import { parse, parseCalendarDate } from "@ledgerlib/core";
-import {
-  hasControlCharacter,
-  isBlankTagText,
-  isReservedTagKey,
-  isTagKey,
-} from "@ledgerlib/plugins/internal";
+import { hasControlCharacter, isReservedTagKey } from "@ledgerlib/plugins/internal";
 import { failed, succeeded, type Outcome } from "../outcome.js";
 import type { AmountFields, PostingFields, TagFields, TransactionFields } from "../types.js";
 
@@ -43,8 +38,11 @@ export function checkOneLineField({ field, value }: { field: string; value: stri
   return value.trim() === "" ? emptyField(field) : checkOneLine({ field, value });
 }
 
+// ledger trims only ASCII whitespace, so a no-break space alone is a tag's value.
+const notAsciiWhitespace = /[^ \t-\r]/;
+
 function checkTagText({ field, value }: { field: string; value: string }): Check {
-  return isBlankTagText(value) ? emptyField(field) : checkOneLine({ field, value });
+  return notAsciiWhitespace.test(value) ? checkOneLine({ field, value }) : emptyField(field);
 }
 
 function checkOptionalOneLineField({
@@ -132,6 +130,10 @@ function checkCost({
     : succeeded(undefined);
 }
 
+// ledger ends a key at the first colon before a space, so a key with either in the wrong place is read as a note or as another form of tag.
+// Only ASCII whitespace counts: a no-break space is part of a key, in ledger and in the journal's rows alike.
+const tagKey = /^[^ \t:](?:[^ \t]*[^ \t:])?$/;
+
 // On a posting, ledger reads either key for that posting alone, which no field of a write can say.
 function reservedKeyMessage({
   key,
@@ -168,7 +170,7 @@ function checkTag({
   if (!lines.ok) {
     return lines;
   }
-  if (!isTagKey(key)) {
+  if (!tagKey.test(key)) {
     return failed(
       `The key "${key}" of ${label} has a space in it, or a colon at one end, so ledger would not read it as the key. Write it as one word, for example item.`,
     );

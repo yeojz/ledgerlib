@@ -528,9 +528,9 @@ async function planWrite({
     reading: planned.value.kind === "change" ? planned.value.reading : (planned.value.reading ?? 0),
   });
   checkEdit({ before: target.text, planned: planned.value });
-  if (planned.value.kind === "change" && planned.value.edit !== undefined) {
+  if (planned.value.kind === "change") {
     const { text, edit } = planned.value;
-    const lengths = checkLineLengths({ text, edit });
+    const lengths = checkLineLengths({ before: target.text, text, edit });
     if (!lengths.ok) {
       return failed({ requestIssues: [invalidRequestIssue(command, lengths.failure)], journals });
     }

@@ -244,6 +244,7 @@ describe("an append sent again with costs and tags", () => {
     ["another cost", withCost({ total: sgd("18.91") })],
     ["a cost in another commodity", withCost({ total: { quantity: "18.90", commodity: "USD" } })],
     ["the same cost per unit", withCost({ unit: sgd("0.189") })],
+    ["the same figure per unit, not in total", withCost({ unit: sgd("18.90") })],
     ["no cost", withCost(undefined)],
     ["no tags", { ...order, tags: [] }],
     ["one tag fewer", { ...order, tags: order.tags!.slice(1) }],
@@ -458,6 +459,11 @@ describe("costs and tags that cannot be written", () => {
       "The value of tag 1 has a line break",
     ],
     [
+      "a tag value with a DEL",
+      withTags({ key: "item", value: "a\u007fb" }),
+      "The value of tag 1 has a control character",
+    ],
+    [
       "a tag value ending in a space",
       withTags({ key: "item", value: "mug " }),
       'The tag "item" would not read back',
@@ -541,7 +547,10 @@ describe("a write whose line would be longer than ledger reads", () => {
         "a tag on a posting",
         { ...order, postings: [{ ...shopping, tags: tagOf(longest + 1) }, card] },
       ],
-      ["a cost", withCost({ total: sgd(`18.90${"0".repeat(4096)}`) })],
+      [
+        "a posting with a cost",
+        { ...order, postings: [{ ...shopping, account: `Expenses:${"a".repeat(4060)}` }, card] },
+      ],
       ["a note", { ...order, note: "a".repeat(4096) }],
       ["a payee", { ...order, payee: "a".repeat(4096) }],
     ])(
@@ -569,5 +578,86 @@ describe("a write whose line would be longer than ledger reads", () => {
     });
     expect(codesOf(response)).toEqual(["request/invalid"]);
     expect(await text()).toBe(opening);
+  });
+
+  it.each(["\n", "\r\n"])(
+    "refuses uuids assigned on a line one too long, ended by %j, and writes nothing",
+    async (ending) => {
+      const journal = opening.replaceAll("\n", ending);
+      const longest = 4096 - "    ; UUID: ".length - ending.length;
+      for (const [length, ok] of [
+        [longest + 1, false],
+        [longest, true],
+      ] as const) {
+        const store = createMemoryStore({ [address]: journal });
+        const orchestrator = createOrchestrator({
+          store,
+          config: builtinConfig,
+          now: () => new Date(2026, 11, 31),
+          newUuid: () => "u".repeat(length),
+        });
+        const response = await orchestrator.assignUuids({ journals: focus });
+        expect(response.ok).toBe(ok);
+        expect(codesOf(response)).toEqual(ok ? [] : ["request/invalid"]);
+        expect((await store.read(address)).text === journal).toBe(!ok);
+      }
+    },
+  );
+});
+
+// ledger reads at most 255 bytes of a commodity and 255 characters of a number, and refuses the whole journal over the rest.
+describe("a write whose amount would be longer than ledger reads", () => {
+  it.each<[string, TransactionFields, TransactionFields, string]>([
+    [
+      "a cost's commodity",
+      withCost({ total: { quantity: "18.90", commodity: `${"é".repeat(127)}S` } }),
+      withCost({ total: { quantity: "18.90", commodity: "é".repeat(128) } }),
+      'The commodity of the cost of "Expenses:Shopping" is 256 bytes long',
+    ],
+    [
+      "an amount's commodity",
+      {
+        ...order,
+        postings: [
+          { ...shopping, amount: { quantity: "1", commodity: "C".repeat(255) } },
+          { account: card.account },
+        ],
+      },
+      {
+        ...order,
+        postings: [
+          { ...shopping, amount: { quantity: "1", commodity: "C".repeat(256) } },
+          { account: card.account },
+        ],
+      },
+      'The commodity of the amount of "Expenses:Shopping" is 256 bytes long',
+    ],
+    [
+      "a cost's number",
+      withCost({ total: { quantity: `1.${"0".repeat(253)}`, commodity: "USD" } }),
+      withCost({ total: { quantity: `1.${"0".repeat(254)}`, commodity: "USD" } }),
+      'The number of the cost of "Expenses:Shopping" would be 256 characters long',
+    ],
+    [
+      "a cost's number once its group marks are written",
+      withCost({ total: sgd(`1000.${"0".repeat(249)}`) }),
+      withCost({ total: sgd(`1000.${"0".repeat(250)}`) }),
+      'The number of the cost of "Expenses:Shopping" would be 256 characters long',
+    ],
+  ])("takes %s of 255 and refuses 256, writing nothing", async (_what, longest, longer, words) => {
+    const { orchestrator, text } = setup(opening);
+    const refused = await orchestrator.appendTransaction({ journals: focus, transaction: longer });
+    expect(codesOf(refused)).toEqual(["request/invalid"]);
+    expect(messagesOf(refused)[0]).toContain(words);
+    expect(await text()).toBe(opening);
+    const taken = await orchestrator.appendTransaction({
+      journals: focus,
+      transaction: {
+        ...longest,
+        postings: [longest.postings[0], { account: "Liabilities:Card" }],
+      },
+    });
+    expect(taken.diagnostics).toEqual([]);
+    expect(taken.ok).toBe(true);
   });
 });

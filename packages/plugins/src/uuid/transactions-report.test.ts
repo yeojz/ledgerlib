@@ -164,6 +164,9 @@ describe("transactions report", () => {
     ["two notes", `    ; first note\n    ; second note\n${plain}`, ["comments"]],
     ["a tag whose value holds a control character", `    ; item: a\u001bb\n${plain}`, ["tags"]],
     ["a tag whose key holds a control character", `    ; a\u001bb: kettle\n${plain}`, ["tags"]],
+    ["a tag whose value holds a DEL", `    ; item: a\u007fb\n${plain}`, ["tags"]],
+    ["a tag with a vertical tab before its value", `    ; item:\u000bkettle\n${plain}`, ["tags"]],
+    ["a tag with a form feed before its key", `    ; \fitem: kettle\n${plain}`, ["tags"]],
     ["a tag whose value holds a lone surrogate", `    ; item: a\ud800\n${plain}`, ["tags"]],
   ])("lists %s among what a replace loses", async (_name, body, lost) => {
     const [row] = await rows(`2024-01-05 Example\n${body}`);

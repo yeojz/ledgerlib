@@ -393,10 +393,18 @@ describe("a store's refusal", () => {
   });
 });
 
+/** The list with a hole before its item, as `[, item]` makes one. */
+function withGap([item]: readonly [unknown]): readonly unknown[] {
+  const gapped: unknown[] = [];
+  gapped[1] = item;
+  return gapped;
+}
+
 describe("a malformed request", () => {
   const named = [{ name: "main", address }];
   it.each([
     ["no request", undefined, []],
+    ["journals with a gap", { journals: withGap(focus), transaction: lunch }, []],
     ["journals that are not a list", { journals: "main.journal", transaction: lunch }, []],
     ["a journal with no name", { journals: [{ address }], transaction: lunch }, []],
     [
@@ -430,6 +438,7 @@ describe("a malformed request", () => {
     ["a depth that is not a number", { journals: focus, depth: "two" }],
     ["a flat that is not true or false", { journals: focus, flat: "yes" }],
     ["patterns that are not a list of text", { journals: focus, patterns: "Expenses" }],
+    ["patterns with a gap", { journals: focus, patterns: withGap(["Expenses"]) }],
   ])("answers request/invalid for a read with %s", async (_name, request) => {
     const { orchestrator } = setup({ [address]: journal });
     const response = await orchestrator.balance(request as never);
