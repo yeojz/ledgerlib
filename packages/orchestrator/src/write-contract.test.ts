@@ -163,6 +163,33 @@ describe("append_transaction with a client uuid", () => {
     expect(await textAt(address)).toBe(afterFirst);
   });
 
+  // Answering such a retry as done would hide that the journal and the request differ.
+  it.each([
+    ["a cost in total", ["    Expenses:Food  15.00 USD @@ 20.00 SGD"]],
+    ["a cost per unit", ["    Expenses:Food  15.00 USD @ 1.50 SGD"]],
+    ["a tag on the transaction", ["    ; item: kettle", "    Expenses:Food  15.00 USD"]],
+    ["a tag on a posting", ["    Expenses:Food  15.00 USD", "    ; item: kettle"]],
+  ])("refuses the uuid when the transaction it names also has %s", async (_name, lines) => {
+    const held = [
+      "2024-01-04 Example Cafe",
+      `    ; UUID: ${clientUuid}`,
+      ...lines,
+      "    Assets:Bank:Checking",
+      "",
+    ].join("\n");
+    const holding = `${journal}\n${held}`;
+    const { orchestrator, textAt } = setup({ [address]: holding });
+    const response = await orchestrator.appendTransaction({
+      journals: focus,
+      uuid: clientUuid,
+      transaction: lunch,
+    });
+    expect(requestIssuesOf(response.diagnostics).map(({ code }) => code)).toEqual([
+      "request/uuid-taken",
+    ]);
+    expect(await textAt(address)).toBe(holding);
+  });
+
   it("refuses a uuid another journal of the set holds", async () => {
     const other = `2024-01-02 Example Employer\n    ; UUID: ${clientUuid}\n    Assets:Bank:Checking  10 USD\n    Income:Salary\n`;
     const { orchestrator, textAt } = setup({ [address]: journal, "other.journal": other });
