@@ -8,6 +8,7 @@ import {
 } from "@ledgerlib/core";
 import type { AmountFields } from "../report-rows/amount-fields.js";
 import { tagsOfComment } from "../tags/tags.js";
+import { isWritableTag } from "../tags/writable-tag-text.js";
 import { isUuidTag } from "./uuid-comments.js";
 
 /** What a posting paid for its amount, by its kind: `unit` is written `@` and `total` is written `@@`. */
@@ -19,12 +20,9 @@ export type CostFields =
 export type TagFields = { readonly key: string; readonly value: string };
 
 /**
- * What a transaction holds that its row's fields cannot: a fixated cost, a lot annotation, a tag
- * with no value or a typed one, a `uuid` tag that is not its uuid, a `payee` tag, or more comments
- * without a tag than one note. A row whose list is empty is the whole transaction,
- * so sending its fields to replace_transaction changes nothing. Balance assertions, virtual
- * postings, auxiliary dates and posting statuses are refused by the core's reader, so no row
- * holds one.
+ * A kind of thing a transaction may hold that some set of fields cannot: a cost, a lot annotation,
+ * tags, or more comments than a note. Balance assertions, virtual postings, auxiliary dates and
+ * posting statuses are refused by the core's reader, so no row holds one.
  */
 export type BeyondField = "cost" | "lot" | "tags" | "comments";
 
@@ -50,6 +48,13 @@ export type IncludedFromFields = {
  * `address` is the address of the part the transaction is in, absent for a journal read from text with no address; `line` is its first line in that part;
  * `includedFrom` is the include chain that reached that part, nearest first, absent in the top part, as a diagnostic names them.
  * `tags` holds the transaction's own tags in the order written, without its uuid, and is absent when it has none.
+ *
+ * `beyondFields` lists what the transaction holds beyond the fields a write took in 0.1.1: the date, status, code, payee, one note,
+ * and each posting's account, amount and note. It lists a cost and a tag although the row gives them as fields, so a program that
+ * sends back only those first fields, and only when the list is empty, still loses nothing.
+ * `lostOnReplace` lists what a replace drops even when it is given every field of the row: a fixated cost, a lot annotation, a tag
+ * with no value or a typed one, a `uuid` tag that is not the transaction's uuid, a `payee` tag, a tag holding a control character or
+ * text that is not valid, or a second comment without a tag. When it is empty, sending every field back loses nothing.
  */
 export type TransactionRow = {
   readonly kind: "transaction";
@@ -65,6 +70,7 @@ export type TransactionRow = {
   readonly tags?: readonly TagFields[];
   readonly postings: readonly TransactionRowPosting[];
   readonly beyondFields: readonly BeyondField[];
+  readonly lostOnReplace: readonly BeyondField[];
 };
 
 const beyondOrder: readonly BeyondField[] = ["cost", "lot", "tags", "comments"];
@@ -116,28 +122,38 @@ export function isReservedTagKey(key: string): boolean {
   return isUuidTag({ key }) || key.toLowerCase() === "payee";
 }
 
+/** What a transaction holds beyond the fields of 0.1.1, and what of it no field gives. */
+type Beyond = { readonly fields: Set<BeyondField>; readonly lost: Set<BeyondField> };
+
+function listed(kinds: ReadonlySet<BeyondField>): readonly BeyondField[] {
+  return beyondOrder.filter((kind) => kinds.has(kind));
+}
+
 type CommentFields = { readonly note?: string; readonly tags?: readonly TagFields[] };
 
 /** The note and the tags a list of comments gives as fields, and what else they hold. */
-function commentFieldsOf(
-  comments: readonly CommentView[],
-  beyond: Set<BeyondField>,
-): CommentFields {
+function commentFieldsOf(comments: readonly CommentView[], beyond: Beyond): CommentFields {
   const notes: string[] = [];
   const tags: TagFields[] = [];
   for (const comment of comments) {
     const [tag] = tagsOfComment(comment);
     if (tag === undefined) {
       notes.push(comment.body);
-    } else if (tag.form === "value" && !isReservedTagKey(tag.key)) {
+      continue;
+    }
+    beyond.fields.add("tags");
+    if (tag.form === "value" && !isReservedTagKey(tag.key) && isWritableTag(tag)) {
       tags.push({ key: tag.key, value: tag.value });
     } else {
-      beyond.add("tags");
+      beyond.lost.add("tags");
     }
+  }
+  if (comments.length > 1) {
+    beyond.fields.add("comments");
   }
   const [note, ...otherNotes] = notes;
   if (otherNotes.length > 0) {
-    beyond.add("comments");
+    beyond.lost.add("comments");
   }
   return {
     ...(note === undefined ? {} : { note }),
@@ -145,22 +161,21 @@ function commentFieldsOf(
   };
 }
 
-function costOf(
-  cost: NonNullable<PostingView["cost"]>,
-  beyond: Set<BeyondField>,
-): CostFields | undefined {
+function costOf(cost: NonNullable<PostingView["cost"]>, beyond: Beyond): CostFields | undefined {
+  beyond.fields.add("cost");
   if (cost.fixated) {
-    beyond.add("cost");
+    beyond.lost.add("cost");
     return undefined;
   }
   const amount = exactAmountFieldsOf(cost.amount.value);
   return cost.kind === "unit" ? { unit: amount } : { total: amount };
 }
 
-function postingOf(posting: PostingView, beyond: Set<BeyondField>): TransactionRowPosting {
+function postingOf(posting: PostingView, beyond: Beyond): TransactionRowPosting {
   const cost = posting.cost === undefined ? undefined : costOf(posting.cost, beyond);
   if (posting.lot !== undefined) {
-    beyond.add("lot");
+    beyond.fields.add("lot");
+    beyond.lost.add("lot");
   }
   const amount = posting.amount?.value;
   return {
@@ -194,7 +209,7 @@ export function transactionRowOf({
   uuid: string | undefined;
   identity: CommentView | undefined;
 }): TransactionRow {
-  const beyond = new Set<BeyondField>();
+  const beyond: Beyond = { fields: new Set(), lost: new Set() };
   const comments = transaction.comments.filter((comment) => !isIdentity(comment, identity));
   const commentFields = commentFieldsOf(comments, beyond);
   const postings = transaction.postings.map((posting) => postingOf(posting, beyond));
@@ -209,7 +224,8 @@ export function transactionRowOf({
     payee: transaction.payee,
     ...commentFields,
     postings,
-    beyondFields: beyondOrder.filter((field) => beyond.has(field)),
+    beyondFields: listed(beyond.fields),
+    lostOnReplace: listed(beyond.lost),
   };
 }
 

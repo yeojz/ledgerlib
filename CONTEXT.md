@@ -489,7 +489,7 @@ A placement as the instruments report shows it: its account, its instrument's ki
 _Avoid_: Statement row (the plugins' `PlacementStatement` type is the instruments plugin service's figures for one placement, not a row), instrument row
 
 **Transaction row**:
-A transaction as the transactions report lists it and a write answers it: the fields a write takes, each amount exactly as written, with its uuid, its place and what it holds beyond those fields.
+A transaction as the transactions report lists it and a write answers it: the fields a write takes, each amount exactly as written, with its uuid, its place, what it holds beyond the fields a write took at first, and what a replace loses even when it is given every field.
 _Avoid_: Entry row, record
 
 **Transaction place**:

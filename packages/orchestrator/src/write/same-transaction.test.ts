@@ -38,6 +38,7 @@ const row: TransactionRow = {
     { account: "Assets:Bank:Checking" },
   ],
   beyondFields: [],
+  lostOnReplace: [],
 };
 
 const [food, bank] = row.postings;
@@ -67,7 +68,7 @@ describe("isSameTransaction", () => {
       { ...row, postings: [{ ...food!, amount: { commodity: "USD", quantity: "15.01" } }, bank!] },
     ],
     ["the number of postings", { ...row, postings: [food!, bank!, bank!] }],
-    ["what the fields cannot hold", { ...row, beyondFields: ["tags"] }],
+    ["what the fields cannot hold", { ...row, lostOnReplace: ["tags"] }],
   ])("is not the same when %s differs", (_name, other) => {
     expect(isSameTransaction({ fields, row: other })).toBe(false);
   });

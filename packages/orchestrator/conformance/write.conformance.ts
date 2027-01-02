@@ -441,6 +441,69 @@ describe.skipIf(detection.status === "absent")("what the write tools write, agai
     });
   });
 
+  // The longest tag a write takes is the longest ledger reads, and a byte more is refused by both.
+  it.each([
+    ["line feeds", "\n", 4083],
+    ["carriage returns and line feeds", "\r\n", 4082],
+  ])("takes the longest line ledger reads in a journal with %s", async (_name, ending, longest) => {
+    const start = fixture("costs-and-tags-starting.journal").replaceAll(/\r?\n/g, ending);
+    const store = createMemoryStore({ [costsPath]: start });
+    const orchestrator = createOrchestrator({
+      store,
+      config: builtinConfig,
+      now: () => new Date("2027-01-01T00:00:00Z"),
+      newUuid: sequenceOfUuids(),
+    });
+    const value = `é${"a".repeat(longest - 2)}`;
+    const append = (item: string) =>
+      orchestrator.appendTransaction({
+        ...focus(costsPath),
+        transaction: shopping([{ key: "item", value: item }]),
+      });
+    expect((await append(`${value}a`)).ok).toBe(false);
+    expect(await textOf(store, costsPath)).toBe(start);
+    await expectOk(append(value));
+    const after = await textOf(store, costsPath);
+    withTemporaryJournals(
+      { "longest.journal": after, "longer.journal": after.replace(value, `${value}a`) },
+      (paths) => {
+        const tag = ["reg", "Shopping", "--format", '%(tag("item"))\n'];
+        expect(runCommand("ledger", ["-f", paths["longest.journal"] ?? "", ...tag])).toBe(
+          `${value}\n`,
+        );
+        expect(() => runCommand("ledger", ["-f", paths["longer.journal"] ?? "", ...tag])).toThrow(
+          "Line exceeds 4096 characters",
+        );
+      },
+    );
+  });
+
+  it.each(["\u00a0", "\u2003kettle\u00a0", "\u0085", "\u2028"])(
+    "gives ledger the tag value %j, which only ASCII whitespace could leave empty",
+    async (value) => {
+      const store = createMemoryStore({ [costsPath]: fixture("costs-and-tags-starting.journal") });
+      const orchestrator = createOrchestrator({
+        store,
+        config: builtinConfig,
+        now: () => new Date("2027-01-01T00:00:00Z"),
+        newUuid: sequenceOfUuids(),
+      });
+      await expectOk(
+        orchestrator.appendTransaction({
+          ...focus(costsPath),
+          transaction: shopping([{ key: "item", value }]),
+        }),
+      );
+      const after = await textOf(store, costsPath);
+      withTemporaryJournals({ "spaces.journal": after }, (paths) => {
+        const tag = ["reg", "Shopping", "--format", '<%(tag("item"))>\n'];
+        expect(runCommand("ledger", ["-f", paths["spaces.journal"] ?? "", ...tag])).toBe(
+          `<${value}>\n`,
+        );
+      });
+    },
+  );
+
   // Why a write refuses a payee tag: ledger would show another payee than the field gives.
   it("shows ledger reading a payee tag in place of the payee", () => {
     const tagged = written["costs-and-tags"].replace("; order: refund", "; payee: Example Cafe");

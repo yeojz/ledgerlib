@@ -374,8 +374,11 @@
 @ledgerlib/plugins/internal	createAccountMatcher	function
 @ledgerlib/plugins/internal	createPayeeMatcher	function
 @ledgerlib/plugins/internal	defaultFormatStyle	const
+@ledgerlib/plugins/internal	hasControlCharacter	function
+@ledgerlib/plugins/internal	isBlankTagText	function
 @ledgerlib/plugins/internal	isJournalName	function
 @ledgerlib/plugins/internal	isReservedTagKey	function
+@ledgerlib/plugins/internal	isTagKey	function
 @ledgerlib/plugins/internal	isUuidTag	function
 @ledgerlib/plugins/internal	joinPatternWords	function
 @ledgerlib/plugins/internal	lineEndingOf	function

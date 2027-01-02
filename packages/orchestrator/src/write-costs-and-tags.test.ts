@@ -11,6 +11,7 @@ import type {
   Orchestrator,
   PostingFields,
   Response,
+  TagFields,
   TransactionFields,
 } from "./types.js";
 
@@ -109,7 +110,7 @@ describe("append_transaction with costs and tags", () => {
     expect(response.output).toBe(written);
     expect(await text()).toBe(`${opening}\n${written}\n`);
     expect(response.rows).toEqual([
-      expect.objectContaining({ tags: order.tags, postings: [shopping, card], beyondFields: [] }),
+      expect.objectContaining({ tags: order.tags, postings: [shopping, card], lostOnReplace: [] }),
     ]);
   });
 
@@ -146,7 +147,7 @@ describe("append_transaction with costs and tags", () => {
         .replace("Example Shop", "Example Shop  ; gift")
         .replace("@@ SGD 18.90", "@@ SGD 18.90  ; boxed"),
     );
-    expect(response.rows).toEqual([expect.objectContaining({ note: "gift", beyondFields: [] })]);
+    expect(response.rows).toEqual([expect.objectContaining({ note: "gift", lostOnReplace: [] })]);
   });
 
   // A no-break space, a colon inside and a date in brackets all stay part of the tag, as ledger reads them.
@@ -156,6 +157,9 @@ describe("append_transaction with costs and tags", () => {
     ["K", ":a:b:"],
     ["due", "[2026-01-05]"],
     ["size", '"20 cm"; blue'],
+    ["item", "\u00a0"],
+    ["item", "\u00a0kettle\u2003"],
+    ["\u00a0", "kettle"],
   ])("writes the tag %j with the value %j, and its row gives it back", async (key, value) => {
     const { orchestrator, text } = setup(opening);
     const tags = [{ key, value }];
@@ -164,7 +168,7 @@ describe("append_transaction with costs and tags", () => {
       transaction: { ...order, tags },
     });
     expect(response.diagnostics).toEqual([]);
-    expect(response.rows).toEqual([expect.objectContaining({ tags, beyondFields: [] })]);
+    expect(response.rows).toEqual([expect.objectContaining({ tags, lostOnReplace: [] })]);
     expect(await text()).toContain(`    ; ${key}: ${value}\n`);
   });
 
@@ -266,6 +270,56 @@ async function read(orchestrator: Orchestrator): Promise<TransactionFields> {
   return fieldsOf((rows as readonly TransactionRow[]).find((row) => row.uuid === uuid)!);
 }
 
+/** The fields a write took in 0.1.1, as a program written for it takes them from a row. */
+function firstFieldsOf(row: TransactionRow): TransactionFields {
+  const { tags: _tags, ...fields } = fieldsOf(row);
+  const [first, second, ...rest] = fields.postings.map(({ account, amount, note }) => ({
+    account,
+    ...(amount === undefined ? {} : { amount }),
+    ...(note === undefined ? {} : { note }),
+  }));
+  return { ...fields, postings: [first!, second!, ...rest] };
+}
+
+/** An entry the uuid names, with these lines above its last posting. */
+function entry(...lines: readonly string[]): string {
+  return [
+    "2026-12-30 Example Shop",
+    "    ; UUID: order-1",
+    ...lines,
+    "    Liabilities:Card  SGD -18.90",
+  ].join("\n");
+}
+
+describe("a program that replaces a transaction only when its row has nothing beyondFields", () => {
+  it.each([
+    ["a cost in total", entry("    Expenses:Shopping  100.00 CNY @@ SGD 18.90")],
+    ["a cost per unit", entry("    Expenses:Shopping  100.00 CNY @ SGD 0.189")],
+    ["a tag", entry("    ; item: kettle", "    Expenses:Shopping  SGD 18.90")],
+    ["a tag on a posting", entry("    Expenses:Shopping  SGD 18.90", "    ; item: kettle")],
+  ])("is told about %s it does not send back", async (_name, text) => {
+    const { orchestrator } = setup(`${opening}\n${text}\n`);
+    const { rows } = await orchestrator.transactions({ journals: focus });
+    const row = (rows as readonly TransactionRow[]).find((each) => each.uuid === uuid)!;
+    expect(row.beyondFields).not.toEqual([]);
+    expect(row.lostOnReplace).toEqual([]);
+  });
+
+  it("loses nothing when beyondFields is empty", async () => {
+    const plain = entry("    Expenses:Shopping  SGD 18.90  ; boxed");
+    const { orchestrator, text } = setup(`${opening}\n${plain}\n`);
+    const { rows } = await orchestrator.transactions({ journals: focus });
+    const row = (rows as readonly TransactionRow[]).find((each) => each.uuid === uuid)!;
+    expect(row.beyondFields).toEqual([]);
+    await orchestrator.replaceTransaction({
+      journals: focus,
+      uuid,
+      transaction: { ...firstFieldsOf(row), payee: "Example Store" },
+    });
+    expect(await text()).toBe(`${opening}\n${plain.replace("Example Shop", "Example Store")}\n`);
+  });
+});
+
 describe("replace_transaction with costs and tags", () => {
   const interleaved = `${opening}\n${written.replace(
     "    ; item: mug",
@@ -295,6 +349,25 @@ describe("replace_transaction with costs and tags", () => {
     expect(await text()).toBe(interleaved.replace("Example Shop", "Example Store"));
   });
 
+  // Every tag a row gives as a field is one a write takes, so sending the row back is never refused for a tag.
+  it.each(["\u00a0", "\u00a0kettle\u00a0", "\u2003", "\ufeff", "\u0085", "\u2028", "a\tb"])(
+    "writes back the tag value %j as it was read",
+    async (value) => {
+      const held = interleaved
+        .replace("; item: kettle", `; item: ${value}`)
+        .replace("; colour: blue", `; colour: ${value}`);
+      const { orchestrator, text } = setup(held);
+      const fields = await read(orchestrator);
+      const response = await orchestrator.replaceTransaction({
+        journals: focus,
+        uuid,
+        transaction: { ...fields, payee: "Example Store" },
+      });
+      expect(response.diagnostics).toEqual([]);
+      expect(await text()).toBe(held.replace("Example Shop", "Example Store"));
+    },
+  );
+
   it("removes a cost and tags the fields leave out", async () => {
     const { orchestrator } = setup(interleaved);
     const response = await orchestrator.replaceTransaction({
@@ -311,6 +384,15 @@ describe("replace_transaction with costs and tags", () => {
     );
   });
 });
+
+/** The list with a hole before its items, as `[, item]` makes one. */
+function withGap<Item>(items: readonly Item[]): readonly Item[] {
+  const gapped: Item[] = [];
+  for (const [position, item] of items.entries()) {
+    gapped[position + 1] = item;
+  }
+  return gapped;
+}
 
 describe("costs and tags that cannot be written", () => {
   const withTags = (...tags: readonly { key: string; value: string }[]): TransactionFields => ({
@@ -364,6 +446,11 @@ describe("costs and tags that cannot be written", () => {
     ],
     ["a tag key ending in a colon", withTags({ key: "item:", value: "x" }), 'The key "item:"'],
     ["a tag key opening with a colon", withTags({ key: ":item", value: "x" }), 'The key ":item"'],
+    [
+      "a tag value of ASCII whitespace alone",
+      withTags({ key: "item", value: "\t \u000b\f" }),
+      "The value of tag 1 is empty",
+    ],
     ["an empty tag value", withTags({ key: "item", value: " " }), "The value of tag 1 is empty"],
     [
       "a tag value with a line break",
@@ -403,6 +490,13 @@ describe("costs and tags that cannot be written", () => {
     ["a tag that is not an object", { ...order, tags: ["item: mug"] }],
     ["a tag value that is not text", { ...order, tags: [{ key: "item", value: 7 }] }],
     ["posting tags that are not a list", { ...order, postings: [{ ...shopping, tags: 7 }, card] }],
+    ["tags with a gap", { ...order, tags: withGap(order.tags!) }],
+    ["tags that are only a gap", { ...order, tags: withGap([undefined]).slice(0, 1) }],
+    [
+      "posting tags with a gap",
+      { ...order, postings: [{ ...shopping, tags: withGap(shopping.tags!) }, card] },
+    ],
+    ["postings with a gap", { ...order, postings: withGap(order.postings) }],
   ])("answers request/invalid for %s, not a TypeError", async (_name, transaction) => {
     const { orchestrator, text } = setup(opening);
     const response = await orchestrator.appendTransaction({
@@ -411,6 +505,69 @@ describe("costs and tags that cannot be written", () => {
     });
     expect(codesOf(response)).toEqual(["request/invalid"]);
     expect(messagesOf(response)[0]).toContain("tags");
+    expect(await text()).toBe(opening);
+  });
+});
+
+/** A tag whose value is so many bytes long, most of them in characters of two. */
+function tagOf(bytes: number): readonly [TagFields] {
+  return [{ key: "item", value: "é".repeat(Math.floor(bytes / 2)) + "a".repeat(bytes % 2) }];
+}
+
+// ledger refuses a whole journal over one line longer than 4,096 bytes with its line ending.
+describe("a write whose line would be longer than ledger reads", () => {
+  // "    ; item: " is 12 bytes, and the line ending is one more, or two.
+  const longestTag = 4096 - 12;
+
+  describe.each([
+    ["line feeds", "\n", longestTag - 1],
+    ["carriage returns and line feeds", "\r\n", longestTag - 2],
+  ])("in a journal with %s", (_name, ending, longest) => {
+    const journal = `${opening}\n${written}\n`.replaceAll("\n", ending);
+
+    it("writes the longest tag ledger reads", async () => {
+      const { orchestrator, text } = setup(journal);
+      const response = await orchestrator.appendTransaction({
+        journals: focus,
+        transaction: { ...order, tags: tagOf(longest) },
+      });
+      expect(response.diagnostics).toEqual([]);
+      expect(await text()).toContain(`; item: ${tagOf(longest)[0].value}${ending}`);
+    });
+
+    it.each<[string, TransactionFields]>([
+      ["a tag", { ...order, tags: tagOf(longest + 1) }],
+      [
+        "a tag on a posting",
+        { ...order, postings: [{ ...shopping, tags: tagOf(longest + 1) }, card] },
+      ],
+      ["a cost", withCost({ total: sgd(`18.90${"0".repeat(4096)}`) })],
+      ["a note", { ...order, note: "a".repeat(4096) }],
+      ["a payee", { ...order, payee: "a".repeat(4096) }],
+    ])(
+      "refuses %s one line too long, appended or replaced, and writes nothing",
+      async (_what, transaction) => {
+        const { orchestrator, text } = setup(journal);
+        for (const response of [
+          await orchestrator.appendTransaction({ journals: focus, transaction }),
+          await orchestrator.replaceTransaction({ journals: focus, uuid, transaction }),
+        ]) {
+          expect(response.ok).toBe(false);
+          expect(codesOf(response)).toEqual(["request/invalid"]);
+          expect(messagesOf(response)[0]).toContain("ledger refuses a journal with a line longer");
+          expect(await text()).toBe(journal);
+        }
+      },
+    );
+  });
+
+  it("refuses a declaration one line too long, and writes nothing", async () => {
+    const { orchestrator, text } = setup(opening);
+    const response = await orchestrator.declareAccount({
+      journals: focus,
+      account: `Assets:${"a".repeat(4096)}`,
+    });
+    expect(codesOf(response)).toEqual(["request/invalid"]);
     expect(await text()).toBe(opening);
   });
 });

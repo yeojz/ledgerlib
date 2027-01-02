@@ -86,7 +86,7 @@ export function isSameTransaction({
   const date = parseCalendarDate(fields.date);
   const rowDate = parseCalendarDate(row.date);
   return (
-    row.beyondFields.length === 0 &&
+    row.lostOnReplace.length === 0 &&
     date !== undefined &&
     rowDate !== undefined &&
     date.year === rowDate.year &&

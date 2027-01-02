@@ -735,6 +735,13 @@ describe("write tools", () => {
     expect(JSON.stringify(reply)).toContain("Give the cost as one of unit or total");
   });
 
+  it("tells an agent which list says what a replace loses", async () => {
+    for (const name of ["transactions", "replace_transaction"]) {
+      const tool = await listedTool(name);
+      expect(tool?.description).toContain("lostOnReplace");
+    }
+  });
+
   it("says that a replace keeps only the costs and tags it is given", async () => {
     const replace = await listedTool("replace_transaction");
     expect(replace?.description).toContain("A cost or tag left out is removed");

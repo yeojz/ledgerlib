@@ -32,7 +32,7 @@ It prints:
 - `tags` is a list of objects, each with a `key` and a `value`. A transaction's tags are written below its uuid line and a posting's below the posting, one to a line, in the order given. A key may repeat, and ledger reads the last value of a key that does.
 - A key is one word with no colon at either end. `uuid` and `payee`, in any casing, are refused, because ledger acts on them. Give a transaction's uuid as the request's `uuid` and its payee as `payee`; a posting cannot be given one of its own.
 - An append sent again with the same `uuid` is already there only when its costs and tags are the same too, the tags in the same order.
-- `replaceTransaction` writes the fields it is given, so a cost or a tag left out is removed. The rows of `transactions` give both as a write takes them: change a field of a row and send the rest back.
+- `replaceTransaction` writes the fields it is given, so a cost or a tag left out is removed. The rows of `transactions` give both as a write takes them: change a field of a row and send the rest back. Check first that the row's `lostOnReplace` is empty: it lists what no field holds, such as a lot annotation or a tag with no value. `beyondFields` lists costs and tags as well, so a program that sends neither back checks that it is empty instead.
 
 ## Troubleshooting
 
@@ -40,4 +40,5 @@ It prints:
 - `journal/has-errors`: the journal as it would be written has an error, so nothing was written. The answer's line issues, before that request issue in `diagnostics`, are those of the journal as it would have been, or of the journal as it is when the new entry's amounts would not read back in a journal that already has an error.
 - `request/unknown-uuid`: `replaceTransaction` names a uuid no transaction of the journal has.
 - `request/part-required`: `assignUuids` found transactions without a uuid in more than one part of the journal. Name one with `part`.
+- `request/invalid`: a field cannot be written as given, or would make a line longer than the 4,096 bytes ledger reads, line ending included. Nothing was written, and the message names the field or the line.
 - The MCP server's [writing tools](../commands/mcp-server/writing.md#troubleshooting) give the other refusals a write can answer.

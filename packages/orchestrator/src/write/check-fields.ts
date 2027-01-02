@@ -1,5 +1,10 @@
 import { parse, parseCalendarDate } from "@ledgerlib/core";
-import { isReservedTagKey } from "@ledgerlib/plugins/internal";
+import {
+  hasControlCharacter,
+  isBlankTagText,
+  isReservedTagKey,
+  isTagKey,
+} from "@ledgerlib/plugins/internal";
 import { failed, succeeded, type Outcome } from "../outcome.js";
 import type { AmountFields, PostingFields, TagFields, TransactionFields } from "../types.js";
 
@@ -7,26 +12,14 @@ type Check = Outcome<undefined, string>;
 
 const plainDecimal = /^-?\d+(\.\d+)?$/;
 const lineBreak = /[\r\n]/;
-const tab = 0x09;
-
-// Tab is left to the read-back, which refuses it where ledger reads it as a separator; line breaks have their own message.
-function hasControlCharacter(value: string): boolean {
-  for (const character of value) {
-    const code = character.codePointAt(0) ?? 0;
-    if ((code < 0x20 && code !== tab) || code === 0x7f) {
-      return true;
-    }
-  }
-  return false;
-}
 // ledger reads [2024-03-01] in a note as a posting date and [=2024-05-01] as an effective date.
 const dateInNote = /\[[\d=]/;
 
-/** A field that names or describes something: given, not blank, and on one line. */
-export function checkOneLineField({ field, value }: { field: string; value: string }): Check {
-  if (value.trim() === "") {
-    return failed(`The ${field} is empty. Give the ${field} as text.`);
-  }
+function emptyField(field: string): Check {
+  return failed(`The ${field} is empty. Give the ${field} as text.`);
+}
+
+function checkOneLine({ field, value }: { field: string; value: string }): Check {
   if (lineBreak.test(value)) {
     return failed(`The ${field} has a line break. Write the ${field} on one line.`);
   }
@@ -43,6 +36,15 @@ export function checkOneLineField({ field, value }: { field: string; value: stri
     );
   }
   return succeeded(undefined);
+}
+
+/** A field that names or describes something: given, not blank, and on one line. */
+export function checkOneLineField({ field, value }: { field: string; value: string }): Check {
+  return value.trim() === "" ? emptyField(field) : checkOneLine({ field, value });
+}
+
+function checkTagText({ field, value }: { field: string; value: string }): Check {
+  return isBlankTagText(value) ? emptyField(field) : checkOneLine({ field, value });
 }
 
 function checkOptionalOneLineField({
@@ -130,10 +132,6 @@ function checkCost({
     : succeeded(undefined);
 }
 
-// ledger ends a key at the first colon before a space, so a key with either in the wrong place is read as a note or as another form of tag.
-// Only ASCII whitespace counts: a no-break space is part of a key, in ledger and in the journal's rows alike.
-const tagKey = /^[^ \t:](?:[^ \t]*[^ \t:])?$/;
-
 // On a posting, ledger reads either key for that posting alone, which no field of a write can say.
 function reservedKeyMessage({
   key,
@@ -164,13 +162,13 @@ function checkTag({
 }): Check {
   const label = `tag ${position + 1}${owner === undefined ? "" : ` of ${owner}`}`;
   const lines = firstRefusal([
-    checkOneLineField({ field: `key of ${label}`, value: key }),
-    checkOneLineField({ field: `value of ${label}`, value }),
+    checkTagText({ field: `key of ${label}`, value: key }),
+    checkTagText({ field: `value of ${label}`, value }),
   ]);
   if (!lines.ok) {
     return lines;
   }
-  if (!tagKey.test(key)) {
+  if (!isTagKey(key)) {
     return failed(
       `The key "${key}" of ${label} has a space in it, or a colon at one end, so ledger would not read it as the key. Write it as one word, for example item.`,
     );

@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+import { checkLineLengths } from "./check-line-lengths.js";
+
+/** An insertion at the end of a part's text, as an append makes one. */
+function appended(before: string, inserted: string): Parameters<typeof checkLineLengths>[0] {
+  return {
+    text: `${before}${inserted}`,
+    edit: { start: before.length, end: before.length, inserted },
+  };
+}
+
+describe("checkLineLengths", () => {
+  it.each([
+    ["with a line feed", "\n", 4095],
+    ["with a carriage return, which counts", "\r\n", 4094],
+  ])("takes a line of 4,096 bytes %s and refuses one more", (_name, ending, longest) => {
+    expect(checkLineLengths(appended("", `${"a".repeat(longest)}${ending}`)).ok).toBe(true);
+    const refused = checkLineLengths(appended("", `${"a".repeat(longest + 1)}${ending}`));
+    expect(refused).toMatchObject({
+      ok: false,
+      failure: expect.stringContaining("would be 4097 bytes long"),
+    });
+  });
+
+  it.each([
+    ["é", 2],
+    ["茶", 3],
+    ["🫖", 4],
+  ])("counts %s as its %i bytes", (character, bytes) => {
+    const most = Math.floor(4095 / bytes);
+    expect(checkLineLengths(appended("", `${character.repeat(most)}\n`)).ok).toBe(true);
+    expect(checkLineLengths(appended("", `${character.repeat(most + 1)}\n`)).ok).toBe(false);
+  });
+
+  it("names the line by how it starts, without its indent", () => {
+    const refused = checkLineLengths(appended("", `short\n    ; item: ${"é".repeat(3000)}\n`));
+    expect(refused).toEqual({
+      ok: false,
+      failure: `The line that starts "; item: ${"é".repeat(32)}" would be 6013 bytes long with its line ending, and ledger refuses a journal with a line longer than 4096. Shorten what the line holds.`,
+    });
+  });
+
+  it("counts what the text already holds on the edit's first and last line", () => {
+    const text = `${"a".repeat(2000)}${"b".repeat(1000)}${"c".repeat(1096)}\nend\n`;
+    const edit = { start: 2000, end: 2000, inserted: "b".repeat(1000) };
+    expect(checkLineLengths({ text, edit }).ok).toBe(false);
+    expect(checkLineLengths({ text: text.replace("c", ""), edit }).ok).toBe(true);
+  });
+
+  it("refuses a carriage return that makes the line above too long", () => {
+    expect(checkLineLengths(appended("a".repeat(4095), "\r\nnew\r\n")).ok).toBe(false);
+    expect(checkLineLengths(appended("a".repeat(4095), "\nnew\n")).ok).toBe(true);
+  });
+
+  it("leaves a line that was already too long, above or below the edit, to the journal", () => {
+    const long = "a".repeat(5000);
+    expect(checkLineLengths(appended(long, "\n\nnew\n")).ok).toBe(true);
+    expect(
+      checkLineLengths({ text: `new\n${long}\n`, edit: { start: 0, end: 0, inserted: "new\n" } })
+        .ok,
+    ).toBe(true);
+  });
+});

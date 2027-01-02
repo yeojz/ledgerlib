@@ -51,6 +51,7 @@ describe("transactions report", () => {
           { account: "Assets:Bank:Checking" },
         ],
         beyondFields: [],
+        lostOnReplace: [],
       },
       {
         kind: "transaction",
@@ -70,6 +71,7 @@ describe("transactions report", () => {
           { account: "Assets:Bank:Checking", amount: { commodity: "$", quantity: "-5.00" } },
         ],
         beyondFields: [],
+        lostOnReplace: [],
       },
     ]);
   });
@@ -96,6 +98,7 @@ describe("transactions report", () => {
     const [row] = await rows(several);
     expect(row?.uuid).toBe(second);
     expect(row?.beyondFields).toEqual(["tags"]);
+    expect(row?.lostOnReplace).toEqual(["tags"]);
   });
 
   it("gives a cost by its kind, and tags with values in the order written", async () => {
@@ -127,7 +130,8 @@ describe("transactions report", () => {
         { account: "Assets:Broker", cost: { total: { commodity: "USD", quantity: "11.00" } } },
         { account: "Assets:Bank:Checking" },
       ],
-      beyondFields: [],
+      beyondFields: ["cost", "tags", "comments"],
+      lostOnReplace: [],
     });
     expect(row?.postings[2]).toEqual({ account: "Assets:Bank:Checking" });
   });
@@ -158,12 +162,40 @@ describe("transactions report", () => {
       ["tags"],
     ],
     ["two notes", `    ; first note\n    ; second note\n${plain}`, ["comments"]],
-  ])("lists %s among what the fields cannot hold", async (_name, body, beyond) => {
+    ["a tag whose value holds a control character", `    ; item: a\u001bb\n${plain}`, ["tags"]],
+    ["a tag whose key holds a control character", `    ; a\u001bb: kettle\n${plain}`, ["tags"]],
+    ["a tag whose value holds a lone surrogate", `    ; item: a\ud800\n${plain}`, ["tags"]],
+  ])("lists %s among what a replace loses", async (_name, body, lost) => {
     const [row] = await rows(`2024-01-05 Example\n${body}`);
-    expect(row?.beyondFields).toEqual(beyond);
+    expect(row?.beyondFields).toEqual(lost);
+    expect(row?.lostOnReplace).toEqual(lost);
     expect(row).not.toHaveProperty("tags");
     expect(row?.postings[0]).not.toHaveProperty("cost");
   });
+
+  // A program written for the fields a write took in 0.1.1 replaces a transaction only when beyondFields is empty.
+  it.each([
+    ["a cost", "    Assets:Broker  10 ACME @ 2.00 USD\n    Assets:Bank:Checking\n", ["cost"]],
+    ["a tag", `    ; item: kettle\n${plain}`, ["tags"]],
+    ["a tag on a posting", `${plain}    ; item: kettle\n`, ["tags"]],
+    ["a note and a tag", `    ; first buy\n    ; item: kettle\n${plain}`, ["tags", "comments"]],
+  ])(
+    "lists %s as beyond the first fields, though a replace given every field keeps it",
+    async (_name, body, beyond) => {
+      const [row] = await rows(`2024-01-05 Example\n${body}`);
+      expect(row?.beyondFields).toEqual(beyond);
+      expect(row?.lostOnReplace).toEqual([]);
+    },
+  );
+
+  it.each(["\u00a0", "\u00a0kettle\u00a0", "\u2003", "\ufeff", "\u0085", "\u2028"])(
+    "gives the tag value %j as a field, since ledger trims only ASCII whitespace",
+    async (value) => {
+      const [row] = await rows(`2024-01-05 Example\n    ; item: ${value}\n${plain}`);
+      expect(row?.tags).toEqual([{ key: "item", value }]);
+      expect(row?.lostOnReplace).toEqual([]);
+    },
+  );
 
   it("refuses an argument", async () => {
     await expect(report("", ["Expenses"])).rejects.toThrow(ReportArgsError);

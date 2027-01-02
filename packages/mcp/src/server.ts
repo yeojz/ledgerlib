@@ -783,7 +783,7 @@ export function createMcpServer(
   server.registerTool(
     "transactions",
     {
-      description: `List the focus journal's transactions as rows of kind "transaction", each with its uuid (null when it has none), its line, its part's address and include chain in a journal with parts, and the fields a write takes: date, status, code, payee, note, tags and postings, each amount and cost exactly as written. beyondFields lists what a transaction holds that the fields cannot, such as a lot annotation or a tag with no value, which replace_transaction would discard. The output lists them as text, one line each. Use it to find the uuid replace_transaction takes, and to find where a transaction is from the uuid a lots, instruments or register row names; run assign_uuids first if transactions have no uuid. ${pageWording}`,
+      description: `List the focus journal's transactions as rows of kind "transaction", each with its uuid (null when it has none), its line, its part's address and include chain in a journal with parts, and the fields a write takes: date, status, code, payee, note, tags and postings, each amount and cost exactly as written. lostOnReplace lists what a transaction holds that the fields cannot, such as a lot annotation or a tag with no value, which replace_transaction would discard even when it is given every field. beyondFields lists that and any cost or tag, which replace_transaction discards when it is not given them. The output lists the transactions as text, one line each, with beyondFields after also. Use it to find the uuid replace_transaction takes, and to find where a transaction is from the uuid a lots, instruments or register row names; run assign_uuids first if transactions have no uuid. ${pageWording}`,
       inputSchema: z.strictObject({ ...journalsInput, ...pageInput }),
       outputSchema: responseSchema,
       annotations: readAnnotations,
@@ -895,7 +895,7 @@ export function createMcpServer(
   server.registerTool(
     "replace_transaction",
     {
-      description: `Replace the one transaction of the focus journal that has the given uuid, keeping that uuid; in a journal with parts it writes the part that holds it. The fields it already has, already laid out as this server writes them, write nothing. Send every field the transaction should keep, as the transactions tool gives them. A cost or tag left out is removed. ${writeHelp} Find the uuid with the transactions tool, whose rows list what a transaction holds beyond its fields, which a replace discards; run assign_uuids first if the transaction has none.`,
+      description: `Replace the one transaction of the focus journal that has the given uuid, keeping that uuid; in a journal with parts it writes the part that holds it. The fields it already has, already laid out as this server writes them, write nothing. Send every field the transaction should keep, as the transactions tool gives them. A cost or tag left out is removed. ${writeHelp} Find the uuid with the transactions tool, whose rows list in lostOnReplace what a replace discards even when it is given every field; run assign_uuids first if the transaction has none.`,
       inputSchema: z.strictObject({
         ...journalsInput,
         uuid: z.string().describe("The uuid of the transaction to replace."),

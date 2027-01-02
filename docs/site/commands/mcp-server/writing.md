@@ -17,7 +17,7 @@ Every answer lists the journals the request names, each with a `version` once it
 
 - `append_transaction` takes an optional `uuid`, any one line of text without a space at either end, such as a receipt number. It may not hold a control character other than a tab, a line or paragraph separator, or a broken character. The transaction is written under it, and the same transaction sent again with the same uuid writes nothing and answers `changed: false`. A different transaction under a uuid the journals already hold is refused. Without a `uuid`, the server makes a random one.
 - Declaring an account or commodity that the journal already declares on a line of its own writes nothing. One the journal declares with more, such as a comment or a `note` line under it, is refused, so the server never guesses whether that should stay.
-- `replace_transaction` with the fields the transaction already has, when it is already laid out as the server writes it, and `assign_uuids` when every transaction has a uuid, write nothing. A replace that changes only how the transaction is laid out, such as `15 USD` to `15.00 USD` or a wider gap before an amount, is a change and is written. It writes only the fields it is given, so a cost or a tag left out is removed: send back every field the transaction should keep, as `transactions` lists them. A replace cannot write an amount with fewer decimals than its commodity's style: `15.000 USD` sent back as `15.00 USD` writes nothing, answers `changed` false and keeps `15.000 USD`.
+- `replace_transaction` with the fields the transaction already has, when it is already laid out as the server writes it, and `assign_uuids` when every transaction has a uuid, write nothing. A replace that changes only how the transaction is laid out, such as `15 USD` to `15.00 USD` or a wider gap before an amount, is a change and is written. It writes only the fields it is given, so a cost or a tag left out is removed: send back every field the transaction should keep, as `transactions` lists them, and check that the row's `lostOnReplace` is empty. A program that sends back no `cost` or `tags` checks `beyondFields` instead, which lists those too. A replace cannot write an amount with fewer decimals than its commodity's style: `15.000 USD` sent back as `15.00 USD` writes nothing, answers `changed` false and keeps `15.000 USD`.
 
 Give `expectedVersion`, a version from an earlier answer's `journals`, to have the write refused as `journal/moved` if the journal changed since you read it. Without it, when something else saves the journal between the server reading and writing it, the server reads the journal again and makes the change once more. A write already in the journal answers `changed: false` whatever version it expected, so sending again after a lost answer is safe. When a journal of the set has an error, even a write already in the journal answers `journal/has-errors`, with no `written`: read the journal to see whether it is there.
 
@@ -166,7 +166,8 @@ server -> client
             "account": "Assets:Bank:Checking"
           }
         ],
-        "beyondFields": []
+        "beyondFields": [],
+        "lostOnReplace": []
       }
     ],
     "diagnostics": [],
@@ -241,7 +242,8 @@ server -> client
             "account": "Assets:Bank:Checking"
           }
         ],
-        "beyondFields": []
+        "beyondFields": [],
+        "lostOnReplace": []
       }
     ],
     "diagnostics": [],
@@ -399,7 +401,8 @@ server -> client
             "account": "Equity:Opening"
           }
         ],
-        "beyondFields": []
+        "beyondFields": [],
+        "lostOnReplace": []
       },
       {
         "kind": "transaction",
@@ -420,7 +423,8 @@ server -> client
             "account": "Income:Salary"
           }
         ],
-        "beyondFields": []
+        "beyondFields": [],
+        "lostOnReplace": []
       },
       {
         "kind": "transaction",
@@ -442,7 +446,8 @@ server -> client
             "account": "Assets:Bank:Checking"
           }
         ],
-        "beyondFields": []
+        "beyondFields": [],
+        "lostOnReplace": []
       }
     ],
     "diagnostics": [],
@@ -537,15 +542,16 @@ A request issue that stops a write comes in the answer's `diagnostics` with `on:
 
 ### Text ledger would read differently
 
-| Message                                                                                                                                   | What to do                                                                                                                                                                                                        |
-| ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `The <field> would not read back as given once written as ledger text. ...`                                                               | The field holds something ledger would read differently, such as a note written `name: value`, which ledger takes as a tag, or two spaces inside an account name. Give a tag in `tags`, and reword anything else. |
-| `The <field> has a [ followed by a digit or =, which ledger reads as a date inside the note. ...`                                         | ledger reads `[2026-03-01]` in a note as the date of the posting. Write the date another way, such as `paid 2026-03-01`.                                                                                          |
-| `The cost of posting <n> is negative. ...`, `... is in <commodity>, the commodity of its amount. ...`, `... has no amount beside it. ...` | A cost is a price in another commodity for the amount beside it. For a refund, make the amount negative and leave the cost positive.                                                                              |
-| `The key "<key>" of tag <n> has a space in it, or a colon at one end, ...`                                                                | ledger would read the line as a plain note, or as another form of tag. Write the key as one word.                                                                                                                 |
-| `The key "<key>" of tag <n> is one ledger reads ...`                                                                                      | ledger takes a `uuid` or `payee` tag as more than text. Give the uuid as the `uuid` of `append_transaction` and the payee as the transaction's `payee`; on a posting, use another key.                            |
-| `The <field> has a control character, such as NUL, which ledger reads differently. Remove it.`                                            | The field holds an invisible character, often pasted with the text. ledger would stop reading the line at it, so retype the field.                                                                                |
-| `The <field> holds a character that is not valid text, such as half of a surrogate pair. Remove it.`                                      | The field holds a broken character that a file cannot store, often from text cut in the middle of an emoji or other symbol. Retype the field.                                                                     |
+| Message                                                                                                                                   | What to do                                                                                                                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `The <field> would not read back as given once written as ledger text. ...`                                                               | The field holds something ledger would read differently, such as a note written `name: value`, which ledger takes as a tag, or two spaces inside an account name. Give a tag in `tags`, and reword anything else.                          |
+| `The <field> has a [ followed by a digit or =, which ledger reads as a date inside the note. ...`                                         | ledger reads `[2026-03-01]` in a note as the date of the posting. Write the date another way, such as `paid 2026-03-01`.                                                                                                                   |
+| `The cost of posting <n> is negative. ...`, `... is in <commodity>, the commodity of its amount. ...`, `... has no amount beside it. ...` | A cost is a price in another commodity for the amount beside it. For a refund, make the amount negative and leave the cost positive.                                                                                                       |
+| `The key "<key>" of tag <n> has a space in it, or a colon at one end, ...`                                                                | ledger would read the line as a plain note, or as another form of tag. Write the key as one word.                                                                                                                                          |
+| `The key "<key>" of tag <n> is one ledger reads ...`                                                                                      | ledger takes a `uuid` or `payee` tag as more than text. Give the uuid as the `uuid` of `append_transaction` and the payee as the transaction's `payee`; on a posting, use another key.                                                     |
+| `The <field> has a control character, such as NUL, which ledger reads differently. Remove it.`                                            | The field holds an invisible character, often pasted with the text. ledger would stop reading the line at it, so retype the field.                                                                                                         |
+| `The line that starts "<text>" would be <n> bytes long with its line ending, ...`                                                         | ledger refuses a whole journal over one line longer than 4,096 bytes, counted with its line ending. An accented letter takes two bytes or more. Shorten the payee, note, tag or other text on that line, or split a long tag into several. |
+| `The <field> holds a character that is not valid text, such as half of a surrogate pair. Remove it.`                                      | The field holds a broken character that a file cannot store, often from text cut in the middle of an emoji or other symbol. Retype the field.                                                                                              |
 
 ### Diagnostics
 

@@ -1559,7 +1559,6 @@ describe("transactions", () => {
     "    Assets:Bank:Checking",
     "",
     "2024-01-04 Coffee",
-    "    ; :snack:",
     "    Expenses:Food  SGD 4.50 @ USD 3.40",
     "    Assets:Bank:Checking",
     "",
@@ -1569,7 +1568,7 @@ describe("transactions", () => {
     const recorded = createIo({ "a.journal": listed });
     expect(await runCli(["transactions", "a.journal"], recorded.io)).toBe(0);
     expect(recorded.stdout()).toBe(
-      "line 1  2024-01-03  Lunch  lunch-1\nline 6  2024-01-04  Coffee  (no uuid)  [also: tags]\n",
+      "line 1  2024-01-03  Lunch  lunch-1\nline 6  2024-01-04  Coffee  (no uuid)  [also: cost]\n",
     );
     expect(recorded.stderr()).toBe("");
   });
@@ -1596,6 +1595,7 @@ describe("transactions", () => {
         { account: "Assets:Bank:Checking" },
       ],
       beyondFields: [],
+      lostOnReplace: [],
     });
   });
 
