@@ -319,7 +319,7 @@ The second word of a `set` line, naming whose settings it holds, such as `mcp`. 
 _Avoid_: Section (the JSON file's word), block, group, namespace, profile
 
 **Import line**:
-`#ledgerlib plugin import <specifier>` in the config file, which loads one plugin factory and calls it for its plugin, active once imported. A specifier that starts with `./` is a path to a file inside the config file's folder; any other is an installed package's name, resolved from that folder. Only a config file in the working directory or one named with `--config` may hold one.
+`#ledgerlib plugin import <specifier>` in the config file, which loads one plugin factory and calls it for its plugin, active once imported. A specifier that starts with `./` is a path to a file inside the config file's folder; any other is an installed package's name, resolved from that folder. Only a config file in the working directory or one named with `--config` may hold one, and a built-ins-only build refuses every one.
 _Avoid_: Require, load line, plugin path
 
 **Disable line**:
@@ -329,6 +329,10 @@ _Avoid_: Exclude, remove, builtins list
 **Built-in plugins**:
 The plugins the orchestrator ships with, and so the command-line tool and the MCP server, keyed by the name each declares. Each loads unless the config file has a disable line for it; a plugin's declared name is its only identity, with no alias and no namespace.
 _Avoid_: Plugin registry, catalogue, default plugins
+
+**Built-ins-only build**:
+A build of the command-line tool or the MCP server that runs only the built-in plugins, because whoever compiled it set the constant `LEDGERLIB_BUILD_BUILTINS_ONLY`. It refuses every import line in the first round of the config file's checks, before looking for the plugin. The published packages are not one.
+_Avoid_: Locked build, safe mode, sandbox
 
 **Annotation**:
 Derived meaning a plugin attaches to a transaction, posting or directive through its view, without altering the source text, stored as the value of a column at that view's row.

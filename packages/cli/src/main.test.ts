@@ -57,6 +57,7 @@ function createIo(
       const entries = folderEntries(posix.resolve("/work", path));
       return entries.length === 0 ? { kind: "missing" } : { kind: "entries", entries };
     },
+    builtinsOnly: false,
     isFile: (path) => Object.hasOwn(files, path),
     checkImport: () => undefined,
     importPlugin: (specifier) => Promise.reject(new Error(`Cannot find package '${specifier}'`)),

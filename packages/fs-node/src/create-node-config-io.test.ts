@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createNodeConfigIo } from "./create-node-config-io.js";
 import { importPlugin } from "./config/import-plugin.js";
 
@@ -31,6 +31,18 @@ describe("createNodeConfigIo", () => {
   });
 
   it("imports plugins with the shared importer of files and packages", () => {
-    expect(createNodeConfigIo().importPlugin).toBe(importPlugin);
+    expect(createNodeConfigIo()).toMatchObject({ builtinsOnly: false, importPlugin });
+  });
+
+  it("runs only the built-in plugins in a build that sets the constant for it", async () => {
+    vi.stubGlobal("LEDGERLIB_BUILD_BUILTINS_ONLY", true);
+    vi.resetModules();
+    try {
+      const built = await import("./create-node-config-io.js");
+      expect(built.createNodeConfigIo().builtinsOnly).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.resetModules();
+    }
   });
 });

@@ -29,6 +29,7 @@ function createIo(
 ): Recorded {
   const imports: string[][] = [];
   const io: ConfigIo = {
+    builtinsOnly: false,
     isFile: (path) => path in files,
     readFile(path) {
       const text = files[path];
@@ -250,6 +251,68 @@ describe("loadConfig", () => {
     expect(messagesOf(error.issues)).toEqual([
       'Line 1: The MCP server\'s setting "timeout" must be a number of seconds above 0 and at most 2147483, such as 60.',
     ]);
+  });
+});
+
+function lookedUp(specifier: string): never {
+  throw new Error(`looked up the import ${specifier}`);
+}
+
+/** An io of a built-ins-only build, which fails the test if an import is looked up or loaded. */
+function builtinsOnlyIo(files: Readonly<Record<string, string>>): ConfigIo {
+  return {
+    ...createIo(files).io,
+    builtinsOnly: true,
+    checkImport: lookedUp,
+    importPlugin: lookedUp,
+  };
+}
+
+function builtinsOnlyRefusal(line: number, specifier: string): string {
+  return `Line ${line}: This build of ledgerlib runs only the built-in plugins, so it cannot import "${specifier}". Remove this import line, or use ledgerlib installed from npm, which can import plugins.`;
+}
+
+describe("a build that runs only the built-in plugins", () => {
+  const path = "/home/example/books/config.ledgerlib";
+
+  const imports =
+    "#ledgerlib plugin import ./payees.js\n#ledgerlib plugin disable pricez\n#ledgerlib plugin import @example.com/ledgerlib-tax\n";
+  const refused = [
+    builtinsOnlyRefusal(1, "./payees.js"),
+    expect.stringMatching(/^Line 2: There is no built-in plugin "pricez" to disable\./u),
+    builtinsOnlyRefusal(3, "@example.com/ledgerlib-tax"),
+  ];
+
+  it("refuses every import line with the file's other issues, in line order, and looks none up", async () => {
+    const io = builtinsOnlyIo({ [path]: imports });
+    const error = await failureOf(loadConfig(undefined, startDirectory, io));
+    expect(messagesOf(error.issues)).toEqual(refused);
+    expect(error.issues.every(({ code }) => code === "config/invalid")).toBe(true);
+  });
+
+  it("refuses them when the MCP server reads its settings from the file it was given", () => {
+    const io = builtinsOnlyIo({ [path]: imports });
+    expect(() => loadNamedConfigFile(path, startDirectory, io)).toThrow(
+      expect.objectContaining({
+        issues: refused.map((message) => ({ code: "config/invalid", message })),
+      }),
+    );
+  });
+
+  it("gives the same reason in a parent's config file, where another folder would not help", async () => {
+    const io = builtinsOnlyIo({
+      "/home/example/config.ledgerlib": "#ledgerlib plugin import ./payees.js\n",
+    });
+    const error = await failureOf(loadConfig(undefined, startDirectory, io));
+    expect(messagesOf(error.issues)).toEqual([builtinsOnlyRefusal(1, "./payees.js")]);
+  });
+
+  it("loads a config file with no import line as any build does", async () => {
+    const io = builtinsOnlyIo({ [path]: "#ledgerlib plugin disable format\n" });
+    const { config } = await loadConfig(undefined, startDirectory, io);
+    expect(config.plugins.map(({ name }) => name)).toEqual(
+      allBuiltins.filter((name) => name !== "format"),
+    );
   });
 });
 
